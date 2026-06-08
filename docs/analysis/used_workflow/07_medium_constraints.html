@@ -1,0 +1,2124 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.30">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Integrated model medium – BIOX7008 Research Notebook</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../images/notebook_icon_chatgpt.png" rel="icon" type="image/png">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-b6a8276bf55561bdbc268162d41bd1f7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-a8da12e74b29c2e7b17644f84b91567b.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-b6a8276bf55561bdbc268162d41bd1f7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-a0f9fd0d421825b736dc1bbcbcba2219.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-e8964db687007ca8dd88d9d9ce58e3ef.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-a0f9fd0d421825b736dc1bbcbcba2219.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">BIOX7008 Research Notebook</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../analysis/used_workflow/01_host_model.html">Main workflow</a></li><li class="breadcrumb-item"><a href="../../analysis/used_workflow/07_medium_constraints.html">Integrated model medium</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
+ <span class="menu-text">Notes</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/week_01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Week 1</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/week_02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Week 2</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/week_03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Week 3</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/week_04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Week 4</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/week_05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Week 5</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/week_06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Week 6</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/week_07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Week 7</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/week_08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Week 8</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/week_09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Week 9</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/week_10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Week 10</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/week_11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Week 11</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/downloads.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Downloads</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Main workflow</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../analysis/used_workflow/01_host_model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Human-GEM</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../analysis/used_workflow/02_pathogen_model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Hi2019 GEMs</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../analysis/used_workflow/03_transcriptomic_data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Gene expression data</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../analysis/used_workflow/04_context_specific_extraction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Context-specific model extraction using tINIT</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../analysis/used_workflow/05_model_integration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Host-pathogen model integration</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../analysis/used_workflow/06_integrated_model_structure.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Structural curation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../analysis/used_workflow/07_medium_constraints.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Integrated model medium</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../analysis/used_workflow/08_extra_transport_constraints.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Extracellular pathogen transport constraints</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../analysis/used_workflow/09_intra_transport_constraints.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Intracellular pathogen transport constraints</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../analysis/used_workflow/10_flux_simulations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Integrated model analyses</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../analysis/used_workflow/10_gene_deletion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Single gene deletion</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../analysis/used_workflow/11_enrichment_analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Enrichment analysis</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="99">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#directly-apply-medium" id="toc-directly-apply-medium" class="nav-link active" data-scroll-target="#directly-apply-medium">Directly apply medium</a></li>
+  <li><a href="#pool-reactions" id="toc-pool-reactions" class="nav-link" data-scroll-target="#pool-reactions">Pool reactions</a>
+  <ul>
+  <li><a href="#protein-pool" id="toc-protein-pool" class="nav-link" data-scroll-target="#protein-pool">Protein pool</a></li>
+  <li><a href="#lipid-pool" id="toc-lipid-pool" class="nav-link" data-scroll-target="#lipid-pool">Lipid pool</a></li>
+  <li><a href="#small-metabolite-pool" id="toc-small-metabolite-pool" class="nav-link" data-scroll-target="#small-metabolite-pool">Small metabolite pool</a></li>
+  <li><a href="#cofactor-pool" id="toc-cofactor-pool" class="nav-link" data-scroll-target="#cofactor-pool">Cofactor pool</a></li>
+  </ul></li>
+  <li><a href="#medium-evaluation" id="toc-medium-evaluation" class="nav-link" data-scroll-target="#medium-evaluation">Medium evaluation</a></li>
+  <li><a href="#essential-amino-acids" id="toc-essential-amino-acids" class="nav-link" data-scroll-target="#essential-amino-acids">Essential amino acids</a></li>
+  <li><a href="#more-amino-acids" id="toc-more-amino-acids" class="nav-link" data-scroll-target="#more-amino-acids">More amino acids</a></li>
+  <li><a href="#lipid" id="toc-lipid" class="nav-link" data-scroll-target="#lipid">Lipid</a></li>
+  <li><a href="#cofactors" id="toc-cofactors" class="nav-link" data-scroll-target="#cofactors">Cofactors</a></li>
+  <li><a href="#more-vitamins" id="toc-more-vitamins" class="nav-link" data-scroll-target="#more-vitamins">More vitamins</a></li>
+  <li><a href="#more-retinoate" id="toc-more-retinoate" class="nav-link" data-scroll-target="#more-retinoate">More retinoate</a></li>
+  <li><a href="#export-model" id="toc-export-model" class="nav-link" data-scroll-target="#export-model">Export model</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../analysis/used_workflow/01_host_model.html">Main workflow</a></li><li class="breadcrumb-item"><a href="../../analysis/used_workflow/07_medium_constraints.html">Integrated model medium</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Integrated model medium</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Imports.</p>
+<div id="e745942f" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> cobra</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Paths.</p>
+<div id="2a0b124e" class="cell" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>MODEL_PATH <span class="op">=</span> Path(<span class="st">'../../data/models/'</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>TABLE_PATH <span class="op">=</span> Path(<span class="st">'../../data/tables/'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Pathogen model.</p>
+<div id="db094e7e" class="cell" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>PM_E <span class="op">=</span> cobra.io.read_sbml_model(MODEL_PATH <span class="op">/</span> <span class="st">'PM_E_MEDIUM.xml'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Set parameter Username
+Set parameter LicenseID to value 2804163
+Academic license - for non-commercial use only - expires 2027-04-07</code></pre>
+</div>
+</div>
+<p>Host and integrated models.</p>
+<div id="ecb7f475" class="cell" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>HM_G <span class="op">=</span> cobra.io.read_sbml_model(MODEL_PATH <span class="op">/</span> <span class="st">'human_2_20260426_comps.xml'</span>)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>HPM_E <span class="op">=</span> cobra.io.read_sbml_model(MODEL_PATH <span class="op">/</span> <span class="st">'HPM_E_STRUCTURAL_CLEAN.xml'</span>)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>HPM_I <span class="op">=</span> cobra.io.read_sbml_model(MODEL_PATH <span class="op">/</span> <span class="st">'HPM_I_STRUCTURAL_CLEAN.xml'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Try on weighted objective.</p>
+<div id="276942fc" class="cell" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>HPM_E.objective <span class="op">=</span> {</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    HPM_E.reactions.MAR13082_noDNA: <span class="fl">0.8</span>,</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    HPM_E.reactions.BIOMASS_HI: <span class="fl">0.2</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>HPM_I.objective <span class="op">=</span> {</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    HPM_I.reactions.MAR13082_noDNA: <span class="fl">0.8</span>,</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    HPM_I.reactions.BIOMASS_HI: <span class="fl">0.2</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Get flux distribution under unconstrained medium.</p>
+<div id="c6b6b1ff" class="cell" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>solution_e <span class="op">=</span> HPM_E.optimize()</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>solution_i <span class="op">=</span> HPM_I.optimize()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Get uptake summary under weighted objective, needed later.</p>
+<div id="f588ca80" class="cell" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>summary_e <span class="op">=</span> HPM_E.summary()</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>summary_i <span class="op">=</span> HPM_I.summary()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<section id="directly-apply-medium" class="level3">
+<h3 class="anchored" data-anchor-id="directly-apply-medium">Directly apply medium</h3>
+<p>What the exo-metabolome medium looks like.</p>
+<div id="e0c8e0e7" class="cell" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> r, k <span class="kw">in</span> PM_E.medium.items():</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    rxn <span class="op">=</span> PM_E.reactions.get_by_id(r)</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(rxn.<span class="bu">id</span>, rxn.name, k)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>MAR09146 EX fol LPAREN e RPAREN 1000.0
+MAR09109 Biotin exchange 0.1
+MAR09048 O2 exchange 3.0
+EX_cobalt2_e Co2+ exchange 1.0
+MAR11420 Ammonia exchange 10.0
+MAR09081 K+ exchange 1.0
+MAR09096 Fe3+ exchange 1.0
+MAR09437 Uracil exchange 1.0
+MAR09351 Reduced glutathione exchange 0.01
+EX_mobd_e Molybdate exchange 1.0
+MAR09159 Thiamin exchange 0.01
+MAR09072 Phosphate exchange 10.0
+MAR09145 (R)-Pantothenate exchange 0.01
+EX_mn2_e Mn2+ exchange 1.0
+MAR09074 Sulfate exchange 30.0
+MAR09065 L-Cysteine exchange 1.0
+MAR09082 Calcium exchange 1.0
+MAR09080 Zinc exchange 1.0
+MAR13072 Mg exchange 1.0
+MAR09076 Fe2+ exchange 1.0
+EX_ni2_e Ni2+ exchange 1.0
+MAR13073 Cu2+ exchange 1.0
+MAR09150 Chloride exchange 1.0
+MAR09376 Nicotinamide adenine dinucleotide exchange 2.0
+MAR09107 Protoheme exchange 0.1
+MAR09034 D-Glucose exchange 5.0
+MAR09083 EX_chol[e] 0.1
+MAR11427 EX_spmd[e] 0.1
+MAR09087 Ornithine exchange 1.0
+MAR09078 Bicarbonate exchange 1000.0
+MAR08386 Trans 4 Hydroxy L proline exchange 1000.0</code></pre>
+</div>
+</div>
+<div id="6e9ff365" class="cell" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>HPM_E.medium <span class="op">=</span> PM_E.medium.copy()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Safely apply medium.</p>
+<div id="222e44b7" class="cell" data-execution_count="10">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>exchange_ids <span class="op">=</span> [r.<span class="bu">id</span> <span class="cf">for</span> r <span class="kw">in</span> HPM_I.exchanges]</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>missing_exchanges <span class="op">=</span> [r_id <span class="cf">for</span> r_id <span class="kw">in</span> PM_E.medium <span class="cf">if</span> r_id <span class="kw">not</span> <span class="kw">in</span> exchange_ids]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="0c4cf355" class="cell" data-execution_count="11">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>added_exchanges <span class="op">=</span> []</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> r_id <span class="kw">in</span> missing_exchanges:</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    added_exchanges.append(HM_G.reactions.get_by_id(r_id))</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>HPM_I.add_reactions(added_exchanges)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="063d5f2c" class="cell" data-execution_count="12">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>HPM_I.medium <span class="op">=</span> PM_E.medium.copy()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Optimise.</p>
+<div id="3be72610" class="cell" data-execution_count="13">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> objective <span class="kw">in</span> [<span class="st">'MAR13082_noDNA'</span>, <span class="st">'BIOMASS_HI'</span>]:</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> model <span class="kw">in</span> [HPM_E, HPM_I]:</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>        <span class="cf">with</span> model <span class="im">as</span> m:</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>            m.objective <span class="op">=</span> objective</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>            <span class="bu">print</span>(objective, m.slim_optimize())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>MAR13082_noDNA 0.0
+MAR13082_noDNA 0.0
+BIOMASS_HI 5.732104370156372
+BIOMASS_HI 5.732104370156372</code></pre>
+</div>
+</div>
+<p><em>The host system return 0 flux solution. Why?</em></p>
+<p>Look inside the biomass composition.</p>
+<div id="16564017" class="cell" data-execution_count="14">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>pool <span class="op">=</span> []</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>non_pool <span class="op">=</span> [<span class="st">'ATP'</span>, <span class="st">'H2O'</span>, <span class="st">'ADP'</span>, <span class="st">'H+'</span>, <span class="st">'Pi'</span>, <span class="st">'biomass'</span>, <span class="st">'glycogen'</span>, <span class="st">'RNA'</span>]</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> m, k <span class="kw">in</span> HPM_E.reactions.MAR13082_noDNA.metabolites.items():</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> m.name <span class="kw">not</span> <span class="kw">in</span> non_pool:</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(m.<span class="bu">id</span>, m.name, k)</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>        pool.append(m)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>MAM10012c cofactor_pool_biomass -0.0012
+MAM10013c protein_pool_biomass -5.3375
+MAM10014c lipid_pool_biomass -0.2212
+MAM10015c metabolite_pool_biomass -0.4835</code></pre>
+</div>
+</div>
+<div id="1003b6d5" class="cell" data-execution_count="15">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>pool_reactions <span class="op">=</span> []</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> rxn <span class="kw">in</span> HPM_E.reactions:</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> m <span class="kw">in</span> rxn.products:</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> m <span class="kw">in</span> pool:</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>            pool_reactions.append(rxn.<span class="bu">id</span>)</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>            <span class="bu">print</span>(rxn.<span class="bu">id</span>, <span class="ss">f"</span><span class="sc">{</span>m<span class="sc">.</span>name<span class="sc">:24}</span><span class="ss">: </span><span class="sc">{</span>rxn<span class="sc">.</span>name<span class="sc">}</span><span class="ss"> </span><span class="sc">{</span>rxn<span class="sc">.</span>bounds<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>MAR10062 protein_pool_biomass    : Protein pool for biomass reaction (0.0, 1000.0)
+MAR10063 lipid_pool_biomass      : Lipid pool for biomass reaction (0.0, 1000.0)
+MAR10064 metabolite_pool_biomass : Small metabolite pool for biomass reaction (0.0, 1000.0)
+MAR10065 cofactor_pool_biomass   : Cofactors and vitamins pool for biomass reaction (0.0, 1000.0)</code></pre>
+</div>
+</div>
+</section>
+<section id="pool-reactions" class="level3">
+<h3 class="anchored" data-anchor-id="pool-reactions">Pool reactions</h3>
+<section id="protein-pool" class="level4">
+<h4 class="anchored" data-anchor-id="protein-pool">Protein pool</h4>
+<div id="43e15930" class="cell" data-execution_count="16">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> m, k <span class="kw">in</span> HPM_E.reactions.MAR10062.metabolites.items():</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(m.<span class="bu">id</span>, m.name, k)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>MAM02006c glycyl-tRNA(gly) -0.0721
+MAM02335c L-alanyl-tRNA(ala) -0.0801
+MAM02340c L-arginyl-tRNA(arg) -0.0512
+MAM02341c L-asparaginyl-tRNA(asn) -0.0375
+MAM02342c L-aspartyl-tRNA(asp) -0.0556
+MAM02351c L-cysteinyl-tRNA(cys) -0.0183
+MAM02376c L-glutaminyl-tRNA(gln) -0.0428
+MAM02377c L-glutamyl-tRNA(glu) -0.0783
+MAM02380c L-histidyl-tRNA(his) -0.0228
+MAM02401c L-isoleucyl-tRNA(ile) -0.0442
+MAM02404c L-leucyl-tRNA(leu) -0.0911
+MAM02405c L-lysyl-tRNA(lys) -0.0719
+MAM02408c L-methionyl-tRNA(met) -0.0222
+MAM02412c L-phenylalanyl-tRNA(phe) -0.0368
+MAM02415c L-prolyl-tRNA(pro) -0.051
+MAM02416c L-seryl-tRNA(ser) -0.0661
+MAM02419c L-threonyl-tRNA(thr) -0.0535
+MAM02420c L-tryptophanyl-tRNA(trp) -0.0098
+MAM02421c L-tyrosyl-tRNA(tyr) -0.0281
+MAM02423c L-valyl-tRNA(val) -0.0667
+MAM03063c tRNA(ala) 0.0801
+MAM03064c tRNA(arg) 0.0512
+MAM03065c tRNA(asn) 0.0375
+MAM03066c tRNA(asp) 0.0556
+MAM03067c tRNA(cys) 0.0183
+MAM03068c tRNA(gln) 0.0428
+MAM03069c tRNA(glu) 0.0783
+MAM03070c tRNA(gly) 0.0721
+MAM03071c tRNA(his) 0.0228
+MAM03072c tRNA(ile) 0.0442
+MAM03073c tRNA(leu) 0.0911
+MAM03074c tRNA(lys) 0.0719
+MAM03075c tRNA(met) 0.0222
+MAM03076c tRNA(phe) 0.0368
+MAM03077c tRNA(pro) 0.051
+MAM03078c tRNA(ser) 0.0661
+MAM03079c tRNA(thr) 0.0535
+MAM03080c tRNA(trp) 0.0098
+MAM03081c tRNA(tyr) 0.0281
+MAM03082c tRNA(val) 0.0667
+MAM10013c protein_pool_biomass 1.0</code></pre>
+</div>
+</div>
+</section>
+<section id="lipid-pool" class="level4">
+<h4 class="anchored" data-anchor-id="lipid-pool">Lipid pool</h4>
+<div id="f0e4499e" class="cell" data-execution_count="17">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> m, k <span class="kw">in</span> HPM_E.reactions.MAR10063.metabolites.items():</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(m.<span class="bu">id</span>, m.name, k)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>MAM01450c cholesterol -0.1155
+MAM01451c cholesterol-ester pool -0.0115
+MAM01589c CL pool -0.0205
+MAM02684c PC-LD pool -0.5029
+MAM02685c PE-LD pool -0.1905
+MAM02715c PG-CL pool -0.0096
+MAM02750c PI pool -0.0692
+MAM02808c PS-LD pool -0.019
+MAM02908c SM pool -0.0613
+MAM10014c lipid_pool_biomass 1.0</code></pre>
+</div>
+</div>
+</section>
+<section id="small-metabolite-pool" class="level4">
+<h4 class="anchored" data-anchor-id="small-metabolite-pool">Small metabolite pool</h4>
+<div id="04742844" class="cell" data-execution_count="18">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> m, k <span class="kw">in</span> HPM_E.reactions.MAR10064.metabolites.items():</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(m.<span class="bu">id</span>, m.name, k)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>MAM00180c (S)-dihydroorotate -0.0043
+MAM00569c 2,3-bisphospho-D-glycerate -0.0014
+MAM00913c 3-phospho-D-glycerate -0.0022
+MAM00916c 3-phosphoserine -0.0025
+MAM01261c acetyl-CoA -0.0002
+MAM01285c ADP -0.0033
+MAM01306c AKG -0.0046
+MAM01307c alanine -0.0404
+MAM01334c AMP -0.0002
+MAM01365c arginine -0.0015
+MAM01369c asparagine -0.0012
+MAM01370c aspartate -0.0865
+MAM01371c ATP -0.0271
+MAM01587c citrate -0.0034
+MAM01597c CoA -0.0234
+MAM01623c CTP -0.0052
+MAM01628c cysteine -0.0005
+MAM01639c dAMP -0.0001
+MAM01644c dCMP -0.0002
+MAM01690c DHAP -0.0094
+MAM01841c fructose-1,6-bisphosphate -0.0088
+MAM01845c fructose-6-phosphate -0.0006
+MAM01862c fumarate -0.0028
+MAM01939c D-glyceraldehyde 3-phosphate -0.0008
+MAM01948c GDP -0.0002
+MAM01968c glucose-6-phosphate -0.0039
+MAM01974c glutamate -0.3694
+MAM01975c glutamine -0.0998
+MAM01986c glycine -0.0215
+MAM02016c GMP -0.0001
+MAM02026c GSH -0.0179
+MAM02027c GSSG -0.0001
+MAM02034c GTP -0.0039
+MAM02125c histidine -0.0024
+MAM02183c isocitrate -0.0002
+MAM02184c isoleucine -0.0102
+MAM02360c leucine -0.0102
+MAM02426c lysine -0.0029
+MAM02439c malate -0.0081
+MAM02471c methionine -0.0037
+MAM02552c NAD+ -0.0029
+MAM02553c NADH -0.0004
+MAM02554c NADP+ -0.0002
+MAM02555c NADPH -0.0004
+MAM02724c phenylalanine -0.0049
+MAM02725c phenylpyruvate -0.0102
+MAM02770c proline -0.0071
+MAM02819c pyruvate -0.034
+MAM02845c ribose-5-phosphate -0.0002
+MAM02896c serine -0.0282
+MAM02993c threonine -0.0388
+MAM03089c tryptophan -0.001
+MAM03101c tyrosine -0.0054
+MAM03106c UDP -0.0008
+MAM03108c UDP-glucose -0.0088
+MAM03109c UDP-glucuronate -0.0006
+MAM03111c UDP-N-acetylglucosamine -0.052
+MAM03130c UTP -0.0102
+MAM03135c valine -0.0088
+MAM10015c metabolite_pool_biomass 1.0</code></pre>
+</div>
+</div>
+</section>
+<section id="cofactor-pool" class="level4">
+<h4 class="anchored" data-anchor-id="cofactor-pool">Cofactor pool</h4>
+<div id="38de8d39" class="cell" data-execution_count="19">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> m, k <span class="kw">in</span> HPM_E.reactions.MAR10065.metabolites.items():</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(m.<span class="bu">id</span>, m.name, k)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>MAM00291c 11-cis-retinol -0.0345
+MAM00427c 18-hydroxy-all-trans-retinoate -0.0172
+MAM00427r 18-hydroxy-all-trans-retinoate -0.0172
+MAM00611c 24-oxo-1alpha,23,25-trihydroxyvitamin D3 -0.0172
+MAM00611m 24-oxo-1alpha,23,25-trihydroxyvitamin D3 -0.0172
+MAM00622c 25-hydroxyvitamin D3-26,23-lactone -0.0172
+MAM00622m 25-hydroxyvitamin D3-26,23-lactone -0.0172
+MAM00766c 3-carboxy-alpha-chromanol -0.0345
+MAM01008c 4-hydroxyvitamin A1 -0.0172
+MAM01008r 4-hydroxyvitamin A1 -0.0172
+MAM01022c 4-OH-13-cis-retinal -0.0172
+MAM01022r 4-OH-13-cis-retinal -0.0172
+MAM01024c 4-OH-retinal -0.0172
+MAM01024r 4-OH-retinal -0.0172
+MAM01026r 4-oxo-13-cis-retinoate -0.0345
+MAM01028c 4-oxo-9-cis-retinal -0.0172
+MAM01028r 4-oxo-9-cis-retinal -0.0172
+MAM01030c 4-oxo-9-cis-retinoyl-beta-glucuronide -0.0172
+MAM01030r 4-oxo-9-cis-retinoyl-beta-glucuronide -0.0172
+MAM01031c 4-oxo-all-trans-retinoate -0.0172
+MAM01031r 4-oxo-all-trans-retinoate -0.0172
+MAM01032c 4-oxoretinol -0.0345
+MAM01060c 5,8-epoxy-13-cis-retinoate -0.0345
+MAM01232c 9-cis-retinol -0.0345
+MAM01401c biotin -0.0345
+MAM01600m cobamide-coenzyme -0.0345
+MAM01803c FADH2 -0.0345
+MAM01924c gamma-CEHC-glucuronide -0.0345
+MAM02049m heme -0.0345
+MAM02348c L-carnitine -0.0345
+MAM02394c lipoic acid -0.0345
+MAM02624c N-retinylidene-N-retinylethanolamine -0.0345
+MAM02814c pyridoxal-phosphate -0.0345
+MAM02842c riboflavin -0.0345
+MAM02978c tetrahydrobiopterin -0.0345
+MAM02980c THF -0.0345
+MAM02984c thiamin-PP -0.0345
+MAM03102m ubiquinol -0.0345
+MAM10012c cofactor_pool_biomass 1.0</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="medium-evaluation" class="level3">
+<h3 class="anchored" data-anchor-id="medium-evaluation">Medium evaluation</h3>
+<p>As reference pool flux in unconstrained models.</p>
+<div id="5202b957" class="cell" data-execution_count="20">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> r <span class="kw">in</span> pool_reactions:</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(r, solution_e.fluxes[r], solution_i.fluxes[r])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>MAR10062 667.0238183105563 842.4609301580826
+MAR10063 27.64321660146043 34.91379067933824
+MAR10064 60.42267281557919 76.31472781853545
+MAR10065 0.1499632003695864 0.18940573605427619</code></pre>
+</div>
+</div>
+<p>Which pool could not carry flux.</p>
+<div id="3fa81d24" class="cell" data-execution_count="21">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>solution_exo_e <span class="op">=</span> HPM_E.optimize()</span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>solution_exo_i <span class="op">=</span> HPM_I.optimize()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="76d8cb62" class="cell" data-execution_count="22">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> r <span class="kw">in</span> pool_reactions:</span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(r, solution_exo_e.fluxes[r], solution_exo_i.fluxes[r])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>MAR10062 0.0 0.0
+MAR10063 0.0 0.0
+MAR10064 0.0 0.0
+MAR10065 0.0 0.0</code></pre>
+</div>
+</div>
+<div id="e7194eed" class="cell" data-execution_count="23">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> met <span class="kw">in</span> pool:</span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> HPM_E <span class="im">as</span> model:</span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>        dm <span class="op">=</span> model.add_boundary(met, <span class="bu">type</span><span class="op">=</span><span class="st">"demand"</span>)</span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a>        model.objective <span class="op">=</span> dm</span>
+<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a>        sol <span class="op">=</span> model.optimize()</span>
+<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(met.<span class="bu">id</span>, met.name, sol.objective_value)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>MAM10012c cofactor_pool_biomass 0.0
+MAM10013c protein_pool_biomass 0.0
+MAM10014c lipid_pool_biomass 0.0
+MAM10015c metabolite_pool_biomass 0.0</code></pre>
+</div>
+</div>
+<div id="8ef38c81" class="cell" data-execution_count="24">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> met <span class="kw">in</span> pool:</span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> HPM_I <span class="im">as</span> model:</span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>        dm <span class="op">=</span> model.add_boundary(met, <span class="bu">type</span><span class="op">=</span><span class="st">"demand"</span>)</span>
+<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a>        model.objective <span class="op">=</span> dm</span>
+<span id="cb36-5"><a href="#cb36-5" aria-hidden="true" tabindex="-1"></a>        sol <span class="op">=</span> model.optimize()</span>
+<span id="cb36-6"><a href="#cb36-6" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(met.<span class="bu">id</span>, met.name, sol.objective_value)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>MAM10012c cofactor_pool_biomass 0.0
+MAM10013c protein_pool_biomass 0.0
+MAM10014c lipid_pool_biomass 0.0
+MAM10015c metabolite_pool_biomass 0.0</code></pre>
+</div>
+</div>
+<p><em>All pool reactions could not carry flux</em></p>
+</section>
+<section id="essential-amino-acids" class="level3">
+<h3 class="anchored" data-anchor-id="essential-amino-acids">Essential amino acids</h3>
+<p>Since protein pool reaction could not carry flux, essential amino acids were supplemented according to <a href="https://github.com/SysBioChalmers/Human-GEM/blob/main/data/metabolicTasks/metabolicTasks_Essential.txt">MetabolicTasks</a> in Human-GEM repositoy.</p>
+<p>Safe copy medium for updates.</p>
+<div id="a9968861" class="cell" data-execution_count="25">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>exo_medium_with_eaa <span class="op">=</span> HPM_E.medium.copy()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="19381c6f" class="cell" data-execution_count="26">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(exo_medium_with_eaa))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>31</code></pre>
+</div>
+</div>
+<p>Add into medium compenent essential amino acids uptake.</p>
+<div id="4836b6ae" class="cell" data-execution_count="27">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>exo_medium_with_eaa.update({</span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">'MAR09038'</span>: <span class="fl">0.1</span>, <span class="co">#Exchange of histidine</span></span>
+<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">'MAR09039'</span>: <span class="fl">0.4</span>, <span class="co">#Exchange of isoleucine</span></span>
+<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">'MAR09040'</span>: <span class="fl">0.4</span>, <span class="co">#Exchange of leucine</span></span>
+<span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">'MAR09041'</span>: <span class="fl">0.2</span>, <span class="co">#Exchange of lysine</span></span>
+<span id="cb41-6"><a href="#cb41-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">'MAR09042'</span>: <span class="fl">0.1</span>, <span class="co">#Exchange of methionine</span></span>
+<span id="cb41-7"><a href="#cb41-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">'MAR09043'</span>: <span class="fl">0.1</span>, <span class="co">#Exchange of phenylalanine</span></span>
+<span id="cb41-8"><a href="#cb41-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">'MAR09045'</span>: <span class="fl">0.02</span>, <span class="co">#Exchange of tryptophan  &lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;GOTCHA</span></span>
+<span id="cb41-9"><a href="#cb41-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">'MAR09046'</span>: <span class="fl">0.2</span>, <span class="co">#Exchange of valine</span></span>
+<span id="cb41-10"><a href="#cb41-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">'MAR09044'</span>: <span class="fl">0.2</span>, <span class="co">#Exchange of threonine</span></span>
+<span id="cb41-11"><a href="#cb41-11" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="6a56556e" class="cell" data-execution_count="28">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(exo_medium_with_eaa))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>40</code></pre>
+</div>
+</div>
+<p>Apply medium.</p>
+<div id="4cbff554" class="cell" data-execution_count="29">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a>HPM_E.medium <span class="op">=</span> exo_medium_with_eaa.copy()</span>
+<span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a>exchange_ids <span class="op">=</span> [r.<span class="bu">id</span> <span class="cf">for</span> r <span class="kw">in</span> HPM_I.exchanges]</span>
+<span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a>missing_exchanges <span class="op">=</span> [r_id <span class="cf">for</span> r_id <span class="kw">in</span> exo_medium_with_eaa <span class="cf">if</span> r_id <span class="kw">not</span> <span class="kw">in</span> exchange_ids]</span>
+<span id="cb44-4"><a href="#cb44-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb44-5"><a href="#cb44-5" aria-hidden="true" tabindex="-1"></a>added_exchanges <span class="op">=</span> []</span>
+<span id="cb44-6"><a href="#cb44-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> r_id <span class="kw">in</span> missing_exchanges:</span>
+<span id="cb44-7"><a href="#cb44-7" aria-hidden="true" tabindex="-1"></a>    added_exchanges.append(HM_G.reactions.get_by_id(r_id))</span>
+<span id="cb44-8"><a href="#cb44-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb44-9"><a href="#cb44-9" aria-hidden="true" tabindex="-1"></a>HPM_I.add_reactions(added_exchanges)</span>
+<span id="cb44-10"><a href="#cb44-10" aria-hidden="true" tabindex="-1"></a>HPM_I.medium <span class="op">=</span> exo_medium_with_eaa.copy()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Evaluate growth.</p>
+<div id="d0781483" class="cell" data-execution_count="30">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> objective <span class="kw">in</span> [<span class="st">'MAR13082_noDNA'</span>, <span class="st">'BIOMASS_HI'</span>]:</span>
+<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> model <span class="kw">in</span> [HPM_E, HPM_I]:</span>
+<span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a>        <span class="cf">with</span> model <span class="im">as</span> m:</span>
+<span id="cb45-4"><a href="#cb45-4" aria-hidden="true" tabindex="-1"></a>            m.objective <span class="op">=</span> objective</span>
+<span id="cb45-5"><a href="#cb45-5" aria-hidden="true" tabindex="-1"></a>            <span class="bu">print</span>(objective, m.slim_optimize())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>MAR13082_noDNA 0.0
+MAR13082_noDNA 0.0
+BIOMASS_HI 5.732104370156372
+BIOMASS_HI 5.732104370156372</code></pre>
+</div>
+</div>
+<p><em>Still now growth.</em></p>
+<p>Which pool still blocked.</p>
+<div id="caf0f161" class="cell" data-execution_count="31">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a>solution_exo_eaa_e <span class="op">=</span> HPM_E.optimize()</span>
+<span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a>solution_exo_eaa_i <span class="op">=</span> HPM_I.optimize()</span>
+<span id="cb47-3"><a href="#cb47-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-4"><a href="#cb47-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> r <span class="kw">in</span> pool_reactions:</span>
+<span id="cb47-5"><a href="#cb47-5" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(r, solution_exo_eaa_e.fluxes[r], solution_exo_eaa_i.fluxes[r])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>MAR10062 0.0 0.0
+MAR10063 0.0 0.0
+MAR10064 0.0 0.0
+MAR10065 0.0 0.0</code></pre>
+</div>
+</div>
+<p>Other evaluation.</p>
+<div id="c1575816" class="cell" data-execution_count="32">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> met <span class="kw">in</span> pool:</span>
+<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> HPM_E <span class="im">as</span> model:</span>
+<span id="cb49-3"><a href="#cb49-3" aria-hidden="true" tabindex="-1"></a>        dm <span class="op">=</span> model.add_boundary(met, <span class="bu">type</span><span class="op">=</span><span class="st">"demand"</span>)</span>
+<span id="cb49-4"><a href="#cb49-4" aria-hidden="true" tabindex="-1"></a>        model.objective <span class="op">=</span> dm</span>
+<span id="cb49-5"><a href="#cb49-5" aria-hidden="true" tabindex="-1"></a>        sol <span class="op">=</span> model.optimize()</span>
+<span id="cb49-6"><a href="#cb49-6" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(met.<span class="bu">id</span>, met.name, sol.objective_value)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>MAM10012c cofactor_pool_biomass 0.0
+MAM10013c protein_pool_biomass 0.0
+MAM10014c lipid_pool_biomass 0.0
+MAM10015c metabolite_pool_biomass 0.0</code></pre>
+</div>
+</div>
+<div id="6117c68b" class="cell" data-execution_count="33">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> met <span class="kw">in</span> pool:</span>
+<span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> HPM_I <span class="im">as</span> model:</span>
+<span id="cb51-3"><a href="#cb51-3" aria-hidden="true" tabindex="-1"></a>        dm <span class="op">=</span> model.add_boundary(met, <span class="bu">type</span><span class="op">=</span><span class="st">"demand"</span>)</span>
+<span id="cb51-4"><a href="#cb51-4" aria-hidden="true" tabindex="-1"></a>        model.objective <span class="op">=</span> dm</span>
+<span id="cb51-5"><a href="#cb51-5" aria-hidden="true" tabindex="-1"></a>        sol <span class="op">=</span> model.optimize()</span>
+<span id="cb51-6"><a href="#cb51-6" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(met.<span class="bu">id</span>, met.name, sol.objective_value)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>MAM10012c cofactor_pool_biomass 0.0
+MAM10013c protein_pool_biomass 0.0
+MAM10014c lipid_pool_biomass 0.0
+MAM10015c metabolite_pool_biomass 0.0</code></pre>
+</div>
+</div>
+<p>New safe copy of the medium.</p>
+</section>
+<section id="more-amino-acids" class="level3">
+<h3 class="anchored" data-anchor-id="more-amino-acids">More amino acids</h3>
+<div id="d38adc0b" class="cell" data-execution_count="34">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a>exo_medium_aa <span class="op">=</span> exo_medium_with_eaa.copy()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="a660cff6" class="cell" data-execution_count="35">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(exo_medium_aa))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>40</code></pre>
+</div>
+</div>
+<div id="44bc5bc4" class="cell" data-execution_count="36">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a>exo_medium_aa.update({</span>
+<span id="cb56-2"><a href="#cb56-2" aria-hidden="true" tabindex="-1"></a>    <span class="co"># more amino acids</span></span>
+<span id="cb56-3"><a href="#cb56-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"MAR09062"</span>: <span class="fl">2.0</span>,   <span class="co"># asparagine</span></span>
+<span id="cb56-4"><a href="#cb56-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"MAR09066"</span>: <span class="fl">2.0</span>,   <span class="co"># arginine</span></span>
+<span id="cb56-5"><a href="#cb56-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"MAR09067"</span>: <span class="fl">2.0</span>,   <span class="co"># glycine</span></span>
+<span id="cb56-6"><a href="#cb56-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"MAR09069"</span>: <span class="fl">2.0</span>,   <span class="co"># serine</span></span>
+<span id="cb56-7"><a href="#cb56-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"MAR09071"</span>: <span class="fl">2.0</span>,   <span class="co"># glutamate</span></span>
+<span id="cb56-8"><a href="#cb56-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">"MAR09063"</span>: <span class="fl">5.0</span>,   <span class="co"># glutamine</span></span>
+<span id="cb56-9"><a href="#cb56-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">"MAR09064"</span>: <span class="fl">1.0</span>,   <span class="co"># tyrosine</span></span>
+<span id="cb56-10"><a href="#cb56-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">"MAR09068"</span>: <span class="fl">1.0</span>,   <span class="co"># proline</span></span>
+<span id="cb56-11"><a href="#cb56-11" aria-hidden="true" tabindex="-1"></a>    <span class="co"># update hydroxyproline, previously 1000.0 &lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;GOTCHA</span></span>
+<span id="cb56-12"><a href="#cb56-12" aria-hidden="true" tabindex="-1"></a>    <span class="st">"MAR08386"</span>: <span class="fl">1.0</span>,   <span class="co"># trans-4-hydroxy-L-proline</span></span>
+<span id="cb56-13"><a href="#cb56-13" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="271e6a76" class="cell" data-execution_count="37">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb57"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(exo_medium_aa))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>48</code></pre>
+</div>
+</div>
+<p>Apply medium.</p>
+<div id="19f288fe" class="cell" data-execution_count="38">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb59"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a>HPM_E.medium <span class="op">=</span> exo_medium_aa.copy()</span>
+<span id="cb59-2"><a href="#cb59-2" aria-hidden="true" tabindex="-1"></a>exchange_ids <span class="op">=</span> [r.<span class="bu">id</span> <span class="cf">for</span> r <span class="kw">in</span> HPM_I.exchanges]</span>
+<span id="cb59-3"><a href="#cb59-3" aria-hidden="true" tabindex="-1"></a>missing_exchanges <span class="op">=</span> [r_id <span class="cf">for</span> r_id <span class="kw">in</span> exo_medium_aa <span class="cf">if</span> r_id <span class="kw">not</span> <span class="kw">in</span> exchange_ids]</span>
+<span id="cb59-4"><a href="#cb59-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb59-5"><a href="#cb59-5" aria-hidden="true" tabindex="-1"></a>added_exchanges <span class="op">=</span> []</span>
+<span id="cb59-6"><a href="#cb59-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> r_id <span class="kw">in</span> missing_exchanges:</span>
+<span id="cb59-7"><a href="#cb59-7" aria-hidden="true" tabindex="-1"></a>    added_exchanges.append(HM_G.reactions.get_by_id(r_id))</span>
+<span id="cb59-8"><a href="#cb59-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb59-9"><a href="#cb59-9" aria-hidden="true" tabindex="-1"></a>HPM_I.add_reactions(added_exchanges)</span>
+<span id="cb59-10"><a href="#cb59-10" aria-hidden="true" tabindex="-1"></a>HPM_I.medium <span class="op">=</span> exo_medium_aa.copy()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="f41ae3b8" class="cell" data-execution_count="39">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb60"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> objective <span class="kw">in</span> [<span class="st">'MAR13082_noDNA'</span>, <span class="st">'BIOMASS_HI'</span>]:</span>
+<span id="cb60-2"><a href="#cb60-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> model <span class="kw">in</span> [HPM_E, HPM_I]:</span>
+<span id="cb60-3"><a href="#cb60-3" aria-hidden="true" tabindex="-1"></a>        <span class="cf">with</span> model <span class="im">as</span> m:</span>
+<span id="cb60-4"><a href="#cb60-4" aria-hidden="true" tabindex="-1"></a>            m.objective <span class="op">=</span> objective</span>
+<span id="cb60-5"><a href="#cb60-5" aria-hidden="true" tabindex="-1"></a>            <span class="bu">print</span>(objective, m.slim_optimize())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>MAR13082_noDNA 0.0
+MAR13082_noDNA 0.0
+BIOMASS_HI 3.392173684263926
+BIOMASS_HI 3.350656596787066</code></pre>
+</div>
+</div>
+<div id="ab246d8e" class="cell" data-execution_count="40">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb62"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a>solution_exo_more_aa_e <span class="op">=</span> HPM_E.optimize()</span>
+<span id="cb62-2"><a href="#cb62-2" aria-hidden="true" tabindex="-1"></a>solution_exo_more_aa_i <span class="op">=</span> HPM_I.optimize()</span>
+<span id="cb62-3"><a href="#cb62-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb62-4"><a href="#cb62-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> r <span class="kw">in</span> pool_reactions:</span>
+<span id="cb62-5"><a href="#cb62-5" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(r, solution_exo_more_aa_e.fluxes[r], solution_exo_more_aa_i.fluxes[r])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>MAR10062 0.0 0.0
+MAR10063 0.0 0.0
+MAR10064 0.0 0.0
+MAR10065 0.0 0.0</code></pre>
+</div>
+</div>
+<p>Other evaluation.</p>
+<div id="964fcc66" class="cell" data-execution_count="41">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb64"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb64-1"><a href="#cb64-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> met <span class="kw">in</span> pool:</span>
+<span id="cb64-2"><a href="#cb64-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> HPM_E <span class="im">as</span> model:</span>
+<span id="cb64-3"><a href="#cb64-3" aria-hidden="true" tabindex="-1"></a>        dm <span class="op">=</span> model.add_boundary(met, <span class="bu">type</span><span class="op">=</span><span class="st">"demand"</span>)</span>
+<span id="cb64-4"><a href="#cb64-4" aria-hidden="true" tabindex="-1"></a>        model.objective <span class="op">=</span> dm</span>
+<span id="cb64-5"><a href="#cb64-5" aria-hidden="true" tabindex="-1"></a>        sol <span class="op">=</span> model.optimize()</span>
+<span id="cb64-6"><a href="#cb64-6" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(met.<span class="bu">id</span>, met.name, sol.objective_value)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>MAM10012c cofactor_pool_biomass 0.0
+MAM10013c protein_pool_biomass 2.0408163265306123
+MAM10014c lipid_pool_biomass 0.0
+MAM10015c metabolite_pool_biomass 0.42372881355932207</code></pre>
+</div>
+</div>
+<div id="bb98e6ed" class="cell" data-execution_count="42">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb66"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb66-1"><a href="#cb66-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> met <span class="kw">in</span> pool:</span>
+<span id="cb66-2"><a href="#cb66-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> HPM_I <span class="im">as</span> model:</span>
+<span id="cb66-3"><a href="#cb66-3" aria-hidden="true" tabindex="-1"></a>        dm <span class="op">=</span> model.add_boundary(met, <span class="bu">type</span><span class="op">=</span><span class="st">"demand"</span>)</span>
+<span id="cb66-4"><a href="#cb66-4" aria-hidden="true" tabindex="-1"></a>        model.objective <span class="op">=</span> dm</span>
+<span id="cb66-5"><a href="#cb66-5" aria-hidden="true" tabindex="-1"></a>        sol <span class="op">=</span> model.optimize()</span>
+<span id="cb66-6"><a href="#cb66-6" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(met.<span class="bu">id</span>, met.name, sol.objective_value)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>MAM10012c cofactor_pool_biomass 0.0
+MAM10013c protein_pool_biomass 2.0408163265306123
+MAM10014c lipid_pool_biomass 0.0
+MAM10015c metabolite_pool_biomass 0.42372881355932207</code></pre>
+</div>
+</div>
+<p><em>Protein and small metabolite pools restore after add more amino acids</em></p>
+</section>
+<section id="lipid" class="level3">
+<h3 class="anchored" data-anchor-id="lipid">Lipid</h3>
+<div id="60292cf1" class="cell" data-execution_count="43">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb68"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb68-1"><a href="#cb68-1" aria-hidden="true" tabindex="-1"></a>exo_medium_aa_lipid <span class="op">=</span> exo_medium_aa.copy()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="8132afc5" class="cell" data-execution_count="44">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb69"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb69-1"><a href="#cb69-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(exo_medium_aa_lipid))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>48</code></pre>
+</div>
+</div>
+<div id="49248f91" class="cell" data-execution_count="45">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb71"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb71-1"><a href="#cb71-1" aria-hidden="true" tabindex="-1"></a>exo_medium_aa_lipid.update({</span>
+<span id="cb71-2"><a href="#cb71-2" aria-hidden="true" tabindex="-1"></a>    <span class="co"># lipid pool rescue</span></span>
+<span id="cb71-3"><a href="#cb71-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"MAR09285"</span>: <span class="fl">1.0</span>,   <span class="co"># cholesterol</span></span>
+<span id="cb71-4"><a href="#cb71-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"MAR09083"</span>: <span class="fl">1.0</span>,   <span class="co"># choline</span></span>
+<span id="cb71-5"><a href="#cb71-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"MAR00611"</span>: <span class="fl">1.0</span>,   <span class="co"># palmitate</span></span>
+<span id="cb71-6"><a href="#cb71-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"MAR00656"</span>: <span class="fl">1.0</span>,   <span class="co"># PE-LD pool</span></span>
+<span id="cb71-7"><a href="#cb71-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"MAR00658"</span>: <span class="fl">0.5</span>,   <span class="co"># PG-CL pool</span></span>
+<span id="cb71-8"><a href="#cb71-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">"MAR00661"</span>: <span class="fl">0.5</span>,   <span class="co"># PS-LD pool</span></span>
+<span id="cb71-9"><a href="#cb71-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">"MAR00714"</span>: <span class="fl">0.5</span>,   <span class="co"># cholesterol-ester pool</span></span>
+<span id="cb71-10"><a href="#cb71-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">"MAR12127"</span>: <span class="fl">0.5</span>,   <span class="co"># PI pool</span></span>
+<span id="cb71-11"><a href="#cb71-11" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="79360744" class="cell" data-execution_count="46">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb72"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb72-1"><a href="#cb72-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(exo_medium_aa_lipid))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>55</code></pre>
+</div>
+</div>
+<p>Apply medium.</p>
+<div id="00f90c58" class="cell" data-execution_count="47">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb74"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb74-1"><a href="#cb74-1" aria-hidden="true" tabindex="-1"></a>HPM_E.medium <span class="op">=</span> exo_medium_aa.copy()</span>
+<span id="cb74-2"><a href="#cb74-2" aria-hidden="true" tabindex="-1"></a>exchange_ids <span class="op">=</span> [r.<span class="bu">id</span> <span class="cf">for</span> r <span class="kw">in</span> HPM_I.exchanges]</span>
+<span id="cb74-3"><a href="#cb74-3" aria-hidden="true" tabindex="-1"></a>missing_exchanges <span class="op">=</span> [r_id <span class="cf">for</span> r_id <span class="kw">in</span> exo_medium_aa <span class="cf">if</span> r_id <span class="kw">not</span> <span class="kw">in</span> exchange_ids]</span>
+<span id="cb74-4"><a href="#cb74-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb74-5"><a href="#cb74-5" aria-hidden="true" tabindex="-1"></a>added_exchanges <span class="op">=</span> []</span>
+<span id="cb74-6"><a href="#cb74-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> r_id <span class="kw">in</span> missing_exchanges:</span>
+<span id="cb74-7"><a href="#cb74-7" aria-hidden="true" tabindex="-1"></a>    added_exchanges.append(HM_G.reactions.get_by_id(r_id))</span>
+<span id="cb74-8"><a href="#cb74-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb74-9"><a href="#cb74-9" aria-hidden="true" tabindex="-1"></a>HPM_I.add_reactions(added_exchanges)</span>
+<span id="cb74-10"><a href="#cb74-10" aria-hidden="true" tabindex="-1"></a>HPM_I.medium <span class="op">=</span> exo_medium_aa.copy()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="f124c1d5" class="cell" data-execution_count="48">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb75"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb75-1"><a href="#cb75-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> objective <span class="kw">in</span> [<span class="st">'MAR13082_noDNA'</span>, <span class="st">'BIOMASS_HI'</span>]:</span>
+<span id="cb75-2"><a href="#cb75-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> model <span class="kw">in</span> [HPM_E, HPM_I]:</span>
+<span id="cb75-3"><a href="#cb75-3" aria-hidden="true" tabindex="-1"></a>        <span class="cf">with</span> model <span class="im">as</span> m:</span>
+<span id="cb75-4"><a href="#cb75-4" aria-hidden="true" tabindex="-1"></a>            m.objective <span class="op">=</span> objective</span>
+<span id="cb75-5"><a href="#cb75-5" aria-hidden="true" tabindex="-1"></a>            <span class="bu">print</span>(objective, m.slim_optimize())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>MAR13082_noDNA 0.0
+MAR13082_noDNA 0.0
+BIOMASS_HI 3.392173684263926
+BIOMASS_HI 3.350656596787066</code></pre>
+</div>
+</div>
+<div id="c1461b8b" class="cell" data-execution_count="49">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb77"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb77-1"><a href="#cb77-1" aria-hidden="true" tabindex="-1"></a>solution_exo_aa_lipid_e <span class="op">=</span> HPM_E.optimize()</span>
+<span id="cb77-2"><a href="#cb77-2" aria-hidden="true" tabindex="-1"></a>solution_exo_aa_lipid_i <span class="op">=</span> HPM_I.optimize()</span>
+<span id="cb77-3"><a href="#cb77-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb77-4"><a href="#cb77-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> r <span class="kw">in</span> pool_reactions:</span>
+<span id="cb77-5"><a href="#cb77-5" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(r, solution_exo_aa_lipid_e.fluxes[r], solution_exo_aa_lipid_i.fluxes[r])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>MAR10062 0.0 0.0
+MAR10063 0.0 0.0
+MAR10064 0.0 0.0
+MAR10065 0.0 0.0</code></pre>
+</div>
+</div>
+<div id="a771df88" class="cell" data-execution_count="50">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb79"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb79-1"><a href="#cb79-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> met <span class="kw">in</span> pool:</span>
+<span id="cb79-2"><a href="#cb79-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> HPM_E <span class="im">as</span> model:</span>
+<span id="cb79-3"><a href="#cb79-3" aria-hidden="true" tabindex="-1"></a>        dm <span class="op">=</span> model.add_boundary(met, <span class="bu">type</span><span class="op">=</span><span class="st">"demand"</span>)</span>
+<span id="cb79-4"><a href="#cb79-4" aria-hidden="true" tabindex="-1"></a>        model.objective <span class="op">=</span> dm</span>
+<span id="cb79-5"><a href="#cb79-5" aria-hidden="true" tabindex="-1"></a>        sol <span class="op">=</span> model.optimize()</span>
+<span id="cb79-6"><a href="#cb79-6" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(met.<span class="bu">id</span>, met.name, sol.objective_value)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>MAM10012c cofactor_pool_biomass 0.0
+MAM10013c protein_pool_biomass 2.0408163265306123
+MAM10014c lipid_pool_biomass 0.0
+MAM10015c metabolite_pool_biomass 0.42372881355932207</code></pre>
+</div>
+</div>
+<div id="7ff87ab0" class="cell" data-execution_count="51">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb81"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb81-1"><a href="#cb81-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> met <span class="kw">in</span> pool:</span>
+<span id="cb81-2"><a href="#cb81-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> HPM_I <span class="im">as</span> model:</span>
+<span id="cb81-3"><a href="#cb81-3" aria-hidden="true" tabindex="-1"></a>        dm <span class="op">=</span> model.add_boundary(met, <span class="bu">type</span><span class="op">=</span><span class="st">"demand"</span>)</span>
+<span id="cb81-4"><a href="#cb81-4" aria-hidden="true" tabindex="-1"></a>        model.objective <span class="op">=</span> dm</span>
+<span id="cb81-5"><a href="#cb81-5" aria-hidden="true" tabindex="-1"></a>        sol <span class="op">=</span> model.optimize()</span>
+<span id="cb81-6"><a href="#cb81-6" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(met.<span class="bu">id</span>, met.name, sol.objective_value)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>MAM10012c cofactor_pool_biomass 0.0
+MAM10013c protein_pool_biomass 2.0408163265306123
+MAM10014c lipid_pool_biomass 0.0
+MAM10015c metabolite_pool_biomass 0.42372881355932207</code></pre>
+</div>
+</div>
+<p><em>After add lipid precursor and pools, lipid biomass component were not restored.</em></p>
+</section>
+<section id="cofactors" class="level3">
+<h3 class="anchored" data-anchor-id="cofactors">Cofactors</h3>
+<div id="7c61a31d" class="cell" data-execution_count="52">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb83"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb83-1"><a href="#cb83-1" aria-hidden="true" tabindex="-1"></a>exo_medium_aa_lipid_cofactors <span class="op">=</span> exo_medium_aa_lipid.copy()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="17755fd0" class="cell" data-execution_count="53">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb84"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb84-1"><a href="#cb84-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(exo_medium_aa_lipid_cofactors))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>55</code></pre>
+</div>
+</div>
+<div id="f7026d1a" class="cell" data-execution_count="54">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb86"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb86-1"><a href="#cb86-1" aria-hidden="true" tabindex="-1"></a>exo_medium_aa_lipid_cofactors.update({</span>
+<span id="cb86-2"><a href="#cb86-2" aria-hidden="true" tabindex="-1"></a>    <span class="co"># cofactor/vitamin support</span></span>
+<span id="cb86-3"><a href="#cb86-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"MAR09143"</span>: <span class="fl">0.1</span>,   <span class="co"># riboflavin</span></span>
+<span id="cb86-4"><a href="#cb86-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"MAR09167"</span>: <span class="fl">0.01</span>,  <span class="co"># lipoic acid</span></span>
+<span id="cb86-5"><a href="#cb86-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"MAR09269"</span>: <span class="fl">0.01</span>,  <span class="co"># cobalamin</span></span>
+<span id="cb86-6"><a href="#cb86-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"MAR10496"</span>: <span class="fl">0.01</span>,  <span class="co"># tetrahydrobiopterin</span></span>
+<span id="cb86-7"><a href="#cb86-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"MAR09400"</span>: <span class="fl">0.1</span>,   <span class="co"># pyridoxal</span></span>
+<span id="cb86-8"><a href="#cb86-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">"MAR09159"</span>: <span class="fl">0.1</span>,   <span class="co"># thiamin</span></span>
+<span id="cb86-9"><a href="#cb86-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">"MAR09109"</span>: <span class="fl">0.1</span>,   <span class="co"># biotin</span></span>
+<span id="cb86-10"><a href="#cb86-10" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="54d13f2a" class="cell" data-execution_count="55">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb87"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb87-1"><a href="#cb87-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(exo_medium_aa_lipid_cofactors))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>60</code></pre>
+</div>
+</div>
+<div id="ad56625c" class="cell" data-execution_count="56">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb89"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb89-1"><a href="#cb89-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> objective <span class="kw">in</span> [<span class="st">'MAR13082_noDNA'</span>, <span class="st">'BIOMASS_HI'</span>]:</span>
+<span id="cb89-2"><a href="#cb89-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> model <span class="kw">in</span> [HPM_E, HPM_I]:</span>
+<span id="cb89-3"><a href="#cb89-3" aria-hidden="true" tabindex="-1"></a>        <span class="cf">with</span> model <span class="im">as</span> m:</span>
+<span id="cb89-4"><a href="#cb89-4" aria-hidden="true" tabindex="-1"></a>            m.objective <span class="op">=</span> objective</span>
+<span id="cb89-5"><a href="#cb89-5" aria-hidden="true" tabindex="-1"></a>            <span class="bu">print</span>(objective, m.slim_optimize())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>MAR13082_noDNA 0.0
+MAR13082_noDNA 0.0
+BIOMASS_HI 3.392173684263926
+BIOMASS_HI 3.350656596787066</code></pre>
+</div>
+</div>
+<div id="fce8fe72" class="cell" data-execution_count="57">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb91"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb91-1"><a href="#cb91-1" aria-hidden="true" tabindex="-1"></a>solution_exo_aa_lipid_cofactors_e <span class="op">=</span> HPM_E.optimize()</span>
+<span id="cb91-2"><a href="#cb91-2" aria-hidden="true" tabindex="-1"></a>solution_exo_aa_lipid_cofactors_i <span class="op">=</span> HPM_I.optimize()</span>
+<span id="cb91-3"><a href="#cb91-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb91-4"><a href="#cb91-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> r <span class="kw">in</span> pool_reactions:</span>
+<span id="cb91-5"><a href="#cb91-5" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(r, solution_exo_aa_lipid_cofactors_e.fluxes[r], solution_exo_aa_lipid_cofactors_i.fluxes[r])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>MAR10062 0.0 0.0
+MAR10063 0.0 0.0
+MAR10064 0.0 0.0
+MAR10065 0.0 0.0</code></pre>
+</div>
+</div>
+<div id="c889a81a" class="cell" data-execution_count="58">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb93"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb93-1"><a href="#cb93-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> met <span class="kw">in</span> pool:</span>
+<span id="cb93-2"><a href="#cb93-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> HPM_E <span class="im">as</span> model:</span>
+<span id="cb93-3"><a href="#cb93-3" aria-hidden="true" tabindex="-1"></a>        dm <span class="op">=</span> model.add_boundary(met, <span class="bu">type</span><span class="op">=</span><span class="st">"demand"</span>)</span>
+<span id="cb93-4"><a href="#cb93-4" aria-hidden="true" tabindex="-1"></a>        model.objective <span class="op">=</span> dm</span>
+<span id="cb93-5"><a href="#cb93-5" aria-hidden="true" tabindex="-1"></a>        sol <span class="op">=</span> model.optimize()</span>
+<span id="cb93-6"><a href="#cb93-6" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(met.<span class="bu">id</span>, met.name, sol.objective_value)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>MAM10012c cofactor_pool_biomass 0.0
+MAM10013c protein_pool_biomass 2.0408163265306123
+MAM10014c lipid_pool_biomass 0.0
+MAM10015c metabolite_pool_biomass 0.42372881355932207</code></pre>
+</div>
+</div>
+<div id="76c5b26c" class="cell" data-execution_count="59">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb95"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb95-1"><a href="#cb95-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> met <span class="kw">in</span> pool:</span>
+<span id="cb95-2"><a href="#cb95-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> HPM_I <span class="im">as</span> model:</span>
+<span id="cb95-3"><a href="#cb95-3" aria-hidden="true" tabindex="-1"></a>        dm <span class="op">=</span> model.add_boundary(met, <span class="bu">type</span><span class="op">=</span><span class="st">"demand"</span>)</span>
+<span id="cb95-4"><a href="#cb95-4" aria-hidden="true" tabindex="-1"></a>        model.objective <span class="op">=</span> dm</span>
+<span id="cb95-5"><a href="#cb95-5" aria-hidden="true" tabindex="-1"></a>        sol <span class="op">=</span> model.optimize()</span>
+<span id="cb95-6"><a href="#cb95-6" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(met.<span class="bu">id</span>, met.name, sol.objective_value)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>MAM10012c cofactor_pool_biomass 0.0
+MAM10013c protein_pool_biomass 2.0408163265306123
+MAM10014c lipid_pool_biomass 0.0
+MAM10015c metabolite_pool_biomass 0.42372881355932207</code></pre>
+</div>
+</div>
+<p><em>Essential cofactors based on MetabolicTasks could not restore biomass-maintenance.</em></p>
+</section>
+<section id="more-vitamins" class="level3">
+<h3 class="anchored" data-anchor-id="more-vitamins">More vitamins</h3>
+<div id="c72beeb3" class="cell" data-execution_count="60">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb97"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb97-1"><a href="#cb97-1" aria-hidden="true" tabindex="-1"></a>exo_medium_aa_lipid_cofactors_vitamins <span class="op">=</span> exo_medium_aa_lipid_cofactors.copy()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="ac0fb2a7" class="cell" data-execution_count="61">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb98"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb98-1"><a href="#cb98-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(exo_medium_aa_lipid_cofactors_vitamins))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>60</code></pre>
+</div>
+</div>
+<div id="ee9f7df4" class="cell" data-execution_count="62">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb100"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb100-1"><a href="#cb100-1" aria-hidden="true" tabindex="-1"></a>exo_medium_aa_lipid_cofactors.update({</span>
+<span id="cb100-2"><a href="#cb100-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"MAR01939"</span>: <span class="fl">0.01</span>,    <span class="co"># FAD</span></span>
+<span id="cb100-3"><a href="#cb100-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"MAR08966"</span>: <span class="fl">1.0</span>,     <span class="co"># ubiquinone</span></span>
+<span id="cb100-4"><a href="#cb100-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"MAR09152"</span>: <span class="fl">0.01</span>,    <span class="co"># alpha-tocotrienol</span></span>
+<span id="cb100-5"><a href="#cb100-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"MAR09154"</span>: <span class="fl">0.01</span>,    <span class="co"># gamma-tocotrienol</span></span>
+<span id="cb100-6"><a href="#cb100-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"MAR09215"</span>: <span class="fl">0.05</span>,    <span class="co"># calcidiol / vitamin D-related</span></span>
+<span id="cb100-7"><a href="#cb100-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"MAR09232"</span>: <span class="fl">1.0</span>,     <span class="co"># pentaglutamyl-folate(DHF)</span></span>
+<span id="cb100-8"><a href="#cb100-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">"MAR09238"</span>: <span class="fl">0.1</span>,     <span class="co"># hexaglutamyl-folate(THF)</span></span>
+<span id="cb100-9"><a href="#cb100-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">"MAR09404"</span>: <span class="fl">0.1</span>,     <span class="co"># retinoate</span></span>
+<span id="cb100-10"><a href="#cb100-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">"MAR09691"</span>: <span class="fl">0.01</span>,    <span class="co"># pyridoxal-phosphate</span></span>
+<span id="cb100-11"><a href="#cb100-11" aria-hidden="true" tabindex="-1"></a>    <span class="co"># update folate, previously 1000.0 &lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;GOTCHA</span></span>
+<span id="cb100-12"><a href="#cb100-12" aria-hidden="true" tabindex="-1"></a>    <span class="st">"MAR09146"</span>: <span class="fl">1.0</span>,     <span class="co"># folate</span></span>
+<span id="cb100-13"><a href="#cb100-13" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="cedeb5fc" class="cell" data-execution_count="63">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb101"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb101-1"><a href="#cb101-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(exo_medium_aa_lipid_cofactors))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>69</code></pre>
+</div>
+</div>
+<p>Safely apply medium.</p>
+<div id="61273bcc" class="cell" data-execution_count="64">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb103"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb103-1"><a href="#cb103-1" aria-hidden="true" tabindex="-1"></a>exchange_ids <span class="op">=</span> [r.<span class="bu">id</span> <span class="cf">for</span> r <span class="kw">in</span> HPM_E.exchanges]</span>
+<span id="cb103-2"><a href="#cb103-2" aria-hidden="true" tabindex="-1"></a>missing_exchanges <span class="op">=</span> [r_id <span class="cf">for</span> r_id <span class="kw">in</span> exo_medium_aa_lipid_cofactors <span class="cf">if</span> r_id <span class="kw">not</span> <span class="kw">in</span> exchange_ids]</span>
+<span id="cb103-3"><a href="#cb103-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb103-4"><a href="#cb103-4" aria-hidden="true" tabindex="-1"></a>added_exchanges <span class="op">=</span> []</span>
+<span id="cb103-5"><a href="#cb103-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> r_id <span class="kw">in</span> missing_exchanges:</span>
+<span id="cb103-6"><a href="#cb103-6" aria-hidden="true" tabindex="-1"></a>    added_exchanges.append(HM_G.reactions.get_by_id(r_id))</span>
+<span id="cb103-7"><a href="#cb103-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb103-8"><a href="#cb103-8" aria-hidden="true" tabindex="-1"></a>HPM_E.add_reactions(added_exchanges)</span>
+<span id="cb103-9"><a href="#cb103-9" aria-hidden="true" tabindex="-1"></a>HPM_E.medium <span class="op">=</span> exo_medium_aa_lipid_cofactors.copy()</span>
+<span id="cb103-10"><a href="#cb103-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb103-11"><a href="#cb103-11" aria-hidden="true" tabindex="-1"></a>exchange_ids <span class="op">=</span> [r.<span class="bu">id</span> <span class="cf">for</span> r <span class="kw">in</span> HPM_I.exchanges]</span>
+<span id="cb103-12"><a href="#cb103-12" aria-hidden="true" tabindex="-1"></a>missing_exchanges <span class="op">=</span> [r_id <span class="cf">for</span> r_id <span class="kw">in</span> exo_medium_aa_lipid_cofactors <span class="cf">if</span> r_id <span class="kw">not</span> <span class="kw">in</span> exchange_ids]</span>
+<span id="cb103-13"><a href="#cb103-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb103-14"><a href="#cb103-14" aria-hidden="true" tabindex="-1"></a>added_exchanges <span class="op">=</span> []</span>
+<span id="cb103-15"><a href="#cb103-15" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> r_id <span class="kw">in</span> missing_exchanges:</span>
+<span id="cb103-16"><a href="#cb103-16" aria-hidden="true" tabindex="-1"></a>    added_exchanges.append(HM_G.reactions.get_by_id(r_id))</span>
+<span id="cb103-17"><a href="#cb103-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb103-18"><a href="#cb103-18" aria-hidden="true" tabindex="-1"></a>HPM_I.add_reactions(added_exchanges)</span>
+<span id="cb103-19"><a href="#cb103-19" aria-hidden="true" tabindex="-1"></a>HPM_I.medium <span class="op">=</span> exo_medium_aa_lipid_cofactors.copy()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="383763a4" class="cell" data-execution_count="65">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb104"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb104-1"><a href="#cb104-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> objective <span class="kw">in</span> [<span class="st">'MAR13082_noDNA'</span>, <span class="st">'BIOMASS_HI'</span>]:</span>
+<span id="cb104-2"><a href="#cb104-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> model <span class="kw">in</span> [HPM_E, HPM_I]:</span>
+<span id="cb104-3"><a href="#cb104-3" aria-hidden="true" tabindex="-1"></a>        <span class="cf">with</span> model <span class="im">as</span> m:</span>
+<span id="cb104-4"><a href="#cb104-4" aria-hidden="true" tabindex="-1"></a>            m.objective <span class="op">=</span> objective</span>
+<span id="cb104-5"><a href="#cb104-5" aria-hidden="true" tabindex="-1"></a>            <span class="bu">print</span>(objective, m.slim_optimize())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>MAR13082_noDNA 0.37885245591104544
+MAR13082_noDNA 0.0
+BIOMASS_HI 4.854235003818692
+BIOMASS_HI 4.411426801475415</code></pre>
+</div>
+</div>
+<div id="acfd5596" class="cell" data-execution_count="66">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb106"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb106-1"><a href="#cb106-1" aria-hidden="true" tabindex="-1"></a>solution_exo_aa_lipid_cofactors_e <span class="op">=</span> HPM_E.optimize()</span>
+<span id="cb106-2"><a href="#cb106-2" aria-hidden="true" tabindex="-1"></a>solution_exo_aa_lipid_cofactors_i <span class="op">=</span> HPM_I.optimize()</span>
+<span id="cb106-3"><a href="#cb106-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb106-4"><a href="#cb106-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> r <span class="kw">in</span> pool_reactions:</span>
+<span id="cb106-5"><a href="#cb106-5" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(r, solution_exo_aa_lipid_cofactors_e.fluxes[r], solution_exo_aa_lipid_cofactors_i.fluxes[r])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>MAR10062 2.0221249834252055 0.0
+MAR10063 0.08380216324752325 0.0
+MAR10064 0.18317516243299048 0.0
+MAR10065 0.00045462294709325453 0.0</code></pre>
+</div>
+</div>
+<div id="3286959b" class="cell" data-execution_count="67">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb108"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb108-1"><a href="#cb108-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> met <span class="kw">in</span> pool:</span>
+<span id="cb108-2"><a href="#cb108-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> HPM_E <span class="im">as</span> model:</span>
+<span id="cb108-3"><a href="#cb108-3" aria-hidden="true" tabindex="-1"></a>        dm <span class="op">=</span> model.add_boundary(met, <span class="bu">type</span><span class="op">=</span><span class="st">"demand"</span>)</span>
+<span id="cb108-4"><a href="#cb108-4" aria-hidden="true" tabindex="-1"></a>        model.objective <span class="op">=</span> dm</span>
+<span id="cb108-5"><a href="#cb108-5" aria-hidden="true" tabindex="-1"></a>        sol <span class="op">=</span> model.optimize()</span>
+<span id="cb108-6"><a href="#cb108-6" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(met.<span class="bu">id</span>, met.name, sol.objective_value)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>MAM10012c cofactor_pool_biomass 0.20733982998133943
+MAM10013c protein_pool_biomass 2.0408163265306123
+MAM10014c lipid_pool_biomass 2.4016811768237765
+MAM10015c metabolite_pool_biomass 0.42372881355932207</code></pre>
+</div>
+</div>
+<div id="742f657b" class="cell" data-execution_count="68">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb110"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb110-1"><a href="#cb110-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> met <span class="kw">in</span> pool:</span>
+<span id="cb110-2"><a href="#cb110-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> HPM_I <span class="im">as</span> model:</span>
+<span id="cb110-3"><a href="#cb110-3" aria-hidden="true" tabindex="-1"></a>        dm <span class="op">=</span> model.add_boundary(met, <span class="bu">type</span><span class="op">=</span><span class="st">"demand"</span>)</span>
+<span id="cb110-4"><a href="#cb110-4" aria-hidden="true" tabindex="-1"></a>        model.objective <span class="op">=</span> dm</span>
+<span id="cb110-5"><a href="#cb110-5" aria-hidden="true" tabindex="-1"></a>        sol <span class="op">=</span> model.optimize()</span>
+<span id="cb110-6"><a href="#cb110-6" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(met.<span class="bu">id</span>, met.name, sol.objective_value)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>MAM10012c cofactor_pool_biomass 0.0
+MAM10013c protein_pool_biomass 2.0408163265306123
+MAM10014c lipid_pool_biomass 2.4016811768237765
+MAM10015c metabolite_pool_biomass 0.4237288135593221</code></pre>
+</div>
+</div>
+<div id="40ad91cc" class="cell" data-execution_count="69">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb112"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb112-1"><a href="#cb112-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(HPM_E.medium))</span>
+<span id="cb112-2"><a href="#cb112-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(HPM_I.medium))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>69
+69</code></pre>
+</div>
+</div>
+<p><em>Host biomass-maintenance in extracellular integration were rescued but not host with intracellular pathogen.</em></p>
+</section>
+<section id="more-retinoate" class="level3">
+<h3 class="anchored" data-anchor-id="more-retinoate">More retinoate</h3>
+<p>Focus more on cofactor, particularly intracellular integration. Find blocked reactions.</p>
+<div id="ee100380" class="cell" data-execution_count="70">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb114"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb114-1"><a href="#cb114-1" aria-hidden="true" tabindex="-1"></a>cofactor_rxn <span class="op">=</span> HPM_I.reactions.get_by_id(<span class="st">"MAR10065"</span>)</span>
+<span id="cb114-2"><a href="#cb114-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb114-3"><a href="#cb114-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> met, coef <span class="kw">in</span> cofactor_rxn.metabolites.items():</span>
+<span id="cb114-4"><a href="#cb114-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> coef <span class="op">&lt;</span> <span class="dv">0</span>:</span>
+<span id="cb114-5"><a href="#cb114-5" aria-hidden="true" tabindex="-1"></a>        <span class="cf">with</span> HPM_I <span class="im">as</span> model:</span>
+<span id="cb114-6"><a href="#cb114-6" aria-hidden="true" tabindex="-1"></a>            dm <span class="op">=</span> model.add_boundary(met, <span class="bu">type</span><span class="op">=</span><span class="st">"demand"</span>)</span>
+<span id="cb114-7"><a href="#cb114-7" aria-hidden="true" tabindex="-1"></a>            model.objective <span class="op">=</span> dm</span>
+<span id="cb114-8"><a href="#cb114-8" aria-hidden="true" tabindex="-1"></a>            sol <span class="op">=</span> model.optimize()</span>
+<span id="cb114-9"><a href="#cb114-9" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> sol.objective_value <span class="op">&lt;</span> <span class="fl">1e-9</span>:</span>
+<span id="cb114-10"><a href="#cb114-10" aria-hidden="true" tabindex="-1"></a>                <span class="bu">print</span>(met.<span class="bu">id</span>, met.name, sol.objective_value)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>MAM00427r 18-hydroxy-all-trans-retinoate 0.0
+MAM01008c 4-hydroxyvitamin A1 0.0
+MAM01008r 4-hydroxyvitamin A1 0.0
+MAM01022r 4-OH-13-cis-retinal 0.0
+MAM01024r 4-OH-retinal 0.0
+MAM01026r 4-oxo-13-cis-retinoate 0.0
+MAM01028r 4-oxo-9-cis-retinal 0.0
+MAM01030r 4-oxo-9-cis-retinoyl-beta-glucuronide 0.0
+MAM01031r 4-oxo-all-trans-retinoate 0.0
+MAM01032c 4-oxoretinol 0.0</code></pre>
+</div>
+</div>
+<div id="06aa2a4b" class="cell" data-execution_count="71">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb116"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb116-1"><a href="#cb116-1" aria-hidden="true" tabindex="-1"></a>missing_retinoids <span class="op">=</span> [</span>
+<span id="cb116-2"><a href="#cb116-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"MAM00427r"</span>,</span>
+<span id="cb116-3"><a href="#cb116-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"MAM01008c"</span>,</span>
+<span id="cb116-4"><a href="#cb116-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"MAM01008r"</span>,</span>
+<span id="cb116-5"><a href="#cb116-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"MAM01022r"</span>,</span>
+<span id="cb116-6"><a href="#cb116-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"MAM01024r"</span>,</span>
+<span id="cb116-7"><a href="#cb116-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"MAM01026r"</span>,</span>
+<span id="cb116-8"><a href="#cb116-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">"MAM01028r"</span>,</span>
+<span id="cb116-9"><a href="#cb116-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">"MAM01030r"</span>,</span>
+<span id="cb116-10"><a href="#cb116-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">"MAM01031r"</span>,</span>
+<span id="cb116-11"><a href="#cb116-11" aria-hidden="true" tabindex="-1"></a>    <span class="st">"MAM01032c"</span>,</span>
+<span id="cb116-12"><a href="#cb116-12" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb116-13"><a href="#cb116-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb116-14"><a href="#cb116-14" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> met_id <span class="kw">in</span> missing_retinoids:</span>
+<span id="cb116-15"><a href="#cb116-15" aria-hidden="true" tabindex="-1"></a>    met <span class="op">=</span> HPM_I.metabolites.get_by_id(met_id)</span>
+<span id="cb116-16"><a href="#cb116-16" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(met_id, met.name)</span>
+<span id="cb116-17"><a href="#cb116-17" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> rxn <span class="kw">in</span> met.reactions:</span>
+<span id="cb116-18"><a href="#cb116-18" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> rxn.metabolites[met] <span class="op">&gt;</span> <span class="dv">0</span>:</span>
+<span id="cb116-19"><a href="#cb116-19" aria-hidden="true" tabindex="-1"></a>            <span class="bu">print</span>(rxn.<span class="bu">id</span>, rxn.name, rxn.bounds)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>MAM00427r 18-hydroxy-all-trans-retinoate
+MAR06658  (0.0, 1000.0)
+MAM01008c 4-hydroxyvitamin A1
+MAR06641  (0.0, 1000.0)
+MAM01008r 4-hydroxyvitamin A1
+MAR06642  (0.0, 1000.0)
+MAM01022r 4-OH-13-cis-retinal
+MAR06678  (0.0, 1000.0)
+MAM01024r 4-OH-retinal
+MAR06649  (0.0, 1000.0)
+MAM01026r 4-oxo-13-cis-retinoate
+MAR06682  (0.0, 1000.0)
+MAM01028r 4-oxo-9-cis-retinal
+MAR06656  (0.0, 1000.0)
+MAM01030r 4-oxo-9-cis-retinoyl-beta-glucuronide
+MAR06669  (0.0, 1000.0)
+MAM01031r 4-oxo-all-trans-retinoate
+MAR06703  (0.0, 1000.0)
+MAM01032c 4-oxoretinol
+MAR06634  (0.0, 1000.0)</code></pre>
+</div>
+</div>
+<div id="9f847bb0" class="cell" data-execution_count="72">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb118"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb118-1"><a href="#cb118-1" aria-hidden="true" tabindex="-1"></a>retinoid_rxns <span class="op">=</span> [</span>
+<span id="cb118-2"><a href="#cb118-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"MAR06658"</span>, <span class="st">"MAR06641"</span>, <span class="st">"MAR06642"</span>, <span class="st">"MAR06678"</span>, <span class="st">"MAR06649"</span>,</span>
+<span id="cb118-3"><a href="#cb118-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"MAR06682"</span>, <span class="st">"MAR06656"</span>, <span class="st">"MAR06669"</span>, <span class="st">"MAR06703"</span>, <span class="st">"MAR06634"</span></span>
+<span id="cb118-4"><a href="#cb118-4" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb118-5"><a href="#cb118-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb118-6"><a href="#cb118-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> rxn_id <span class="kw">in</span> retinoid_rxns:</span>
+<span id="cb118-7"><a href="#cb118-7" aria-hidden="true" tabindex="-1"></a>    rxn <span class="op">=</span> HPM_I.reactions.get_by_id(rxn_id)</span>
+<span id="cb118-8"><a href="#cb118-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(rxn_id, rxn.name)</span>
+<span id="cb118-9"><a href="#cb118-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb118-10"><a href="#cb118-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> met, coef <span class="kw">in</span> rxn.metabolites.items():</span>
+<span id="cb118-11"><a href="#cb118-11" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> coef <span class="op">&lt;</span> <span class="dv">0</span>:</span>
+<span id="cb118-12"><a href="#cb118-12" aria-hidden="true" tabindex="-1"></a>            <span class="cf">with</span> HPM_I <span class="im">as</span> model:</span>
+<span id="cb118-13"><a href="#cb118-13" aria-hidden="true" tabindex="-1"></a>                dm <span class="op">=</span> model.add_boundary(met, <span class="bu">type</span><span class="op">=</span><span class="st">"demand"</span>)</span>
+<span id="cb118-14"><a href="#cb118-14" aria-hidden="true" tabindex="-1"></a>                model.objective <span class="op">=</span> dm</span>
+<span id="cb118-15"><a href="#cb118-15" aria-hidden="true" tabindex="-1"></a>                sol <span class="op">=</span> model.optimize()</span>
+<span id="cb118-16"><a href="#cb118-16" aria-hidden="true" tabindex="-1"></a>                <span class="cf">if</span> sol.objective_value <span class="op">&lt;</span> <span class="fl">1e-9</span>:</span>
+<span id="cb118-17"><a href="#cb118-17" aria-hidden="true" tabindex="-1"></a>                    <span class="bu">print</span>(<span class="st">"blocked substrate:"</span>, met.<span class="bu">id</span>, met.name)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>MAR06658 
+blocked substrate: MAM02833r retinoate
+MAR06641 
+blocked substrate: MAM02834c retinol
+MAR06642 
+blocked substrate: MAM02834r retinol
+MAR06678 
+blocked substrate: MAM00349r 13-cis-retinal
+MAR06649 
+blocked substrate: MAM02832r retinal
+MAR06682 
+blocked substrate: MAM00350r 13-cis-retinoate
+MAR06656 
+blocked substrate: MAM01023r 4-OH-9-cis-retinal
+MAR06669 
+blocked substrate: MAM01029r 4-oxo-9-cis-retinoate
+MAR06703 
+blocked substrate: MAM00993r 4-hydroxy-all-trans-retinoate
+MAR06634 
+blocked substrate: MAM02834c retinol</code></pre>
+</div>
+</div>
+<div id="b93c1101" class="cell" data-execution_count="73">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb120"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb120-1"><a href="#cb120-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> keyword <span class="kw">in</span> [<span class="st">"retinol"</span>, <span class="st">"retinal"</span>, <span class="st">"retinoate"</span>]:</span>
+<span id="cb120-2"><a href="#cb120-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(keyword)</span>
+<span id="cb120-3"><a href="#cb120-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> rxn <span class="kw">in</span> HPM_I.exchanges:</span>
+<span id="cb120-4"><a href="#cb120-4" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> keyword.lower() <span class="kw">in</span> rxn.name.lower():</span>
+<span id="cb120-5"><a href="#cb120-5" aria-hidden="true" tabindex="-1"></a>            <span class="bu">print</span>(rxn.<span class="bu">id</span>, rxn.name)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>retinol
+MAR00693 Exchange of 9-cis-retinol
+MAR00694 Exchange of 11-cis-retinol
+MAR09147 Exchange of retinol
+retinal
+MAR10492 Exchange of retinal
+retinoate
+MAR09404 Exchange of retinoate
+MAR11895 Exchange of 13-cis-retinoate
+MAR11897 Exchange of 9-cis-retinoate</code></pre>
+</div>
+</div>
+<div id="7c3a73bf" class="cell" data-execution_count="74">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb122"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb122-1"><a href="#cb122-1" aria-hidden="true" tabindex="-1"></a>exo_medium_aa_lipid_cofactors_retinoate <span class="op">=</span> exo_medium_aa_lipid_cofactors.copy()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="57c6365a" class="cell" data-execution_count="75">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb123"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb123-1"><a href="#cb123-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(exo_medium_aa_lipid_cofactors_retinoate))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>69</code></pre>
+</div>
+</div>
+<div id="25fc37ad" class="cell" data-execution_count="76">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb125"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb125-1"><a href="#cb125-1" aria-hidden="true" tabindex="-1"></a>exo_medium_aa_lipid_cofactors_retinoate.update({</span>
+<span id="cb125-2"><a href="#cb125-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"MAR09404"</span>: <span class="fl">1.0</span>,    <span class="co"># retinoate</span></span>
+<span id="cb125-3"><a href="#cb125-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"MAR11895"</span>: <span class="fl">1.0</span>,    <span class="co"># 13-cis-retinoate</span></span>
+<span id="cb125-4"><a href="#cb125-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"MAR11897"</span>: <span class="fl">1.0</span>,    <span class="co"># 9-cis-retinoate, if present</span></span>
+<span id="cb125-5"><a href="#cb125-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"MAR00694"</span>: <span class="fl">1.0</span>,    <span class="co"># 11-cis-retinol</span></span>
+<span id="cb125-6"><a href="#cb125-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"MAR00693"</span>: <span class="fl">1.0</span>,    <span class="co"># 9-cis-retinol</span></span>
+<span id="cb125-7"><a href="#cb125-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"MAR09147"</span>: <span class="fl">1.0</span>,    <span class="co"># retinol</span></span>
+<span id="cb125-8"><a href="#cb125-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">"MAR10492"</span>: <span class="fl">1.0</span>,    <span class="co"># retinal</span></span>
+<span id="cb125-9"><a href="#cb125-9" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="1ea8a309" class="cell" data-execution_count="77">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb126"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb126-1"><a href="#cb126-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(exo_medium_aa_lipid_cofactors_retinoate))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>75</code></pre>
+</div>
+</div>
+<p>Apply medium.</p>
+<div id="ef3fb46d" class="cell" data-execution_count="78">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb128"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb128-1"><a href="#cb128-1" aria-hidden="true" tabindex="-1"></a>exchange_ids <span class="op">=</span> [r.<span class="bu">id</span> <span class="cf">for</span> r <span class="kw">in</span> HPM_E.exchanges]</span>
+<span id="cb128-2"><a href="#cb128-2" aria-hidden="true" tabindex="-1"></a>missing_exchanges <span class="op">=</span> [r_id <span class="cf">for</span> r_id <span class="kw">in</span> exo_medium_aa_lipid_cofactors_retinoate <span class="cf">if</span> r_id <span class="kw">not</span> <span class="kw">in</span> exchange_ids]</span>
+<span id="cb128-3"><a href="#cb128-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb128-4"><a href="#cb128-4" aria-hidden="true" tabindex="-1"></a>added_exchanges <span class="op">=</span> []</span>
+<span id="cb128-5"><a href="#cb128-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> r_id <span class="kw">in</span> missing_exchanges:</span>
+<span id="cb128-6"><a href="#cb128-6" aria-hidden="true" tabindex="-1"></a>    added_exchanges.append(HM_G.reactions.get_by_id(r_id))</span>
+<span id="cb128-7"><a href="#cb128-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb128-8"><a href="#cb128-8" aria-hidden="true" tabindex="-1"></a>HPM_E.add_reactions(added_exchanges)</span>
+<span id="cb128-9"><a href="#cb128-9" aria-hidden="true" tabindex="-1"></a>HPM_E.medium <span class="op">=</span> exo_medium_aa_lipid_cofactors_retinoate.copy()</span>
+<span id="cb128-10"><a href="#cb128-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb128-11"><a href="#cb128-11" aria-hidden="true" tabindex="-1"></a>exchange_ids <span class="op">=</span> [r.<span class="bu">id</span> <span class="cf">for</span> r <span class="kw">in</span> HPM_I.exchanges]</span>
+<span id="cb128-12"><a href="#cb128-12" aria-hidden="true" tabindex="-1"></a>missing_exchanges <span class="op">=</span> [r_id <span class="cf">for</span> r_id <span class="kw">in</span> exo_medium_aa_lipid_cofactors_retinoate <span class="cf">if</span> r_id <span class="kw">not</span> <span class="kw">in</span> exchange_ids]</span>
+<span id="cb128-13"><a href="#cb128-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb128-14"><a href="#cb128-14" aria-hidden="true" tabindex="-1"></a>added_exchanges <span class="op">=</span> []</span>
+<span id="cb128-15"><a href="#cb128-15" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> r_id <span class="kw">in</span> missing_exchanges:</span>
+<span id="cb128-16"><a href="#cb128-16" aria-hidden="true" tabindex="-1"></a>    added_exchanges.append(HM_G.reactions.get_by_id(r_id))</span>
+<span id="cb128-17"><a href="#cb128-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb128-18"><a href="#cb128-18" aria-hidden="true" tabindex="-1"></a>HPM_I.add_reactions(added_exchanges)</span>
+<span id="cb128-19"><a href="#cb128-19" aria-hidden="true" tabindex="-1"></a>HPM_I.medium <span class="op">=</span> exo_medium_aa_lipid_cofactors_retinoate.copy()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="391b6a64" class="cell" data-execution_count="79">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb129"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb129-1"><a href="#cb129-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> objective <span class="kw">in</span> [<span class="st">'MAR13082_noDNA'</span>, <span class="st">'BIOMASS_HI'</span>]:</span>
+<span id="cb129-2"><a href="#cb129-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> model <span class="kw">in</span> [HPM_E, HPM_I]:</span>
+<span id="cb129-3"><a href="#cb129-3" aria-hidden="true" tabindex="-1"></a>        <span class="cf">with</span> model <span class="im">as</span> m:</span>
+<span id="cb129-4"><a href="#cb129-4" aria-hidden="true" tabindex="-1"></a>            m.objective <span class="op">=</span> objective</span>
+<span id="cb129-5"><a href="#cb129-5" aria-hidden="true" tabindex="-1"></a>            <span class="bu">print</span>(objective, m.slim_optimize())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>MAR13082_noDNA 0.3788524559110455
+MAR13082_noDNA 0.37885245591104544
+BIOMASS_HI 4.888149201295648
+BIOMASS_HI 4.445795306953418</code></pre>
+</div>
+</div>
+<div id="601c380e" class="cell" data-execution_count="80">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb131"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb131-1"><a href="#cb131-1" aria-hidden="true" tabindex="-1"></a>solution_exo_aa_lipid_co_retinoate_e <span class="op">=</span> HPM_E.optimize()</span>
+<span id="cb131-2"><a href="#cb131-2" aria-hidden="true" tabindex="-1"></a>solution_exo_aa_lipid_co_retinoate_i <span class="op">=</span> HPM_I.optimize()</span>
+<span id="cb131-3"><a href="#cb131-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb131-4"><a href="#cb131-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> r <span class="kw">in</span> pool_reactions:</span>
+<span id="cb131-5"><a href="#cb131-5" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(r, solution_exo_aa_lipid_co_retinoate_e.fluxes[r], solution_exo_aa_lipid_co_retinoate_i.fluxes[r])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>MAR10062 2.022124983425205 2.022124983425205
+MAR10063 0.08380216324752325 0.08380216324752325
+MAR10064 0.18317516243299045 0.18317516243299045
+MAR10065 0.0004546229470932544 0.0004546229470932544</code></pre>
+</div>
+</div>
+<p><em>This process is to rescue model growth driven by the model need, this may not reflect the real condition.</em></p>
+<div id="758eb9ee" class="cell" data-execution_count="81">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb133"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb133-1"><a href="#cb133-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(HPM_E.medium))</span>
+<span id="cb133-2"><a href="#cb133-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(HPM_I.medium))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>75
+75</code></pre>
+</div>
+</div>
+</section>
+<section id="export-model" class="level3">
+<h3 class="anchored" data-anchor-id="export-model">Export model</h3>
+<div id="88648300" class="cell" data-execution_count="165">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb135"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb135-1"><a href="#cb135-1" aria-hidden="true" tabindex="-1"></a>cobra.io.write_sbml_model(HPM_E, MODEL_PATH <span class="op">/</span> <span class="st">'HPM_E_RESCUED.xml'</span>)</span>
+<span id="cb135-2"><a href="#cb135-2" aria-hidden="true" tabindex="-1"></a>cobra.io.validate_sbml_model(MODEL_PATH <span class="op">/</span> <span class="st">'HPM_E_RESCUED.xml'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="165">
+<pre><code>(&lt;Model HumanGEM_M_Hi2019 at 0x22b6137a0d0&gt;,
+ {'SBML_FATAL': [],
+  'SBML_ERROR': [],
+  'SBML_SCHEMA_ERROR': [],
+  'SBML_WARNING': [],
+  'COBRA_FATAL': [],
+  'COBRA_ERROR': [],
+  'COBRA_WARNING': [],
+  'COBRA_CHECK': []})</code></pre>
+</div>
+</div>
+<div id="3aa7e343" class="cell" data-execution_count="166">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb137"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb137-1"><a href="#cb137-1" aria-hidden="true" tabindex="-1"></a>cobra.io.write_sbml_model(HPM_I, MODEL_PATH <span class="op">/</span> <span class="st">'HPM_I_RESCUED.xml'</span>)</span>
+<span id="cb137-2"><a href="#cb137-2" aria-hidden="true" tabindex="-1"></a>cobra.io.validate_sbml_model(MODEL_PATH <span class="op">/</span> <span class="st">'HPM_I_RESCUED.xml'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="166">
+<pre><code>(&lt;Model HumanGEM_M_Hi2019 at 0x22bc38b5650&gt;,
+ {'SBML_FATAL': [],
+  'SBML_ERROR': [],
+  'SBML_SCHEMA_ERROR': [],
+  'SBML_WARNING': [],
+  'COBRA_FATAL': [],
+  'COBRA_ERROR': [],
+  'COBRA_WARNING': [],
+  'COBRA_CHECK': []})</code></pre>
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

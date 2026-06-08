@@ -1,0 +1,3896 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.30">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Extracellular pathogen transport constraints – BIOX7008 Research Notebook</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../images/notebook_icon_chatgpt.png" rel="icon" type="image/png">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-b6a8276bf55561bdbc268162d41bd1f7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-a8da12e74b29c2e7b17644f84b91567b.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-b6a8276bf55561bdbc268162d41bd1f7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-a0f9fd0d421825b736dc1bbcbcba2219.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-e8964db687007ca8dd88d9d9ce58e3ef.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-a0f9fd0d421825b736dc1bbcbcba2219.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">BIOX7008 Research Notebook</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../analysis/used_workflow/01_host_model.html">Main workflow</a></li><li class="breadcrumb-item"><a href="../../analysis/used_workflow/08_extra_transport_constraints.html">Extracellular pathogen transport constraints</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
+ <span class="menu-text">Notes</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/week_01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Week 1</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/week_02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Week 2</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/week_03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Week 3</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/week_04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Week 4</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/week_05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Week 5</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/week_06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Week 6</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/week_07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Week 7</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/week_08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Week 8</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/week_09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Week 9</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/week_10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Week 10</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/week_11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Week 11</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/downloads.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Downloads</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Main workflow</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../analysis/used_workflow/01_host_model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Human-GEM</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../analysis/used_workflow/02_pathogen_model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Hi2019 GEMs</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../analysis/used_workflow/03_transcriptomic_data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Gene expression data</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../analysis/used_workflow/04_context_specific_extraction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Context-specific model extraction using tINIT</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../analysis/used_workflow/05_model_integration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Host-pathogen model integration</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../analysis/used_workflow/06_integrated_model_structure.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Structural curation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../analysis/used_workflow/07_medium_constraints.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Integrated model medium</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../analysis/used_workflow/08_extra_transport_constraints.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Extracellular pathogen transport constraints</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../analysis/used_workflow/09_intra_transport_constraints.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Intracellular pathogen transport constraints</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../analysis/used_workflow/10_flux_simulations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Integrated model analyses</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../analysis/used_workflow/10_gene_deletion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Single gene deletion</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../analysis/used_workflow/11_enrichment_analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Enrichment analysis</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="99">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#imports" id="toc-imports" class="nav-link active" data-scroll-target="#imports">Imports</a></li>
+  <li><a href="#unconstrained-model" id="toc-unconstrained-model" class="nav-link" data-scroll-target="#unconstrained-model">Unconstrained model</a>
+  <ul>
+  <li><a href="#unconstrained-host-transports" id="toc-unconstrained-host-transports" class="nav-link" data-scroll-target="#unconstrained-host-transports">Unconstrained host transports</a></li>
+  <li><a href="#unconstrained-nthi-transports" id="toc-unconstrained-nthi-transports" class="nav-link" data-scroll-target="#unconstrained-nthi-transports">Unconstrained NTHi transports</a></li>
+  </ul></li>
+  <li><a href="#first-constraints" id="toc-first-constraints" class="nav-link" data-scroll-target="#first-constraints">First constraints</a>
+  <ul>
+  <li><a href="#first-constrained-host-transports" id="toc-first-constrained-host-transports" class="nav-link" data-scroll-target="#first-constrained-host-transports">First constrained host transports</a></li>
+  <li><a href="#first-constrained-pathogen-transports" id="toc-first-constrained-pathogen-transports" class="nav-link" data-scroll-target="#first-constrained-pathogen-transports">First constrained pathogen transports</a></li>
+  </ul></li>
+  <li><a href="#second-constraints" id="toc-second-constraints" class="nav-link" data-scroll-target="#second-constraints">Second constraints</a>
+  <ul>
+  <li><a href="#second-constraints-host-transports" id="toc-second-constraints-host-transports" class="nav-link" data-scroll-target="#second-constraints-host-transports">Second constraints host transports</a></li>
+  <li><a href="#second-constraints-nthi-transports" id="toc-second-constraints-nthi-transports" class="nav-link" data-scroll-target="#second-constraints-nthi-transports">Second constraints NTHi transports</a></li>
+  </ul></li>
+  <li><a href="#third-constraints" id="toc-third-constraints" class="nav-link" data-scroll-target="#third-constraints">Third constraints</a>
+  <ul>
+  <li><a href="#third-constraints-host-transports" id="toc-third-constraints-host-transports" class="nav-link" data-scroll-target="#third-constraints-host-transports">Third constraints host transports</a></li>
+  <li><a href="#third-constraints-nthi-transports" id="toc-third-constraints-nthi-transports" class="nav-link" data-scroll-target="#third-constraints-nthi-transports">Third constraints NTHi transports</a></li>
+  </ul></li>
+  <li><a href="#fourth-constraints" id="toc-fourth-constraints" class="nav-link" data-scroll-target="#fourth-constraints">Fourth constraints</a>
+  <ul>
+  <li><a href="#forth-constraints-host-transports" id="toc-forth-constraints-host-transports" class="nav-link" data-scroll-target="#forth-constraints-host-transports">Forth constraints host transports</a></li>
+  <li><a href="#forth-constraints-nthi-transports" id="toc-forth-constraints-nthi-transports" class="nav-link" data-scroll-target="#forth-constraints-nthi-transports">Forth constraints NTHi transports</a></li>
+  </ul></li>
+  <li><a href="#fifth-constraints" id="toc-fifth-constraints" class="nav-link" data-scroll-target="#fifth-constraints">Fifth constraints</a></li>
+  <li><a href="#sixth-constraints" id="toc-sixth-constraints" class="nav-link" data-scroll-target="#sixth-constraints">Sixth constraints</a></li>
+  <li><a href="#final-transport-constraints-applied" id="toc-final-transport-constraints-applied" class="nav-link" data-scroll-target="#final-transport-constraints-applied">Final transport constraints applied</a></li>
+  <li><a href="#export-constrained-model" id="toc-export-constrained-model" class="nav-link" data-scroll-target="#export-constrained-model">Export constrained model</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../analysis/used_workflow/01_host_model.html">Main workflow</a></li><li class="breadcrumb-item"><a href="../../analysis/used_workflow/08_extra_transport_constraints.html">Extracellular pathogen transport constraints</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Extracellular pathogen transport constraints</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>This notebook documents the curation of pathogen transport constraints for the extracellular integrated model. Constraint testing was performed iteratively. The final simulation model was generated using the combined set of transport constraints applied in the final section of this notebook, including constraints identified during earlier exploratory checks.</p>
+<p>The aim was to refine which shared extracellular metabolites the pathogen could access during simulation. Substrate growth data from Hosmer et al.&nbsp;(2022) were used to help decide whether predicted pathogen uptake of specific substrates was biologically supported or likely to reflect unrealistic model behaviour.</p>
+<section id="imports" class="level2">
+<h2 class="anchored" data-anchor-id="imports">Imports</h2>
+<div id="b92ddb45" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> cobra</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Paths.</p>
+<div id="7b7b2cf9" class="cell" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>MODEL_PATH <span class="op">=</span> Path(<span class="st">'../../data/models'</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>TABLE_PATH <span class="op">=</span> Path(<span class="st">'../../data/tables'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Model.</p>
+<div id="0e5df212" class="cell" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>HPM_E <span class="op">=</span> cobra.io.read_sbml_model(MODEL_PATH <span class="op">/</span> <span class="st">'HPM_E_RESCUED.xml'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Set parameter Username
+Set parameter LicenseID to value 2804163
+Academic license - for non-commercial use only - expires 2027-04-07</code></pre>
+</div>
+</div>
+</section>
+<section id="unconstrained-model" class="level2">
+<h2 class="anchored" data-anchor-id="unconstrained-model">Unconstrained model</h2>
+<p>Safe copy model.</p>
+<div id="a7484d80" class="cell" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>unconstrained_model <span class="op">=</span> HPM_E.copy()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Read LP format model from file C:\Users\fajarns\AppData\Local\Temp\tmp_jd9et2q.lp
+Reading time = 0.06 seconds
+: 8914 rows, 24356 columns, 99428 nonzeros</code></pre>
+</div>
+</div>
+<div id="3e22a93a" class="cell" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> two_step_optimise(</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>        model: cobra.Model, host_objective: <span class="bu">str</span>, nthi_objective:<span class="bu">str</span>, frac_a</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>) <span class="op">-&gt;</span> pd.DataFrame:</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Perform two step optimisation, first optimising for host_objective,</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="co">    then for nthi_objective with a fraction of the optimal value of host_objective."""</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Step 1: optimise for host_objective</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    model.objective <span class="op">=</span> host_objective</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    host_opt <span class="op">=</span> model.slim_optimize()</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Step 2: add constraint for host_objective and optimise for nthi_objective</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>    host_reaction <span class="op">=</span> model.reactions.get_by_id(host_objective)</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>    host_reaction.lower_bound <span class="op">=</span> host_opt <span class="op">*</span> frac_a</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Step 3: optimise for nthi_objective</span></span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>    model.objective <span class="op">=</span> nthi_objective</span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>    solution <span class="op">=</span> model.optimize()</span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> pd.DataFrame({</span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>        <span class="st">'Host solution'</span>: [host_opt],</span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>        <span class="st">'Host objective LB'</span>: [host_opt <span class="op">*</span> frac_a],</span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>        <span class="st">'Host flux'</span>: [solution.fluxes[host_objective]],</span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a>        <span class="st">'NTHI flux'</span>: [solution.fluxes[nthi_objective]]</span>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>    }), solution</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="3c139b0d" class="cell" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>unconstr_objectives, unconstrained_solution <span class="op">=</span> two_step_optimise(</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    unconstrained_model, <span class="st">'MAR13082_noDNA'</span>, <span class="st">'BIOMASS_HI'</span>, <span class="fl">0.8</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>unconstr_objectives</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="6">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Host solution</th>
+<th data-quarto-table-cell-role="th">Host objective LB</th>
+<th data-quarto-table-cell-role="th">Host flux</th>
+<th data-quarto-table-cell-role="th">NTHI flux</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>0.378852</td>
+<td>0.303082</td>
+<td>0.303082</td>
+<td>4.654906</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p><em>Unconstrained pathogen growth was unrealistic.</em></p>
+<div id="ba77c444" class="cell" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> reaction_string_with_metabolite_names(reaction: cobra.Reaction) <span class="op">-&gt;</span> <span class="bu">str</span>:</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Build a string representation of the reaction using metabolite names and compartments."""</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    left <span class="op">=</span> []</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    right <span class="op">=</span> []</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> met, coef <span class="kw">in</span> reaction.metabolites.items():</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>        text <span class="op">=</span> <span class="ss">f"</span><span class="sc">{</span>met<span class="sc">.</span>name<span class="sc">}</span><span class="ss">[</span><span class="sc">{</span>met<span class="sc">.</span>compartment<span class="sc">}</span><span class="ss">]"</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="bu">abs</span>(coef) <span class="op">!=</span> <span class="dv">1</span>:</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>            text <span class="op">=</span> <span class="ss">f"</span><span class="sc">{</span><span class="bu">abs</span>(coef)<span class="sc">:g}</span><span class="ss"> </span><span class="sc">{</span>text<span class="sc">}</span><span class="ss">"</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> coef <span class="op">&lt;</span> <span class="dv">0</span>:</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>            left.append(text)</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span>:</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>            right.append(text)</span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>    arrow <span class="op">=</span> <span class="st">"&lt;=&gt;"</span> <span class="cf">if</span> reaction.reversibility <span class="cf">else</span> <span class="st">"--&gt;"</span></span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">" + "</span>.join(left) <span class="op">+</span> <span class="ss">f" </span><span class="sc">{</span>arrow<span class="sc">}</span><span class="ss"> "</span> <span class="op">+</span> <span class="st">" + "</span>.join(right)</span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> transport_direction(reaction: cobra.Reaction, flux: <span class="bu">float</span>) <span class="op">-&gt;</span> <span class="bu">str</span>:</span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Classify extracellular transport direction from flux sign."""</span></span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Multiple transported metabolites</span></span>
+<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="bu">len</span>(reaction.metabolites) <span class="op">&gt;</span> <span class="dv">2</span>:</span>
+<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="st">"Mixed"</span></span>
+<span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a>    from_comps <span class="op">=</span> <span class="bu">set</span>()</span>
+<span id="cb9-27"><a href="#cb9-27" aria-hidden="true" tabindex="-1"></a>    to_comps <span class="op">=</span> <span class="bu">set</span>()</span>
+<span id="cb9-28"><a href="#cb9-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-29"><a href="#cb9-29" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> met, coef <span class="kw">in</span> reaction.metabolites.items():</span>
+<span id="cb9-30"><a href="#cb9-30" aria-hidden="true" tabindex="-1"></a>        effective_coef <span class="op">=</span> coef <span class="cf">if</span> flux <span class="op">&gt;</span> <span class="dv">0</span> <span class="cf">else</span> <span class="op">-</span>coef</span>
+<span id="cb9-31"><a href="#cb9-31" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> effective_coef <span class="op">&lt;</span> <span class="dv">0</span>:</span>
+<span id="cb9-32"><a href="#cb9-32" aria-hidden="true" tabindex="-1"></a>            from_comps.add(met.compartment)</span>
+<span id="cb9-33"><a href="#cb9-33" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span>:</span>
+<span id="cb9-34"><a href="#cb9-34" aria-hidden="true" tabindex="-1"></a>            to_comps.add(met.compartment)</span>
+<span id="cb9-35"><a href="#cb9-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-36"><a href="#cb9-36" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="st">"e"</span> <span class="kw">in</span> from_comps <span class="kw">and</span> (<span class="st">"c"</span> <span class="kw">in</span> to_comps <span class="kw">or</span> <span class="st">"p"</span> <span class="kw">in</span> to_comps):</span>
+<span id="cb9-37"><a href="#cb9-37" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="st">"Uptake"</span></span>
+<span id="cb9-38"><a href="#cb9-38" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (<span class="st">"c"</span> <span class="kw">in</span> from_comps <span class="kw">or</span> <span class="st">"p"</span> <span class="kw">in</span> from_comps) <span class="kw">and</span> <span class="st">"e"</span> <span class="kw">in</span> to_comps:</span>
+<span id="cb9-39"><a href="#cb9-39" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="st">"Secretion"</span></span>
+<span id="cb9-40"><a href="#cb9-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-41"><a href="#cb9-41" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">"Mixed"</span></span>
+<span id="cb9-42"><a href="#cb9-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-43"><a href="#cb9-43" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> collect_active_transport(</span>
+<span id="cb9-44"><a href="#cb9-44" aria-hidden="true" tabindex="-1"></a>    model: cobra.Model, solution: cobra.Solution, compartments: <span class="bu">set</span>[<span class="bu">str</span>]</span>
+<span id="cb9-45"><a href="#cb9-45" aria-hidden="true" tabindex="-1"></a>) <span class="op">-&gt;</span> pd.DataFrame:</span>
+<span id="cb9-46"><a href="#cb9-46" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Collect active transport reactions from the model solution."""</span></span>
+<span id="cb9-47"><a href="#cb9-47" aria-hidden="true" tabindex="-1"></a>    active_transport <span class="op">=</span> []</span>
+<span id="cb9-48"><a href="#cb9-48" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> r <span class="kw">in</span> solution.fluxes.index:</span>
+<span id="cb9-49"><a href="#cb9-49" aria-hidden="true" tabindex="-1"></a>        flux <span class="op">=</span> solution.fluxes[r]</span>
+<span id="cb9-50"><a href="#cb9-50" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> flux <span class="op">!=</span> <span class="dv">0</span>:</span>
+<span id="cb9-51"><a href="#cb9-51" aria-hidden="true" tabindex="-1"></a>            reaction <span class="op">=</span> model.reactions.get_by_id(r)</span>
+<span id="cb9-52"><a href="#cb9-52" aria-hidden="true" tabindex="-1"></a>            met_comps <span class="op">=</span> {m.compartment <span class="cf">for</span> m <span class="kw">in</span> reaction.metabolites}</span>
+<span id="cb9-53"><a href="#cb9-53" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> <span class="bu">len</span>(met_comps <span class="op">&amp;</span> compartments) <span class="op">==</span> <span class="dv">2</span>:</span>
+<span id="cb9-54"><a href="#cb9-54" aria-hidden="true" tabindex="-1"></a>                active_transport.append({</span>
+<span id="cb9-55"><a href="#cb9-55" aria-hidden="true" tabindex="-1"></a>                    <span class="st">'Reaction ID'</span>: r,</span>
+<span id="cb9-56"><a href="#cb9-56" aria-hidden="true" tabindex="-1"></a>                    <span class="st">'Reaction name'</span>: reaction.name,</span>
+<span id="cb9-57"><a href="#cb9-57" aria-hidden="true" tabindex="-1"></a>                    <span class="st">'Flux'</span>: flux,</span>
+<span id="cb9-58"><a href="#cb9-58" aria-hidden="true" tabindex="-1"></a>                    <span class="st">'Direction'</span>: transport_direction(reaction, flux),</span>
+<span id="cb9-59"><a href="#cb9-59" aria-hidden="true" tabindex="-1"></a>                    <span class="st">'Reaction'</span>: reaction_string_with_metabolite_names(reaction),</span>
+<span id="cb9-60"><a href="#cb9-60" aria-hidden="true" tabindex="-1"></a>                    <span class="st">'Metabolites'</span>: <span class="st">', '</span>.join({m.name <span class="cf">for</span> m <span class="kw">in</span> reaction.metabolites})</span>
+<span id="cb9-61"><a href="#cb9-61" aria-hidden="true" tabindex="-1"></a>                }) </span>
+<span id="cb9-62"><a href="#cb9-62" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> pd.DataFrame(active_transport).sort_values(<span class="st">'Flux'</span>, key<span class="op">=</span><span class="bu">abs</span>, ascending<span class="op">=</span><span class="va">False</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<section id="unconstrained-host-transports" class="level3">
+<h3 class="anchored" data-anchor-id="unconstrained-host-transports">Unconstrained host transports</h3>
+<div id="6c9ede7c" class="cell" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>unconstr_host <span class="op">=</span> collect_active_transport(unconstrained_model, unconstrained_solution, {<span class="st">'c'</span>, <span class="st">'e'</span>})</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="bu">len</span>(unconstr_host)<span class="sc">}</span><span class="ss"> active transport reactions in unconstrained model"</span>)</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>unconstr_host.head(<span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>87 active transport reactions in unconstrained model</code></pre>
+</div>
+<div class="cell-output cell-output-display" data-execution_count="9">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Reaction ID</th>
+<th data-quarto-table-cell-role="th">Reaction name</th>
+<th data-quarto-table-cell-role="th">Flux</th>
+<th data-quarto-table-cell-role="th">Direction</th>
+<th data-quarto-table-cell-role="th">Reaction</th>
+<th data-quarto-table-cell-role="th">Metabolites</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">12</th>
+<td>MAR02351</td>
+<td>Facilitated Diffusion</td>
+<td>1000.000000</td>
+<td>Secretion</td>
+<td>Pi[c] --&gt; Pi shared[e]</td>
+<td>Pi, Pi shared</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">17</th>
+<td>MAR04885</td>
+<td></td>
+<td>-1000.000000</td>
+<td>Uptake</td>
+<td>H2O[c] &lt;=&gt; H2O shared[e]</td>
+<td>H2O shared, H2O</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">72</th>
+<td>MAR09825</td>
+<td>Transport of Dihydroxyacetone Phosphate</td>
+<td>998.129222</td>
+<td>Uptake</td>
+<td>DHAP[e] &lt;=&gt; DHAP[c]</td>
+<td>DHAP</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">23</th>
+<td>MAR04958</td>
+<td></td>
+<td>612.018873</td>
+<td>Secretion</td>
+<td>ribose[c] &lt;=&gt; ribose shared[e]</td>
+<td>ribose shared, ribose</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">30</th>
+<td>MAR05035</td>
+<td></td>
+<td>46.934145</td>
+<td>Secretion</td>
+<td>uridine[c] &lt;=&gt; uridine shared[e]</td>
+<td>uridine, uridine shared</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">27</th>
+<td>MAR05003</td>
+<td></td>
+<td>-46.068537</td>
+<td>Uptake</td>
+<td>cytidine[c] &lt;=&gt; cytidine shared[e]</td>
+<td>cytidine shared, cytidine</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">31</th>
+<td>MAR05037</td>
+<td></td>
+<td>44.620005</td>
+<td>Secretion</td>
+<td>guanosine[c] &lt;=&gt; guanosine shared[e]</td>
+<td>guanosine shared, guanosine</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">73</th>
+<td>MAR09835</td>
+<td>Transport of Xanthosine</td>
+<td>44.020282</td>
+<td>Uptake</td>
+<td>xanthosine shared[e] &lt;=&gt; xanthosine[c]</td>
+<td>xanthosine, xanthosine shared</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">7</th>
+<td>MAR01527</td>
+<td>Sodium Transport (Uniport)</td>
+<td>-23.712822</td>
+<td>Secretion</td>
+<td>Na+ shared[e] &lt;=&gt; Na+[c]</td>
+<td>Na+, Na+ shared</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">19</th>
+<td>MAR04919</td>
+<td></td>
+<td>23.472361</td>
+<td>Secretion</td>
+<td>CO2[c] &lt;=&gt; CO2 shared[e]</td>
+<td>CO2, CO2 shared</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+<section id="unconstrained-nthi-transports" class="level3">
+<h3 class="anchored" data-anchor-id="unconstrained-nthi-transports">Unconstrained NTHi transports</h3>
+<div id="1caf3f7c" class="cell" data-execution_count="10">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>unconstr_nthi <span class="op">=</span> collect_active_transport(unconstrained_model, unconstrained_solution, {<span class="st">'p'</span>, <span class="st">'e'</span>})</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="bu">len</span>(unconstr_nthi)<span class="sc">}</span><span class="ss"> active transport reactions in unconstrained model"</span>)</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>unconstr_nthi.head(<span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>60 active transport reactions in unconstrained model</code></pre>
+</div>
+<div class="cell-output cell-output-display" data-execution_count="10">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Reaction ID</th>
+<th data-quarto-table-cell-role="th">Reaction name</th>
+<th data-quarto-table-cell-role="th">Flux</th>
+<th data-quarto-table-cell-role="th">Direction</th>
+<th data-quarto-table-cell-role="th">Reaction</th>
+<th data-quarto-table-cell-role="th">Metabolites</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">8</th>
+<td>DHAtex</td>
+<td>Dihydroxyacetone transport via diffusion (extr...</td>
+<td>-998.129222</td>
+<td>Secretion</td>
+<td>glycerone shared[e] &lt;=&gt; Dihydroxyacetone[p]</td>
+<td>Dihydroxyacetone, glycerone shared</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">30</th>
+<td>RIBtex</td>
+<td>Ribose transport via diffusion (extracellular ...</td>
+<td>612.018873</td>
+<td>Uptake</td>
+<td>ribose shared[e] &lt;=&gt; D-Ribose[p]</td>
+<td>D-Ribose, ribose shared</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">22</th>
+<td>URItex</td>
+<td>Uridine transport via diffusion (extracellular...</td>
+<td>46.934145</td>
+<td>Uptake</td>
+<td>uridine shared[e] &lt;=&gt; Uridine[p]</td>
+<td>Uridine, uridine shared</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">11</th>
+<td>CYTDtex</td>
+<td>Cytidine transport via diffusion (extracellula...</td>
+<td>-46.068537</td>
+<td>Secretion</td>
+<td>cytidine shared[e] &lt;=&gt; Cytidine[p]</td>
+<td>cytidine shared, Cytidine</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">13</th>
+<td>GSNtex_iYS1720</td>
+<td>Guanosine transport via diffusion (extracellul...</td>
+<td>44.620005</td>
+<td>Uptake</td>
+<td>guanosine shared[e] &lt;=&gt; Guanosine[p]</td>
+<td>Guanosine, guanosine shared</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">46</th>
+<td>XTSNtex</td>
+<td>Xanthosine transport via diffusion (extracellu...</td>
+<td>-44.020282</td>
+<td>Secretion</td>
+<td>xanthosine shared[e] &lt;=&gt; Xanthosine[p]</td>
+<td>xanthosine shared, Xanthosine</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">34</th>
+<td>H2Otex</td>
+<td>H2O transport via diffusion (extracellular to ...</td>
+<td>-44.007435</td>
+<td>Secretion</td>
+<td>H2O shared[e] &lt;=&gt; H2O H2O[p]</td>
+<td>H2O H2O, H2O shared</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">24</th>
+<td>DALAtex</td>
+<td>D-Alanine transport via diffusion (extracellul...</td>
+<td>17.610670</td>
+<td>Uptake</td>
+<td>D-alanine shared[e] &lt;=&gt; D-Alanine[p]</td>
+<td>D-Alanine, D-alanine shared</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">56</th>
+<td>Htex</td>
+<td>Proton transport via diffusion (extracellular ...</td>
+<td>-17.490923</td>
+<td>Secretion</td>
+<td>H+ shared[e] &lt;=&gt; H+[p]</td>
+<td>H+, H+ shared</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">33</th>
+<td>AKGtex</td>
+<td>Alpha-ketoglutarate transport via diffusion (e...</td>
+<td>-10.487408</td>
+<td>Secretion</td>
+<td>AKG shared[e] &lt;=&gt; 2-Oxoglutarate[p]</td>
+<td>AKG shared, 2-Oxoglutarate</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p><em>Unconstrained uptake rates of pathogen were unrealistic such as uptake of ribose.</em></p>
+</section>
+</section>
+<section id="first-constraints" class="level2">
+<h2 class="anchored" data-anchor-id="first-constraints">First constraints</h2>
+<p>Get a safe copy.</p>
+<div id="e7b063a4" class="cell" data-execution_count="11">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>first_constr_model <span class="op">=</span> unconstrained_model.copy()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Read LP format model from file C:\Users\fajarns\AppData\Local\Temp\tmpqui_jwkc.lp
+Reading time = 0.05 seconds
+: 8914 rows, 24356 columns, 99428 nonzeros</code></pre>
+</div>
+</div>
+<p>Apply first constraints and evaluate.</p>
+<div id="ff9db28c" class="cell" data-execution_count="12">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> apply_manual_constraints(</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>    model: cobra.Model, constraints: <span class="bu">dict</span>[<span class="bu">str</span>, <span class="bu">tuple</span>[<span class="bu">float</span>, <span class="bu">float</span>]]</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>) <span class="op">-&gt;</span> pd.DataFrame:</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Apply manual constraints to the model."""</span></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>    rows <span class="op">=</span> []</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> r_id, (lb, ub) <span class="kw">in</span> constraints.items():</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>        reaction <span class="op">=</span> model.reactions.get_by_id(r_id)</span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>        reaction.lower_bound <span class="op">=</span> lb</span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>        reaction.upper_bound <span class="op">=</span> ub</span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>        rows.append({</span>
+<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a>            <span class="st">'Reaction ID'</span>: r_id,</span>
+<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a>            <span class="st">'Lower Bound'</span>: reaction.lower_bound,</span>
+<span id="cb16-15"><a href="#cb16-15" aria-hidden="true" tabindex="-1"></a>            <span class="st">'Upper Bound'</span>: reaction.upper_bound</span>
+<span id="cb16-16"><a href="#cb16-16" aria-hidden="true" tabindex="-1"></a>        })</span>
+<span id="cb16-17"><a href="#cb16-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-18"><a href="#cb16-18" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> pd.DataFrame(rows)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="c50d96a5" class="cell" data-execution_count="13">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>first_constraints <span class="op">=</span> {</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">'DHAtex'</span>: (<span class="op">-</span><span class="fl">1.0</span>, <span class="fl">1.0</span>),  <span class="co"># DHA / glycerone</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">'RIBtex'</span>: (<span class="op">-</span><span class="fl">1.0</span>, <span class="fl">1.0</span>),  <span class="co"># D-ribose</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>first_applied <span class="op">=</span> apply_manual_constraints(first_constr_model, first_constraints)</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>first_constr_objectives, first_constr_solution <span class="op">=</span> two_step_optimise(</span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>    first_constr_model, <span class="st">'MAR13082_noDNA'</span>, <span class="st">'BIOMASS_HI'</span>, <span class="fl">0.8</span></span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>first_constr_objectives</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="13">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Host solution</th>
+<th data-quarto-table-cell-role="th">Host objective LB</th>
+<th data-quarto-table-cell-role="th">Host flux</th>
+<th data-quarto-table-cell-role="th">NTHI flux</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>0.378852</td>
+<td>0.303082</td>
+<td>0.303082</td>
+<td>3.990335</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p><em>Pathogen growth was decreasing after limit ribose uptake.</em></p>
+<div id="b43058bf" class="cell" data-execution_count="14">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>first_applied</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="14">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Reaction ID</th>
+<th data-quarto-table-cell-role="th">Lower Bound</th>
+<th data-quarto-table-cell-role="th">Upper Bound</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>DHAtex</td>
+<td>-1.0</td>
+<td>1.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>RIBtex</td>
+<td>-1.0</td>
+<td>1.0</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<section id="first-constrained-host-transports" class="level3">
+<h3 class="anchored" data-anchor-id="first-constrained-host-transports">First constrained host transports</h3>
+<div id="31953a96" class="cell" data-execution_count="15">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>first_constr_host <span class="op">=</span> collect_active_transport(first_constr_model, first_constr_solution, {<span class="st">'c'</span>, <span class="st">'e'</span>})</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="bu">len</span>(first_constr_host)<span class="sc">}</span><span class="ss"> active transport reactions in first constrained model"</span>)</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>first_constr_host.head(<span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>96 active transport reactions in first constrained model</code></pre>
+</div>
+<div class="cell-output cell-output-display" data-execution_count="15">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Reaction ID</th>
+<th data-quarto-table-cell-role="th">Reaction name</th>
+<th data-quarto-table-cell-role="th">Flux</th>
+<th data-quarto-table-cell-role="th">Direction</th>
+<th data-quarto-table-cell-role="th">Reaction</th>
+<th data-quarto-table-cell-role="th">Metabolites</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">81</th>
+<td>MAR09833</td>
+<td>Transport of Xanthine</td>
+<td>-1000.000000</td>
+<td>Secretion</td>
+<td>xanthine shared[e] &lt;=&gt; xanthine[c]</td>
+<td>xanthine shared, xanthine</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">82</th>
+<td>MAR09835</td>
+<td>Transport of Xanthosine</td>
+<td>999.835489</td>
+<td>Uptake</td>
+<td>xanthosine shared[e] &lt;=&gt; xanthosine[c]</td>
+<td>xanthosine, xanthosine shared</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">29</th>
+<td>MAR05037</td>
+<td></td>
+<td>999.835489</td>
+<td>Secretion</td>
+<td>guanosine[c] &lt;=&gt; guanosine shared[e]</td>
+<td>guanosine shared, guanosine</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">23</th>
+<td>MAR04985</td>
+<td></td>
+<td>-999.835489</td>
+<td>Uptake</td>
+<td>guanine[c] &lt;=&gt; guanine shared[e]</td>
+<td>guanine shared, guanine</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">88</th>
+<td>MAR11318</td>
+<td>Proton Diffusion</td>
+<td>-24.591232</td>
+<td>Secretion</td>
+<td>H+ shared[e] &lt;=&gt; H+[c]</td>
+<td>H+, H+ shared</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">51</th>
+<td>MAR06026</td>
+<td></td>
+<td>14.083727</td>
+<td>Mixed</td>
+<td>AKG[c] + L-lactate shared[e] &lt;=&gt; AKG shared[e]...</td>
+<td>L-lactate shared, AKG, AKG shared, L-lactate</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">52</th>
+<td>MAR06049</td>
+<td></td>
+<td>14.083727</td>
+<td>Mixed</td>
+<td>L-lactate[c] + retinoate[e] &lt;=&gt; L-lactate shar...</td>
+<td>L-lactate shared, retinoate, L-lactate</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">13</th>
+<td>MAR04885</td>
+<td></td>
+<td>-13.391236</td>
+<td>Uptake</td>
+<td>H2O[c] &lt;=&gt; H2O shared[e]</td>
+<td>H2O shared, H2O</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">73</th>
+<td>MAR08721</td>
+<td></td>
+<td>13.083727</td>
+<td>Secretion</td>
+<td>retinoate[c] &lt;=&gt; retinoate[e]</td>
+<td>retinoate</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">11</th>
+<td>MAR04873</td>
+<td></td>
+<td>8.812660</td>
+<td>Secretion</td>
+<td>NH3[c] &lt;=&gt; NH3[e]</td>
+<td>NH3</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+<section id="first-constrained-pathogen-transports" class="level3">
+<h3 class="anchored" data-anchor-id="first-constrained-pathogen-transports">First constrained pathogen transports</h3>
+<div id="f9ffa8b3" class="cell" data-execution_count="16">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>first_constr_nthi <span class="op">=</span> collect_active_transport(first_constr_model, first_constr_solution, {<span class="st">'p'</span>, <span class="st">'e'</span>})</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="bu">len</span>(first_constr_nthi)<span class="sc">}</span><span class="ss"> active transport reactions in first constrained model"</span>)</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>first_constr_nthi.head(<span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>73 active transport reactions in first constrained model</code></pre>
+</div>
+<div class="cell-output cell-output-display" data-execution_count="16">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Reaction ID</th>
+<th data-quarto-table-cell-role="th">Reaction name</th>
+<th data-quarto-table-cell-role="th">Flux</th>
+<th data-quarto-table-cell-role="th">Direction</th>
+<th data-quarto-table-cell-role="th">Reaction</th>
+<th data-quarto-table-cell-role="th">Metabolites</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">11</th>
+<td>XANtex</td>
+<td>Xanthine transport via diffusion (extracellula...</td>
+<td>1000.000000</td>
+<td>Uptake</td>
+<td>xanthine shared[e] &lt;=&gt; Xanthine[p]</td>
+<td>xanthine shared, Xanthine</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">64</th>
+<td>GUAtex</td>
+<td>Guanine transport via diffusion (extracellular...</td>
+<td>-999.835489</td>
+<td>Secretion</td>
+<td>guanine shared[e] &lt;=&gt; Guanine[p]</td>
+<td>guanine shared, Guanine</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">55</th>
+<td>XTSNtex</td>
+<td>Xanthosine transport via diffusion (extracellu...</td>
+<td>-999.835489</td>
+<td>Secretion</td>
+<td>xanthosine shared[e] &lt;=&gt; Xanthosine[p]</td>
+<td>xanthosine shared, Xanthosine</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">13</th>
+<td>GSNtex_iYS1720</td>
+<td>Guanosine transport via diffusion (extracellul...</td>
+<td>999.835489</td>
+<td>Uptake</td>
+<td>guanosine shared[e] &lt;=&gt; Guanosine[p]</td>
+<td>Guanosine, guanosine shared</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">40</th>
+<td>H2Otex</td>
+<td>H2O transport via diffusion (extracellular to ...</td>
+<td>-38.635870</td>
+<td>Secretion</td>
+<td>H2O shared[e] &lt;=&gt; H2O H2O[p]</td>
+<td>H2O H2O, H2O shared</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">70</th>
+<td>CO2tex</td>
+<td>CO2 transport via diffusion (extracellular to ...</td>
+<td>-21.823032</td>
+<td>Secretion</td>
+<td>CO2 shared[e] &lt;=&gt; CO2 CO2[p]</td>
+<td>CO2 CO2, CO2 shared</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">69</th>
+<td>Htex</td>
+<td>Proton transport via diffusion (extracellular ...</td>
+<td>17.423771</td>
+<td>Uptake</td>
+<td>H+ shared[e] &lt;=&gt; H+[p]</td>
+<td>H+, H+ shared</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">49</th>
+<td>PYRtex</td>
+<td>Pyruvate transport via diffusion (extracellula...</td>
+<td>8.514857</td>
+<td>Uptake</td>
+<td>pyruvate shared[e] &lt;=&gt; Pyruvate[p]</td>
+<td>Pyruvate, pyruvate shared</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">39</th>
+<td>AKGtex</td>
+<td>Alpha-ketoglutarate transport via diffusion (e...</td>
+<td>7.673802</td>
+<td>Uptake</td>
+<td>AKG shared[e] &lt;=&gt; 2-Oxoglutarate[p]</td>
+<td>AKG shared, 2-Oxoglutarate</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">16</th>
+<td>ALAtex</td>
+<td>L-alanine transport via diffusion (extracellul...</td>
+<td>7.239313</td>
+<td>Uptake</td>
+<td>alanine shared[e] &lt;=&gt; L-Alanine[p]</td>
+<td>alanine shared, L-Alanine</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p><em>After ribose limitaiton, nucleosides showed up with unrealistic flux.</em></p>
+</section>
+</section>
+<section id="second-constraints" class="level2">
+<h2 class="anchored" data-anchor-id="second-constraints">Second constraints</h2>
+<p>Safe copy.</p>
+<div id="e0a4842c" class="cell" data-execution_count="17">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>secnd_constr_model <span class="op">=</span> first_constr_model.copy()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Read LP format model from file C:\Users\fajarns\AppData\Local\Temp\tmp6fuoegmc.lp
+Reading time = 0.05 seconds
+: 8914 rows, 24356 columns, 99428 nonzeros</code></pre>
+</div>
+</div>
+<p>Apply constraints.</p>
+<div id="b0753868" class="cell" data-execution_count="18">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>secnd_constraints <span class="op">=</span> {</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>    <span class="co"># block</span></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">'GSNtex_iYS1720'</span>: (<span class="fl">0.0</span>, <span class="fl">0.0</span>),  <span class="co"># Guanosine</span></span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">'GUAtex'</span>: (<span class="fl">0.0</span>, <span class="fl">0.0</span>),          <span class="co"># Guanine</span></span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">'ADNtex'</span>: (<span class="fl">0.0</span>, <span class="fl">0.0</span>),          <span class="co"># Adenosine</span></span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">'ADEtex'</span>: (<span class="fl">0.0</span>, <span class="fl">0.0</span>),          <span class="co"># Adenine</span></span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a>    <span class="co"># limit</span></span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">'PYRtex'</span>: (<span class="op">-</span><span class="fl">0.1</span>, <span class="fl">0.1</span>),         <span class="co"># Pyruvate</span></span>
+<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">'GLCtex'</span>: (<span class="op">-</span><span class="fl">0.1</span>, <span class="fl">0.1</span>),         <span class="co"># Glucose</span></span>
+<span id="cb25-10"><a href="#cb25-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-11"><a href="#cb25-11" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb25-12"><a href="#cb25-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-13"><a href="#cb25-13" aria-hidden="true" tabindex="-1"></a>secnd_applied <span class="op">=</span> apply_manual_constraints(secnd_constr_model, secnd_constraints)</span>
+<span id="cb25-14"><a href="#cb25-14" aria-hidden="true" tabindex="-1"></a>secnd_constr_objectives, secnd_constr_solution <span class="op">=</span> two_step_optimise(</span>
+<span id="cb25-15"><a href="#cb25-15" aria-hidden="true" tabindex="-1"></a>    secnd_constr_model, <span class="st">'MAR13082_noDNA'</span>, <span class="st">'BIOMASS_HI'</span>, <span class="fl">0.8</span></span>
+<span id="cb25-16"><a href="#cb25-16" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb25-17"><a href="#cb25-17" aria-hidden="true" tabindex="-1"></a>secnd_constr_objectives</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="18">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Host solution</th>
+<th data-quarto-table-cell-role="th">Host objective LB</th>
+<th data-quarto-table-cell-role="th">Host flux</th>
+<th data-quarto-table-cell-role="th">NTHI flux</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>0.378852</td>
+<td>0.303082</td>
+<td>0.303082</td>
+<td>0.645051</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p><em>The pathogen growth significantly decrease after nucleoside updake blocked.</em></p>
+<div id="22599522" class="cell" data-execution_count="19">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>secnd_applied</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="19">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Reaction ID</th>
+<th data-quarto-table-cell-role="th">Lower Bound</th>
+<th data-quarto-table-cell-role="th">Upper Bound</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>GSNtex_iYS1720</td>
+<td>0.0</td>
+<td>0.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>GUAtex</td>
+<td>0.0</td>
+<td>0.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>ADNtex</td>
+<td>0.0</td>
+<td>0.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>ADEtex</td>
+<td>0.0</td>
+<td>0.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>PYRtex</td>
+<td>-0.1</td>
+<td>0.1</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">5</th>
+<td>GLCtex</td>
+<td>-0.1</td>
+<td>0.1</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<section id="second-constraints-host-transports" class="level3">
+<h3 class="anchored" data-anchor-id="second-constraints-host-transports">Second constraints host transports</h3>
+<div id="63a31f91" class="cell" data-execution_count="20">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>secnd_constr_host <span class="op">=</span> collect_active_transport(secnd_constr_model, secnd_constr_solution, {<span class="st">'c'</span>, <span class="st">'e'</span>})</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="bu">len</span>(secnd_constr_host)<span class="sc">}</span><span class="ss"> active transport reactions in second constrained model"</span>)</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>secnd_constr_host.head(<span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>93 active transport reactions in second constrained model</code></pre>
+</div>
+<div class="cell-output cell-output-display" data-execution_count="20">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Reaction ID</th>
+<th data-quarto-table-cell-role="th">Reaction name</th>
+<th data-quarto-table-cell-role="th">Flux</th>
+<th data-quarto-table-cell-role="th">Direction</th>
+<th data-quarto-table-cell-role="th">Reaction</th>
+<th data-quarto-table-cell-role="th">Metabolites</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">13</th>
+<td>MAR04873</td>
+<td></td>
+<td>20.082036</td>
+<td>Secretion</td>
+<td>NH3[c] &lt;=&gt; NH3[e]</td>
+<td>NH3</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">86</th>
+<td>MAR11318</td>
+<td>Proton Diffusion</td>
+<td>-17.874548</td>
+<td>Secretion</td>
+<td>H+ shared[e] &lt;=&gt; H+[c]</td>
+<td>H+, H+ shared</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">90</th>
+<td>MAR11735</td>
+<td>Transport of Glutarate, Extracellular</td>
+<td>11.974927</td>
+<td>Secretion</td>
+<td>Glutarate[c] --&gt; Glutarate[e]</td>
+<td>Glutarate</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">89</th>
+<td>MAR11734</td>
+<td>Transport of Glutarate, Extracellular, Antiport</td>
+<td>-11.974927</td>
+<td>Mixed</td>
+<td>AKG shared[e] + Glutarate[c] &lt;=&gt; AKG[c] + Glut...</td>
+<td>Glutarate, AKG, AKG shared</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">15</th>
+<td>MAR04885</td>
+<td></td>
+<td>-11.724136</td>
+<td>Uptake</td>
+<td>H2O[c] &lt;=&gt; H2O shared[e]</td>
+<td>H2O shared, H2O</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>MAR01527</td>
+<td>Sodium Transport (Uniport)</td>
+<td>-7.643134</td>
+<td>Secretion</td>
+<td>Na+ shared[e] &lt;=&gt; Na+[c]</td>
+<td>Na+, Na+ shared</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">29</th>
+<td>MAR05035</td>
+<td></td>
+<td>6.802824</td>
+<td>Secretion</td>
+<td>uridine[c] &lt;=&gt; uridine shared[e]</td>
+<td>uridine, uridine shared</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">14</th>
+<td>MAR04882</td>
+<td></td>
+<td>-6.688926</td>
+<td>Uptake</td>
+<td>uracil[c] &lt;=&gt; uracil shared[e]</td>
+<td>uracil, uracil shared</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">39</th>
+<td>MAR05330</td>
+<td></td>
+<td>6.549671</td>
+<td>Mixed</td>
+<td>glutamate shared[e] + Na+ shared[e] --&gt; glutam...</td>
+<td>Na+, glutamate, glutamate shared, Na+ shared</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">41</th>
+<td>MAR05473</td>
+<td></td>
+<td>5.000000</td>
+<td>Mixed</td>
+<td>alanine[c] + glutamine shared[e] &lt;=&gt; alanine s...</td>
+<td>glutamine shared, glutamine, alanine shared, a...</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+<section id="second-constraints-nthi-transports" class="level3">
+<h3 class="anchored" data-anchor-id="second-constraints-nthi-transports">Second constraints NTHi transports</h3>
+<div id="3a71368e" class="cell" data-execution_count="21">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>secnd_constr_nthi <span class="op">=</span> collect_active_transport(secnd_constr_model, secnd_constr_solution, {<span class="st">'p'</span>, <span class="st">'e'</span>})</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="bu">len</span>(secnd_constr_nthi)<span class="sc">}</span><span class="ss"> active transport reactions in second constrained model"</span>)</span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>secnd_constr_nthi.head(<span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>67 active transport reactions in second constrained model</code></pre>
+</div>
+<div class="cell-output cell-output-display" data-execution_count="21">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Reaction ID</th>
+<th data-quarto-table-cell-role="th">Reaction name</th>
+<th data-quarto-table-cell-role="th">Flux</th>
+<th data-quarto-table-cell-role="th">Direction</th>
+<th data-quarto-table-cell-role="th">Reaction</th>
+<th data-quarto-table-cell-role="th">Metabolites</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">62</th>
+<td>Htex</td>
+<td>Proton transport via diffusion (extracellular ...</td>
+<td>-41.374539</td>
+<td>Secretion</td>
+<td>H+ shared[e] &lt;=&gt; H+[p]</td>
+<td>H+, H+ shared</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">50</th>
+<td>SUCCtex</td>
+<td>Succinate transport via diffusion (extracellul...</td>
+<td>-31.085110</td>
+<td>Secretion</td>
+<td>succinate shared[e] &lt;=&gt; Succinate[p]</td>
+<td>Succinate, succinate shared</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">35</th>
+<td>AKGtex</td>
+<td>Alpha-ketoglutarate transport via diffusion (e...</td>
+<td>11.974927</td>
+<td>Uptake</td>
+<td>AKG shared[e] &lt;=&gt; 2-Oxoglutarate[p]</td>
+<td>AKG shared, 2-Oxoglutarate</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">63</th>
+<td>CO2tex</td>
+<td>CO2 transport via diffusion (extracellular to ...</td>
+<td>8.347422</td>
+<td>Uptake</td>
+<td>CO2 shared[e] &lt;=&gt; CO2 CO2[p]</td>
+<td>CO2 CO2, CO2 shared</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">36</th>
+<td>H2Otex</td>
+<td>H2O transport via diffusion (extracellular to ...</td>
+<td>8.275797</td>
+<td>Uptake</td>
+<td>H2O shared[e] &lt;=&gt; H2O H2O[p]</td>
+<td>H2O H2O, H2O shared</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">23</th>
+<td>URItex</td>
+<td>Uridine transport via diffusion (extracellular...</td>
+<td>6.802824</td>
+<td>Uptake</td>
+<td>uridine shared[e] &lt;=&gt; Uridine[p]</td>
+<td>Uridine, uridine shared</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">16</th>
+<td>URAtex</td>
+<td>Uracil transport via diffusion (extracellular ...</td>
+<td>-6.463876</td>
+<td>Secretion</td>
+<td>uracil shared[e] &lt;=&gt; Uracil[p]</td>
+<td>Uracil, uracil shared</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">39</th>
+<td>ACtex</td>
+<td>Acetate transport via diffusion (extracellular...</td>
+<td>-5.817290</td>
+<td>Secretion</td>
+<td>acetate shared[e] &lt;=&gt; Acetate[p]</td>
+<td>Acetate, acetate shared</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">64</th>
+<td>PItex</td>
+<td>Phosphate transport via diffusion (extracellul...</td>
+<td>-3.021007</td>
+<td>Secretion</td>
+<td>Pi shared[e] &lt;=&gt; Phosphate[p]</td>
+<td>Pi shared, Phosphate</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">15</th>
+<td>ALAtex</td>
+<td>L-alanine transport via diffusion (extracellul...</td>
+<td>3.017671</td>
+<td>Uptake</td>
+<td>alanine shared[e] &lt;=&gt; L-Alanine[p]</td>
+<td>alanine shared, L-Alanine</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="third-constraints" class="level2">
+<h2 class="anchored" data-anchor-id="third-constraints">Third constraints</h2>
+<div id="f90caec7" class="cell" data-execution_count="22">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>third_constr_model <span class="op">=</span> secnd_constr_model.copy()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Read LP format model from file C:\Users\fajarns\AppData\Local\Temp\tmpip4kgtwk.lp
+Reading time = 0.05 seconds
+: 8914 rows, 24356 columns, 99428 nonzeros</code></pre>
+</div>
+</div>
+<div id="db17675e" class="cell" data-execution_count="23">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>third_constraints <span class="op">=</span> {</span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>    <span class="co"># block</span></span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">'AKGtex'</span>: (<span class="op">-</span><span class="fl">0.0</span>, <span class="fl">0.0</span>),         <span class="co"># Alpha-ketoglutarate</span></span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a>    <span class="co"># limit</span></span>
+<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">'URItex'</span>: (<span class="op">-</span><span class="fl">0.1</span>, <span class="fl">0.1</span>),         <span class="co"># Uridine</span></span>
+<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">'ALAtex'</span>: (<span class="op">-</span><span class="fl">0.1</span>, <span class="fl">0.1</span>),         <span class="co"># Alanine</span></span>
+<span id="cb33-7"><a href="#cb33-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-8"><a href="#cb33-8" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb33-9"><a href="#cb33-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-10"><a href="#cb33-10" aria-hidden="true" tabindex="-1"></a>third_applied <span class="op">=</span> apply_manual_constraints(third_constr_model, third_constraints)</span>
+<span id="cb33-11"><a href="#cb33-11" aria-hidden="true" tabindex="-1"></a>third_constr_objectives, third_constr_solution <span class="op">=</span> two_step_optimise(</span>
+<span id="cb33-12"><a href="#cb33-12" aria-hidden="true" tabindex="-1"></a>    third_constr_model, <span class="st">'MAR13082_noDNA'</span>, <span class="st">'BIOMASS_HI'</span>, <span class="fl">0.8</span></span>
+<span id="cb33-13"><a href="#cb33-13" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb33-14"><a href="#cb33-14" aria-hidden="true" tabindex="-1"></a>third_constr_objectives</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="23">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Host solution</th>
+<th data-quarto-table-cell-role="th">Host objective LB</th>
+<th data-quarto-table-cell-role="th">Host flux</th>
+<th data-quarto-table-cell-role="th">NTHI flux</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>0.378852</td>
+<td>0.303082</td>
+<td>0.303082</td>
+<td>0.536336</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="56f27aae" class="cell" data-execution_count="24">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>third_applied</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="24">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Reaction ID</th>
+<th data-quarto-table-cell-role="th">Lower Bound</th>
+<th data-quarto-table-cell-role="th">Upper Bound</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>AKGtex</td>
+<td>-0.0</td>
+<td>0.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>URItex</td>
+<td>-0.1</td>
+<td>0.1</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>ALAtex</td>
+<td>-0.1</td>
+<td>0.1</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<section id="third-constraints-host-transports" class="level3">
+<h3 class="anchored" data-anchor-id="third-constraints-host-transports">Third constraints host transports</h3>
+<div id="e2765b7a" class="cell" data-execution_count="25">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>third_constr_host <span class="op">=</span> collect_active_transport(third_constr_model, third_constr_solution, {<span class="st">'c'</span>, <span class="st">'e'</span>})</span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="bu">len</span>(third_constr_host)<span class="sc">}</span><span class="ss"> active transport reactions in third constrained model"</span>)</span>
+<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a>third_constr_host.head(<span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>87 active transport reactions in third constrained model</code></pre>
+</div>
+<div class="cell-output cell-output-display" data-execution_count="25">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Reaction ID</th>
+<th data-quarto-table-cell-role="th">Reaction name</th>
+<th data-quarto-table-cell-role="th">Flux</th>
+<th data-quarto-table-cell-role="th">Direction</th>
+<th data-quarto-table-cell-role="th">Reaction</th>
+<th data-quarto-table-cell-role="th">Metabolites</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">16</th>
+<td>MAR04885</td>
+<td></td>
+<td>-16.344907</td>
+<td>Uptake</td>
+<td>H2O[c] &lt;=&gt; H2O shared[e]</td>
+<td>H2O shared, H2O</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">14</th>
+<td>MAR04873</td>
+<td></td>
+<td>14.002588</td>
+<td>Secretion</td>
+<td>NH3[c] &lt;=&gt; NH3[e]</td>
+<td>NH3</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">18</th>
+<td>MAR04919</td>
+<td></td>
+<td>10.168853</td>
+<td>Secretion</td>
+<td>CO2[c] &lt;=&gt; CO2 shared[e]</td>
+<td>CO2, CO2 shared</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">50</th>
+<td>MAR05998</td>
+<td></td>
+<td>-9.227952</td>
+<td>Mixed</td>
+<td>H+ shared[e] + L-lactate shared[e] &lt;=&gt; H+[c] +...</td>
+<td>L-lactate shared, L-lactate, H+, H+ shared</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">83</th>
+<td>MAR11318</td>
+<td>Proton Diffusion</td>
+<td>-5.926482</td>
+<td>Secretion</td>
+<td>H+ shared[e] &lt;=&gt; H+[c]</td>
+<td>H+, H+ shared</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">12</th>
+<td>MAR04848</td>
+<td></td>
+<td>-5.854397</td>
+<td>Uptake</td>
+<td>hypoxanthine[c] &lt;=&gt; hypoxanthine shared[e]</td>
+<td>hypoxanthine, hypoxanthine shared</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">35</th>
+<td>MAR05078</td>
+<td></td>
+<td>-5.832405</td>
+<td>Uptake</td>
+<td>glutamine[c] &lt;=&gt; glutamine shared[e]</td>
+<td>glutamine, glutamine shared</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">28</th>
+<td>MAR05029</td>
+<td></td>
+<td>-4.900000</td>
+<td>Uptake</td>
+<td>glucose[c] &lt;=&gt; glucose shared[e]</td>
+<td>glucose shared, glucose</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">30</th>
+<td>MAR05042</td>
+<td></td>
+<td>4.076265</td>
+<td>Secretion</td>
+<td>inosine[c] &lt;=&gt; inosine shared[e]</td>
+<td>inosine, inosine shared</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">67</th>
+<td>MAR08720</td>
+<td></td>
+<td>3.888342</td>
+<td>Secretion</td>
+<td>fatty acid pool[c] --&gt; fatty acid pool[e]</td>
+<td>fatty acid pool</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+<section id="third-constraints-nthi-transports" class="level3">
+<h3 class="anchored" data-anchor-id="third-constraints-nthi-transports">Third constraints NTHi transports</h3>
+<div id="c7424982" class="cell" data-execution_count="26">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>third_constr_nthi <span class="op">=</span> collect_active_transport(third_constr_model, third_constr_solution, {<span class="st">'p'</span>, <span class="st">'e'</span>})</span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="bu">len</span>(third_constr_nthi)<span class="sc">}</span><span class="ss"> active transport reactions in third constrained model"</span>)</span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>third_constr_nthi.head(<span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>69 active transport reactions in third constrained model</code></pre>
+</div>
+<div class="cell-output cell-output-display" data-execution_count="26">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Reaction ID</th>
+<th data-quarto-table-cell-role="th">Reaction name</th>
+<th data-quarto-table-cell-role="th">Flux</th>
+<th data-quarto-table-cell-role="th">Direction</th>
+<th data-quarto-table-cell-role="th">Reaction</th>
+<th data-quarto-table-cell-role="th">Metabolites</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">65</th>
+<td>Htex</td>
+<td>Proton transport via diffusion (extracellular ...</td>
+<td>-44.672327</td>
+<td>Secretion</td>
+<td>H+ shared[e] &lt;=&gt; H+[p]</td>
+<td>H+, H+ shared</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">52</th>
+<td>SUCCtex</td>
+<td>Succinate transport via diffusion (extracellul...</td>
+<td>-31.447985</td>
+<td>Secretion</td>
+<td>succinate shared[e] &lt;=&gt; Succinate[p]</td>
+<td>Succinate, succinate shared</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">66</th>
+<td>CO2tex</td>
+<td>CO2 transport via diffusion (extracellular to ...</td>
+<td>14.272883</td>
+<td>Uptake</td>
+<td>CO2 shared[e] &lt;=&gt; CO2 CO2[p]</td>
+<td>CO2 CO2, CO2 shared</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">33</th>
+<td>NH4tex</td>
+<td>Ammonia transport via diffusion (extracellular...</td>
+<td>-10.598083</td>
+<td>Secretion</td>
+<td>NH4+ shared[e] &lt;=&gt; Ammonium[p]</td>
+<td>NH4+ shared, Ammonium</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">40</th>
+<td>ACtex</td>
+<td>Acetate transport via diffusion (extracellular...</td>
+<td>-9.676517</td>
+<td>Secretion</td>
+<td>acetate shared[e] &lt;=&gt; Acetate[p]</td>
+<td>Acetate, acetate shared</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">19</th>
+<td>L_LACtex</td>
+<td>L-lactate transport via diffusion (extracellul...</td>
+<td>9.227952</td>
+<td>Uptake</td>
+<td>L-lactate shared[e] &lt;=&gt; L-Lactate[p]</td>
+<td>L-lactate shared, L-Lactate</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">37</th>
+<td>H2Otex</td>
+<td>H2O transport via diffusion (extracellular to ...</td>
+<td>8.549234</td>
+<td>Uptake</td>
+<td>H2O shared[e] &lt;=&gt; H2O H2O[p]</td>
+<td>H2O H2O, H2O shared</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">29</th>
+<td>GLUtex</td>
+<td>L-glutamate transport via diffusion (extracell...</td>
+<td>6.530590</td>
+<td>Uptake</td>
+<td>glutamate shared[e] &lt;=&gt; L-Glutamate[p]</td>
+<td>glutamate shared, L-Glutamate</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>HYXNtex</td>
+<td>Hypoxanthine transport via diffusion (extracel...</td>
+<td>-5.854397</td>
+<td>Secretion</td>
+<td>hypoxanthine shared[e] &lt;=&gt; Hypoxanthine[p]</td>
+<td>hypoxanthine shared, Hypoxanthine</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">58</th>
+<td>INStex</td>
+<td>Inosine transport via diffusion (extracellular...</td>
+<td>5.854397</td>
+<td>Uptake</td>
+<td>inosine shared[e] &lt;=&gt; Inosine[p]</td>
+<td>Inosine, inosine shared</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="fourth-constraints" class="level2">
+<h2 class="anchored" data-anchor-id="fourth-constraints">Fourth constraints</h2>
+<p>Save copy.</p>
+<div id="06f03905" class="cell" data-execution_count="27">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>forth_constr_model <span class="op">=</span> third_constr_model.copy()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Read LP format model from file C:\Users\fajarns\AppData\Local\Temp\tmphu0g2jyh.lp
+Reading time = 0.05 seconds
+: 8914 rows, 24356 columns, 99428 nonzeros</code></pre>
+</div>
+</div>
+<p>Apply constraints.</p>
+<div id="451c7d69" class="cell" data-execution_count="28">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>forth_constraints <span class="op">=</span> {</span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>    <span class="co"># limit</span></span>
+<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">'GLUtex'</span>: (<span class="op">-</span><span class="fl">0.1</span>, <span class="fl">0.1</span>),         <span class="co"># Glutamate</span></span>
+<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">'INStex'</span>: (<span class="op">-</span><span class="fl">1.0</span>, <span class="fl">1.0</span>),         <span class="co"># Inosine</span></span>
+<span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb41-6"><a href="#cb41-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-7"><a href="#cb41-7" aria-hidden="true" tabindex="-1"></a>forth_applied <span class="op">=</span> apply_manual_constraints(forth_constr_model, forth_constraints)</span>
+<span id="cb41-8"><a href="#cb41-8" aria-hidden="true" tabindex="-1"></a>forth_constr_objectives, forth_constr_solution <span class="op">=</span> two_step_optimise(</span>
+<span id="cb41-9"><a href="#cb41-9" aria-hidden="true" tabindex="-1"></a>    forth_constr_model, <span class="st">'MAR13082_noDNA'</span>, <span class="st">'BIOMASS_HI'</span>, <span class="fl">0.8</span></span>
+<span id="cb41-10"><a href="#cb41-10" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb41-11"><a href="#cb41-11" aria-hidden="true" tabindex="-1"></a>forth_constr_objectives</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="28">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Host solution</th>
+<th data-quarto-table-cell-role="th">Host objective LB</th>
+<th data-quarto-table-cell-role="th">Host flux</th>
+<th data-quarto-table-cell-role="th">NTHI flux</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>0.378852</td>
+<td>0.303082</td>
+<td>0.303082</td>
+<td>0.412041</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="70d58fe4" class="cell" data-execution_count="29">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a>forth_applied</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="29">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Reaction ID</th>
+<th data-quarto-table-cell-role="th">Lower Bound</th>
+<th data-quarto-table-cell-role="th">Upper Bound</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>GLUtex</td>
+<td>-0.1</td>
+<td>0.1</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>INStex</td>
+<td>-1.0</td>
+<td>1.0</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<section id="forth-constraints-host-transports" class="level3">
+<h3 class="anchored" data-anchor-id="forth-constraints-host-transports">Forth constraints host transports</h3>
+<div id="2ffe819e" class="cell" data-execution_count="30">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>forth_constr_host <span class="op">=</span> collect_active_transport(forth_constr_model, forth_constr_solution, {<span class="st">'c'</span>, <span class="st">'e'</span>})</span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="bu">len</span>(forth_constr_host)<span class="sc">}</span><span class="ss"> active transport reactions in third constrained model"</span>)</span>
+<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a>forth_constr_host.head(<span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>92 active transport reactions in third constrained model</code></pre>
+</div>
+<div class="cell-output cell-output-display" data-execution_count="30">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Reaction ID</th>
+<th data-quarto-table-cell-role="th">Reaction name</th>
+<th data-quarto-table-cell-role="th">Flux</th>
+<th data-quarto-table-cell-role="th">Direction</th>
+<th data-quarto-table-cell-role="th">Reaction</th>
+<th data-quarto-table-cell-role="th">Metabolites</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">14</th>
+<td>MAR04885</td>
+<td></td>
+<td>-9.874195</td>
+<td>Uptake</td>
+<td>H2O[c] &lt;=&gt; H2O shared[e]</td>
+<td>H2O shared, H2O</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">85</th>
+<td>MAR11318</td>
+<td>Proton Diffusion</td>
+<td>-8.740913</td>
+<td>Secretion</td>
+<td>H+ shared[e] &lt;=&gt; H+[c]</td>
+<td>H+, H+ shared</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">12</th>
+<td>MAR04873</td>
+<td></td>
+<td>8.443751</td>
+<td>Secretion</td>
+<td>NH3[c] &lt;=&gt; NH3[e]</td>
+<td>NH3</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">13</th>
+<td>MAR04882</td>
+<td></td>
+<td>-7.799169</td>
+<td>Uptake</td>
+<td>uracil[c] &lt;=&gt; uracil shared[e]</td>
+<td>uracil, uracil shared</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">49</th>
+<td>MAR05998</td>
+<td></td>
+<td>-7.519128</td>
+<td>Mixed</td>
+<td>H+ shared[e] + L-lactate shared[e] &lt;=&gt; H+[c] +...</td>
+<td>L-lactate shared, L-lactate, H+, H+ shared</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">25</th>
+<td>MAR05008</td>
+<td></td>
+<td>6.831346</td>
+<td>Secretion</td>
+<td>deoxyuridine[c] &lt;=&gt; deoxyuridine shared[e]</td>
+<td>deoxyuridine shared, deoxyuridine</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">17</th>
+<td>MAR04948</td>
+<td></td>
+<td>-6.818018</td>
+<td>Uptake</td>
+<td>acetaldehyde[c] &lt;=&gt; acetaldehyde shared[e]</td>
+<td>acetaldehyde shared, acetaldehyde</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">26</th>
+<td>MAR05029</td>
+<td></td>
+<td>-4.900000</td>
+<td>Uptake</td>
+<td>glucose[c] &lt;=&gt; glucose shared[e]</td>
+<td>glucose shared, glucose</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">16</th>
+<td>MAR04919</td>
+<td></td>
+<td>4.385730</td>
+<td>Secretion</td>
+<td>CO2[c] &lt;=&gt; CO2 shared[e]</td>
+<td>CO2, CO2 shared</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">69</th>
+<td>MAR08720</td>
+<td></td>
+<td>3.888342</td>
+<td>Secretion</td>
+<td>fatty acid pool[c] --&gt; fatty acid pool[e]</td>
+<td>fatty acid pool</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+<section id="forth-constraints-nthi-transports" class="level3">
+<h3 class="anchored" data-anchor-id="forth-constraints-nthi-transports">Forth constraints NTHi transports</h3>
+<div id="9612c6ce" class="cell" data-execution_count="31">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a>forth_constr_nthi <span class="op">=</span> collect_active_transport(forth_constr_model, forth_constr_solution, {<span class="st">'p'</span>, <span class="st">'e'</span>})</span>
+<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="bu">len</span>(forth_constr_nthi)<span class="sc">}</span><span class="ss"> active transport reactions in third constrained model"</span>)</span>
+<span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a>forth_constr_nthi.head(<span class="dv">20</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>70 active transport reactions in third constrained model</code></pre>
+</div>
+<div class="cell-output cell-output-display" data-execution_count="31">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Reaction ID</th>
+<th data-quarto-table-cell-role="th">Reaction name</th>
+<th data-quarto-table-cell-role="th">Flux</th>
+<th data-quarto-table-cell-role="th">Direction</th>
+<th data-quarto-table-cell-role="th">Reaction</th>
+<th data-quarto-table-cell-role="th">Metabolites</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">66</th>
+<td>Htex</td>
+<td>Proton transport via diffusion (extracellular ...</td>
+<td>-34.303046</td>
+<td>Secretion</td>
+<td>H+ shared[e] &lt;=&gt; H+[p]</td>
+<td>H+, H+ shared</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">53</th>
+<td>SUCCtex</td>
+<td>Succinate transport via diffusion (extracellul...</td>
+<td>-19.590239</td>
+<td>Secretion</td>
+<td>succinate shared[e] &lt;=&gt; Succinate[p]</td>
+<td>Succinate, succinate shared</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">67</th>
+<td>CO2tex</td>
+<td>CO2 transport via diffusion (extracellular to ...</td>
+<td>11.932637</td>
+<td>Uptake</td>
+<td>CO2 shared[e] &lt;=&gt; CO2 CO2[p]</td>
+<td>CO2 CO2, CO2 shared</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">19</th>
+<td>L_LACtex</td>
+<td>L-lactate transport via diffusion (extracellul...</td>
+<td>7.519128</td>
+<td>Uptake</td>
+<td>L-lactate shared[e] &lt;=&gt; L-Lactate[p]</td>
+<td>L-lactate shared, L-Lactate</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">9</th>
+<td>DURItex</td>
+<td>Deoxyuridine transport via diffusion (extracel...</td>
+<td>6.831346</td>
+<td>Uptake</td>
+<td>deoxyuridine shared[e] &lt;=&gt; Deoxyuridine[p]</td>
+<td>Deoxyuridine, deoxyuridine shared</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">63</th>
+<td>ACALDtex</td>
+<td>Acetaldehyde transport via diffusion (extracel...</td>
+<td>-6.818018</td>
+<td>Secretion</td>
+<td>acetaldehyde shared[e] &lt;=&gt; Acetaldehyde[p]</td>
+<td>acetaldehyde shared, Acetaldehyde</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">18</th>
+<td>URAtex</td>
+<td>Uracil transport via diffusion (extracellular ...</td>
+<td>-6.799169</td>
+<td>Secretion</td>
+<td>uracil shared[e] &lt;=&gt; Uracil[p]</td>
+<td>Uracil, uracil shared</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">34</th>
+<td>NH4tex</td>
+<td>Ammonia transport via diffusion (extracellular...</td>
+<td>-4.658892</td>
+<td>Secretion</td>
+<td>NH4+ shared[e] &lt;=&gt; Ammonium[p]</td>
+<td>NH4+ shared, Ammonium</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">41</th>
+<td>ACtex</td>
+<td>Acetate transport via diffusion (extracellular...</td>
+<td>-4.374405</td>
+<td>Secretion</td>
+<td>acetate shared[e] &lt;=&gt; Acetate[p]</td>
+<td>Acetate, acetate shared</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">38</th>
+<td>H2Otex</td>
+<td>H2O transport via diffusion (extracellular to ...</td>
+<td>4.357549</td>
+<td>Uptake</td>
+<td>H2O shared[e] &lt;=&gt; H2O H2O[p]</td>
+<td>H2O H2O, H2O shared</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>ACACtex</td>
+<td>Acetoacetate transport via diffusion (extracel...</td>
+<td>-4.150795</td>
+<td>Secretion</td>
+<td>acetoacetate shared[e] &lt;=&gt; Acetoacetate[p]</td>
+<td>acetoacetate shared, Acetoacetate</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">45</th>
+<td>SERtex</td>
+<td>L-serine transport via diffusion (extracellula...</td>
+<td>3.766014</td>
+<td>Uptake</td>
+<td>serine shared[e] &lt;=&gt; L-Serine[p]</td>
+<td>L-Serine, serine shared</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">68</th>
+<td>PItex</td>
+<td>Phosphate transport via diffusion (extracellul...</td>
+<td>-3.562568</td>
+<td>Secretion</td>
+<td>Pi shared[e] &lt;=&gt; Phosphate[p]</td>
+<td>Pi shared, Phosphate</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">56</th>
+<td>NADtex</td>
+<td>NAD+ transport via diffusion (extracellular to...</td>
+<td>1.919209</td>
+<td>Uptake</td>
+<td>NAD+ shared[e] &lt;=&gt; nad[p]</td>
+<td>NAD+ shared, nad</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">20</th>
+<td>NCAMtex</td>
+<td>Nicotinamide transport via diffusion transport...</td>
+<td>-1.918271</td>
+<td>Secretion</td>
+<td>nicotinamide shared[e] &lt;=&gt; ncam[p]</td>
+<td>nicotinamide shared, ncam</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">54</th>
+<td>AMPtex</td>
+<td>AMP transport via diffusion (extracellular to ...</td>
+<td>-1.838890</td>
+<td>Secretion</td>
+<td>AMP shared[e] &lt;=&gt; AMP C10H12N5O7P[p]</td>
+<td>AMP C10H12N5O7P, AMP shared</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">24</th>
+<td>ASPtex</td>
+<td>L-aspartate transport via diffusion (extracell...</td>
+<td>1.735958</td>
+<td>Uptake</td>
+<td>aspartate shared[e] &lt;=&gt; L-Aspartate[p]</td>
+<td>aspartate shared, L-Aspartate</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">36</th>
+<td>RIBtex</td>
+<td>Ribose transport via diffusion (extracellular ...</td>
+<td>1.000000</td>
+<td>Uptake</td>
+<td>ribose shared[e] &lt;=&gt; D-Ribose[p]</td>
+<td>D-Ribose, ribose shared</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">59</th>
+<td>INStex</td>
+<td>Inosine transport via diffusion (extracellular...</td>
+<td>1.000000</td>
+<td>Uptake</td>
+<td>inosine shared[e] &lt;=&gt; Inosine[p]</td>
+<td>Inosine, inosine shared</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">0</th>
+<td>HYXNtex</td>
+<td>Hypoxanthine transport via diffusion (extracel...</td>
+<td>-1.000000</td>
+<td>Secretion</td>
+<td>hypoxanthine shared[e] &lt;=&gt; Hypoxanthine[p]</td>
+<td>hypoxanthine shared, Hypoxanthine</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="fifth-constraints" class="level2">
+<h2 class="anchored" data-anchor-id="fifth-constraints">Fifth constraints</h2>
+<p>Safe copy.</p>
+<div id="13f0b0df" class="cell" data-execution_count="32">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a>fifth_constr_model <span class="op">=</span> forth_constr_model.copy()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Read LP format model from file C:\Users\fajarns\AppData\Local\Temp\tmpnjrfy9fq.lp
+Reading time = 0.06 seconds
+: 8914 rows, 24356 columns, 99428 nonzeros</code></pre>
+</div>
+</div>
+<p>Apply constraints.</p>
+<div id="d0caec71" class="cell" data-execution_count="33">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a>fifth_constraints <span class="op">=</span> {</span>
+<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a>    <span class="co"># limit</span></span>
+<span id="cb49-3"><a href="#cb49-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">'DURItex'</span>: (<span class="fl">0.0</span>, <span class="fl">0.0</span>),        <span class="co"># Deoxyuridine</span></span>
+<span id="cb49-4"><a href="#cb49-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">'SERtex'</span>: (<span class="op">-</span><span class="fl">0.1</span>, <span class="fl">0.1</span>),        <span class="co"># Serine</span></span>
+<span id="cb49-5"><a href="#cb49-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">'GLYtex'</span>: (<span class="op">-</span><span class="fl">0.1</span>, <span class="fl">0.1</span>),        <span class="co"># Glycine</span></span>
+<span id="cb49-6"><a href="#cb49-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">'ASPtex'</span>: (<span class="op">-</span><span class="fl">0.1</span>, <span class="fl">0.1</span>),        <span class="co"># Aspartate</span></span>
+<span id="cb49-7"><a href="#cb49-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb49-8"><a href="#cb49-8" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb49-9"><a href="#cb49-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb49-10"><a href="#cb49-10" aria-hidden="true" tabindex="-1"></a>fifth_applied <span class="op">=</span> apply_manual_constraints(fifth_constr_model, fifth_constraints)</span>
+<span id="cb49-11"><a href="#cb49-11" aria-hidden="true" tabindex="-1"></a>fifth_constr_objectives, fifth_constr_solution <span class="op">=</span> two_step_optimise(</span>
+<span id="cb49-12"><a href="#cb49-12" aria-hidden="true" tabindex="-1"></a>    fifth_constr_model, <span class="st">'MAR13082_noDNA'</span>, <span class="st">'BIOMASS_HI'</span>, <span class="fl">0.8</span></span>
+<span id="cb49-13"><a href="#cb49-13" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb49-14"><a href="#cb49-14" aria-hidden="true" tabindex="-1"></a>fifth_constr_objectives</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="33">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Host solution</th>
+<th data-quarto-table-cell-role="th">Host objective LB</th>
+<th data-quarto-table-cell-role="th">Host flux</th>
+<th data-quarto-table-cell-role="th">NTHI flux</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>0.378852</td>
+<td>0.303082</td>
+<td>0.303082</td>
+<td>0.3774</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="51d78d36" class="cell" data-execution_count="34">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a>fifth_applied</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="34">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Reaction ID</th>
+<th data-quarto-table-cell-role="th">Lower Bound</th>
+<th data-quarto-table-cell-role="th">Upper Bound</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>DURItex</td>
+<td>0.0</td>
+<td>0.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>SERtex</td>
+<td>-0.1</td>
+<td>0.1</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>GLYtex</td>
+<td>-0.1</td>
+<td>0.1</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>ASPtex</td>
+<td>-0.1</td>
+<td>0.1</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="69ba6783" class="cell" data-execution_count="35">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a>fifth_constr_host <span class="op">=</span> collect_active_transport(fifth_constr_model, fifth_constr_solution, {<span class="st">'c'</span>, <span class="st">'e'</span>})</span>
+<span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="bu">len</span>(fifth_constr_host)<span class="sc">}</span><span class="ss"> active transport reactions in third constrained model"</span>)</span>
+<span id="cb51-3"><a href="#cb51-3" aria-hidden="true" tabindex="-1"></a>fifth_constr_host.head(<span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>88 active transport reactions in third constrained model</code></pre>
+</div>
+<div class="cell-output cell-output-display" data-execution_count="35">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Reaction ID</th>
+<th data-quarto-table-cell-role="th">Reaction name</th>
+<th data-quarto-table-cell-role="th">Flux</th>
+<th data-quarto-table-cell-role="th">Direction</th>
+<th data-quarto-table-cell-role="th">Reaction</th>
+<th data-quarto-table-cell-role="th">Metabolites</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>MAR01527</td>
+<td>Sodium Transport (Uniport)</td>
+<td>-83.195983</td>
+<td>Secretion</td>
+<td>Na+ shared[e] &lt;=&gt; Na+[c]</td>
+<td>Na+, Na+ shared</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">14</th>
+<td>MAR04885</td>
+<td></td>
+<td>-27.249880</td>
+<td>Uptake</td>
+<td>H2O[c] &lt;=&gt; H2O shared[e]</td>
+<td>H2O shared, H2O</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">16</th>
+<td>MAR04919</td>
+<td></td>
+<td>18.775337</td>
+<td>Secretion</td>
+<td>CO2[c] &lt;=&gt; CO2 shared[e]</td>
+<td>CO2, CO2 shared</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">57</th>
+<td>MAR07632</td>
+<td></td>
+<td>18.142967</td>
+<td>Mixed</td>
+<td>Ca2+[c] + 4 Na+ shared[e] + NH3[c] --&gt; Ca2+ sh...</td>
+<td>Na+, Ca2+, Na+ shared, NH3, Ca2+ shared</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">79</th>
+<td>MAR11311</td>
+<td>Calcium (Ca+2) Transport via Diffusion (Extrac...</td>
+<td>18.142967</td>
+<td>Uptake</td>
+<td>Ca2+ shared[e] &lt;=&gt; Ca2+[c]</td>
+<td>Ca2+, Ca2+ shared</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">51</th>
+<td>MAR06049</td>
+<td></td>
+<td>14.446561</td>
+<td>Mixed</td>
+<td>L-lactate[c] + retinoate[e] &lt;=&gt; L-lactate shar...</td>
+<td>L-lactate shared, retinoate, L-lactate</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">64</th>
+<td>MAR08721</td>
+<td></td>
+<td>13.446561</td>
+<td>Secretion</td>
+<td>retinoate[c] &lt;=&gt; retinoate[e]</td>
+<td>retinoate</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">80</th>
+<td>MAR11318</td>
+<td>Proton Diffusion</td>
+<td>-9.954930</td>
+<td>Secretion</td>
+<td>H+ shared[e] &lt;=&gt; H+[c]</td>
+<td>H+, H+ shared</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">32</th>
+<td>MAR05076</td>
+<td></td>
+<td>8.908772</td>
+<td>Uptake</td>
+<td>glycine shared[e] --&gt; glycine[c]</td>
+<td>glycine, glycine shared</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">40</th>
+<td>MAR05330</td>
+<td></td>
+<td>6.420870</td>
+<td>Mixed</td>
+<td>glutamate shared[e] + Na+ shared[e] --&gt; glutam...</td>
+<td>Na+, glutamate, glutamate shared, Na+ shared</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="6d98c5ec" class="cell" data-execution_count="37">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a>fifth_constr_nthi <span class="op">=</span> collect_active_transport(fifth_constr_model, fifth_constr_solution, {<span class="st">'p'</span>, <span class="st">'e'</span>})</span>
+<span id="cb53-2"><a href="#cb53-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="bu">len</span>(fifth_constr_nthi)<span class="sc">}</span><span class="ss"> active transport reactions in third constrained model"</span>)</span>
+<span id="cb53-3"><a href="#cb53-3" aria-hidden="true" tabindex="-1"></a>fifth_constr_nthi.head(<span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>71 active transport reactions in third constrained model</code></pre>
+</div>
+<div class="cell-output cell-output-display" data-execution_count="37">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Reaction ID</th>
+<th data-quarto-table-cell-role="th">Reaction name</th>
+<th data-quarto-table-cell-role="th">Flux</th>
+<th data-quarto-table-cell-role="th">Direction</th>
+<th data-quarto-table-cell-role="th">Reaction</th>
+<th data-quarto-table-cell-role="th">Metabolites</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">67</th>
+<td>Htex</td>
+<td>Proton transport via diffusion (extracellular ...</td>
+<td>-49.301585</td>
+<td>Secretion</td>
+<td>H+ shared[e] &lt;=&gt; H+[p]</td>
+<td>H+, H+ shared</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">54</th>
+<td>SUCCtex</td>
+<td>Succinate transport via diffusion (extracellul...</td>
+<td>-25.501423</td>
+<td>Secretion</td>
+<td>succinate shared[e] &lt;=&gt; Succinate[p]</td>
+<td>Succinate, succinate shared</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">68</th>
+<td>CO2tex</td>
+<td>CO2 transport via diffusion (extracellular to ...</td>
+<td>18.650305</td>
+<td>Uptake</td>
+<td>CO2 shared[e] &lt;=&gt; CO2 CO2[p]</td>
+<td>CO2 CO2, CO2 shared</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">18</th>
+<td>L_LACtex</td>
+<td>L-lactate transport via diffusion (extracellul...</td>
+<td>14.446561</td>
+<td>Uptake</td>
+<td>L-lactate shared[e] &lt;=&gt; L-Lactate[p]</td>
+<td>L-lactate shared, L-Lactate</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">40</th>
+<td>H2Otex</td>
+<td>H2O transport via diffusion (extracellular to ...</td>
+<td>-8.558443</td>
+<td>Secretion</td>
+<td>H2O shared[e] &lt;=&gt; H2O H2O[p]</td>
+<td>H2O H2O, H2O shared</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">2</th>
+<td>ACACtex</td>
+<td>Acetoacetate transport via diffusion (extracel...</td>
+<td>-5.296341</td>
+<td>Secretion</td>
+<td>acetoacetate shared[e] &lt;=&gt; Acetoacetate[p]</td>
+<td>acetoacetate shared, Acetoacetate</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">7</th>
+<td>FRUtex</td>
+<td>D-fructose transport via diffusion (extracellu...</td>
+<td>4.622137</td>
+<td>Uptake</td>
+<td>fructose shared[e] &lt;=&gt; D-Fructose[p]</td>
+<td>D-Fructose, fructose shared</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">42</th>
+<td>ACtex</td>
+<td>Acetate transport via diffusion (extracellular...</td>
+<td>-3.424460</td>
+<td>Secretion</td>
+<td>acetate shared[e] &lt;=&gt; Acetate[p]</td>
+<td>Acetate, acetate shared</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">57</th>
+<td>NADtex</td>
+<td>NAD+ transport via diffusion (extracellular to...</td>
+<td>2.000000</td>
+<td>Uptake</td>
+<td>NAD+ shared[e] &lt;=&gt; nad[p]</td>
+<td>NAD+ shared, nad</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">19</th>
+<td>NCAMtex</td>
+<td>Nicotinamide transport via diffusion transport...</td>
+<td>-1.999140</td>
+<td>Secretion</td>
+<td>nicotinamide shared[e] &lt;=&gt; ncam[p]</td>
+<td>nicotinamide shared, ncam</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+<section id="sixth-constraints" class="level2">
+<h2 class="anchored" data-anchor-id="sixth-constraints">Sixth constraints</h2>
+<p>Safe copy.</p>
+<div id="9858fdad" class="cell" data-execution_count="38">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a>sixth_constr_model <span class="op">=</span> fifth_constr_model.copy()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Read LP format model from file C:\Users\fajarns\AppData\Local\Temp\tmpqbyj6g8v.lp
+Reading time = 0.05 seconds
+: 8914 rows, 24356 columns, 99428 nonzeros</code></pre>
+</div>
+</div>
+<div id="6933b80e" class="cell" data-execution_count="39">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb57"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a>sixth_constraints <span class="op">=</span> {</span>
+<span id="cb57-2"><a href="#cb57-2" aria-hidden="true" tabindex="-1"></a>    <span class="co"># limit</span></span>
+<span id="cb57-3"><a href="#cb57-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">'FRUtex'</span>: (<span class="op">-</span><span class="fl">0.1</span>, <span class="fl">0.1</span>),         <span class="co"># Fructose</span></span>
+<span id="cb57-4"><a href="#cb57-4" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb57-5"><a href="#cb57-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb57-6"><a href="#cb57-6" aria-hidden="true" tabindex="-1"></a>sixth_applied <span class="op">=</span> apply_manual_constraints(sixth_constr_model, sixth_constraints)</span>
+<span id="cb57-7"><a href="#cb57-7" aria-hidden="true" tabindex="-1"></a>sixth_constr_objectives, sixth_constr_solution <span class="op">=</span> two_step_optimise(</span>
+<span id="cb57-8"><a href="#cb57-8" aria-hidden="true" tabindex="-1"></a>    sixth_constr_model, <span class="st">'MAR13082_noDNA'</span>, <span class="st">'BIOMASS_HI'</span>, <span class="fl">0.8</span></span>
+<span id="cb57-9"><a href="#cb57-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb57-10"><a href="#cb57-10" aria-hidden="true" tabindex="-1"></a>sixth_constr_objectives</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="39">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Host solution</th>
+<th data-quarto-table-cell-role="th">Host objective LB</th>
+<th data-quarto-table-cell-role="th">Host flux</th>
+<th data-quarto-table-cell-role="th">NTHI flux</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>0.378852</td>
+<td>0.303082</td>
+<td>0.303082</td>
+<td>0.359202</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="82368aee" class="cell" data-execution_count="40">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a>sixth_applied</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="40">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Reaction ID</th>
+<th data-quarto-table-cell-role="th">Lower Bound</th>
+<th data-quarto-table-cell-role="th">Upper Bound</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>FRUtex</td>
+<td>-0.1</td>
+<td>0.1</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="ff4ce02d" class="cell" data-execution_count="41">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb59"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a>sixth_constr_host <span class="op">=</span> collect_active_transport(sixth_constr_model, sixth_constr_solution, {<span class="st">'c'</span>, <span class="st">'e'</span>})</span>
+<span id="cb59-2"><a href="#cb59-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="bu">len</span>(sixth_constr_host)<span class="sc">}</span><span class="ss"> active transport reactions in third constrained model"</span>)</span>
+<span id="cb59-3"><a href="#cb59-3" aria-hidden="true" tabindex="-1"></a>sixth_constr_host.head(<span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>85 active transport reactions in third constrained model</code></pre>
+</div>
+<div class="cell-output cell-output-display" data-execution_count="41">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Reaction ID</th>
+<th data-quarto-table-cell-role="th">Reaction name</th>
+<th data-quarto-table-cell-role="th">Flux</th>
+<th data-quarto-table-cell-role="th">Direction</th>
+<th data-quarto-table-cell-role="th">Reaction</th>
+<th data-quarto-table-cell-role="th">Metabolites</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>MAR01527</td>
+<td>Sodium Transport (Uniport)</td>
+<td>-59.311049</td>
+<td>Secretion</td>
+<td>Na+ shared[e] &lt;=&gt; Na+[c]</td>
+<td>Na+, Na+ shared</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">16</th>
+<td>MAR04919</td>
+<td></td>
+<td>17.802223</td>
+<td>Secretion</td>
+<td>CO2[c] &lt;=&gt; CO2 shared[e]</td>
+<td>CO2, CO2 shared</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">14</th>
+<td>MAR04885</td>
+<td></td>
+<td>-14.007137</td>
+<td>Uptake</td>
+<td>H2O[c] &lt;=&gt; H2O shared[e]</td>
+<td>H2O shared, H2O</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">55</th>
+<td>MAR07632</td>
+<td></td>
+<td>11.746762</td>
+<td>Mixed</td>
+<td>Ca2+[c] + 4 Na+ shared[e] + NH3[c] --&gt; Ca2+ sh...</td>
+<td>Na+, Ca2+, Na+ shared, NH3, Ca2+ shared</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">76</th>
+<td>MAR11311</td>
+<td>Calcium (Ca+2) Transport via Diffusion (Extrac...</td>
+<td>11.746762</td>
+<td>Uptake</td>
+<td>Ca2+ shared[e] &lt;=&gt; Ca2+[c]</td>
+<td>Ca2+, Ca2+ shared</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">49</th>
+<td>MAR06049</td>
+<td></td>
+<td>11.000720</td>
+<td>Mixed</td>
+<td>L-lactate[c] + retinoate[e] &lt;=&gt; L-lactate shar...</td>
+<td>L-lactate shared, retinoate, L-lactate</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">62</th>
+<td>MAR08721</td>
+<td></td>
+<td>10.000720</td>
+<td>Secretion</td>
+<td>retinoate[c] &lt;=&gt; retinoate[e]</td>
+<td>retinoate</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">31</th>
+<td>MAR05076</td>
+<td></td>
+<td>8.879268</td>
+<td>Uptake</td>
+<td>glycine shared[e] --&gt; glycine[c]</td>
+<td>glycine, glycine shared</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">77</th>
+<td>MAR11318</td>
+<td>Proton Diffusion</td>
+<td>-7.635319</td>
+<td>Secretion</td>
+<td>H+ shared[e] &lt;=&gt; H+[c]</td>
+<td>H+, H+ shared</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">39</th>
+<td>MAR05330</td>
+<td></td>
+<td>6.419863</td>
+<td>Mixed</td>
+<td>glutamate shared[e] + Na+ shared[e] --&gt; glutam...</td>
+<td>Na+, glutamate, glutamate shared, Na+ shared</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="f7be0d90" class="cell" data-execution_count="42">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb61"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb61-1"><a href="#cb61-1" aria-hidden="true" tabindex="-1"></a>sixth_constr_nthi <span class="op">=</span> collect_active_transport(sixth_constr_model, sixth_constr_solution, {<span class="st">'p'</span>, <span class="st">'e'</span>})</span>
+<span id="cb61-2"><a href="#cb61-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="bu">len</span>(sixth_constr_nthi)<span class="sc">}</span><span class="ss"> active transport reactions in third constrained model"</span>)</span>
+<span id="cb61-3"><a href="#cb61-3" aria-hidden="true" tabindex="-1"></a>sixth_constr_nthi.head(<span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>68 active transport reactions in third constrained model</code></pre>
+</div>
+<div class="cell-output cell-output-display" data-execution_count="42">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Reaction ID</th>
+<th data-quarto-table-cell-role="th">Reaction name</th>
+<th data-quarto-table-cell-role="th">Flux</th>
+<th data-quarto-table-cell-role="th">Direction</th>
+<th data-quarto-table-cell-role="th">Reaction</th>
+<th data-quarto-table-cell-role="th">Metabolites</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">64</th>
+<td>Htex</td>
+<td>Proton transport via diffusion (extracellular ...</td>
+<td>-41.402906</td>
+<td>Secretion</td>
+<td>H+ shared[e] &lt;=&gt; H+[p]</td>
+<td>H+, H+ shared</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">51</th>
+<td>SUCCtex</td>
+<td>Succinate transport via diffusion (extracellul...</td>
+<td>-21.273518</td>
+<td>Secretion</td>
+<td>succinate shared[e] &lt;=&gt; Succinate[p]</td>
+<td>Succinate, succinate shared</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">65</th>
+<td>CO2tex</td>
+<td>CO2 transport via diffusion (extracellular to ...</td>
+<td>14.783455</td>
+<td>Uptake</td>
+<td>CO2 shared[e] &lt;=&gt; CO2 CO2[p]</td>
+<td>CO2 CO2, CO2 shared</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">18</th>
+<td>L_LACtex</td>
+<td>L-lactate transport via diffusion (extracellul...</td>
+<td>11.000720</td>
+<td>Uptake</td>
+<td>L-lactate shared[e] &lt;=&gt; L-Lactate[p]</td>
+<td>L-lactate shared, L-Lactate</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">39</th>
+<td>ACtex</td>
+<td>Acetate transport via diffusion (extracellular...</td>
+<td>-6.305237</td>
+<td>Secretion</td>
+<td>acetate shared[e] &lt;=&gt; Acetate[p]</td>
+<td>Acetate, acetate shared</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">2</th>
+<td>ACACtex</td>
+<td>Acetoacetate transport via diffusion (extracel...</td>
+<td>-5.268185</td>
+<td>Secretion</td>
+<td>acetoacetate shared[e] &lt;=&gt; Acetoacetate[p]</td>
+<td>acetoacetate shared, Acetoacetate</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">25</th>
+<td>ACNAMtex</td>
+<td>N-acetylneuraminate transport via diffusion (e...</td>
+<td>3.481003</td>
+<td>Uptake</td>
+<td>N-acetylneuraminate shared[e] &lt;=&gt; N-Acetylneur...</td>
+<td>N-Acetylneuraminate, N-acetylneuraminate shared</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">32</th>
+<td>NH4tex</td>
+<td>Ammonia transport via diffusion (extracellular...</td>
+<td>-2.901128</td>
+<td>Secretion</td>
+<td>NH4+ shared[e] &lt;=&gt; Ammonium[p]</td>
+<td>NH4+ shared, Ammonium</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">54</th>
+<td>NADtex</td>
+<td>NAD+ transport via diffusion (extracellular to...</td>
+<td>2.000000</td>
+<td>Uptake</td>
+<td>NAD+ shared[e] &lt;=&gt; nad[p]</td>
+<td>NAD+ shared, nad</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">19</th>
+<td>NCAMtex</td>
+<td>Nicotinamide transport via diffusion transport...</td>
+<td>-1.999182</td>
+<td>Secretion</td>
+<td>nicotinamide shared[e] &lt;=&gt; ncam[p]</td>
+<td>nicotinamide shared, ncam</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+<section id="final-transport-constraints-applied" class="level2">
+<h2 class="anchored" data-anchor-id="final-transport-constraints-applied">Final transport constraints applied</h2>
+<p>The earlier cells show iterative testing of individual transport constraints. Some reactions were first tested with limited uptake bounds and were later fully blocked after additional checks. The final model used only the combined constraint set applied in this section.</p>
+<div id="96c1917d" class="cell" data-execution_count="43">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb63"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb63-1"><a href="#cb63-1" aria-hidden="true" tabindex="-1"></a>full_constr_model <span class="op">=</span> unconstrained_model.copy()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Read LP format model from file C:\Users\fajarns\AppData\Local\Temp\tmpc6itum1l.lp
+Reading time = 0.04 seconds
+: 8914 rows, 24356 columns, 99428 nonzeros</code></pre>
+</div>
+</div>
+<div id="24fe216e" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb65"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb65-1"><a href="#cb65-1" aria-hidden="true" tabindex="-1"></a>full_constraints <span class="op">=</span> {</span>
+<span id="cb65-2"><a href="#cb65-2" aria-hidden="true" tabindex="-1"></a>    <span class="co"># block obvious shortcut / cycling routes</span></span>
+<span id="cb65-3"><a href="#cb65-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">'DHAtex'</span>: (<span class="fl">0.0</span>, <span class="fl">0.0</span>),           <span class="co"># DHA / glycerone</span></span>
+<span id="cb65-4"><a href="#cb65-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb65-5"><a href="#cb65-5" aria-hidden="true" tabindex="-1"></a>    <span class="co"># nucleoside / base / ribose shortcuts</span></span>
+<span id="cb65-6"><a href="#cb65-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">'RIBtex'</span>: (<span class="fl">0.0</span>, <span class="fl">0.0</span>),           <span class="co"># D-ribose</span></span>
+<span id="cb65-7"><a href="#cb65-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">'ADEtex'</span>: (<span class="fl">0.0</span>, <span class="fl">0.0</span>),           <span class="co"># Adenine</span></span>
+<span id="cb65-8"><a href="#cb65-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">'GUAtex'</span>: (<span class="fl">0.0</span>, <span class="fl">0.0</span>),           <span class="co"># Guanine</span></span>
+<span id="cb65-9"><a href="#cb65-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">'GSNtex_iYS1720'</span>: (<span class="fl">0.0</span>, <span class="fl">0.0</span>),   <span class="co"># Guanosine</span></span>
+<span id="cb65-10"><a href="#cb65-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">'ADNtex'</span>: (<span class="fl">0.0</span>, <span class="fl">0.0</span>),           <span class="co"># Adenosine</span></span>
+<span id="cb65-11"><a href="#cb65-11" aria-hidden="true" tabindex="-1"></a>    <span class="st">'XANtex'</span>: (<span class="fl">0.0</span>, <span class="fl">0.0</span>),           <span class="co"># Xanthine</span></span>
+<span id="cb65-12"><a href="#cb65-12" aria-hidden="true" tabindex="-1"></a>    <span class="st">'XTSNtex'</span>: (<span class="fl">0.0</span>, <span class="fl">0.0</span>),          <span class="co"># Xanthosine</span></span>
+<span id="cb65-13"><a href="#cb65-13" aria-hidden="true" tabindex="-1"></a>    <span class="st">'CYTDtex'</span>: (<span class="fl">0.0</span>, <span class="fl">0.0</span>),          <span class="co"># Cytidine</span></span>
+<span id="cb65-14"><a href="#cb65-14" aria-hidden="true" tabindex="-1"></a>    <span class="st">'DCYTtex'</span>: (<span class="fl">0.0</span>, <span class="fl">0.0</span>),          <span class="co"># Deoxycytidine</span></span>
+<span id="cb65-15"><a href="#cb65-15" aria-hidden="true" tabindex="-1"></a>    <span class="st">'URItex'</span>: (<span class="fl">0.0</span>, <span class="fl">0.0</span>),           <span class="co"># Uridine</span></span>
+<span id="cb65-16"><a href="#cb65-16" aria-hidden="true" tabindex="-1"></a>    <span class="st">'DADNtex'</span>: (<span class="fl">0.0</span>, <span class="fl">0.0</span>),          <span class="co"># Deoxyadenosine</span></span>
+<span id="cb65-17"><a href="#cb65-17" aria-hidden="true" tabindex="-1"></a>    <span class="st">'URAtex'</span>: (<span class="fl">0.0</span>, <span class="fl">0.0</span>),           <span class="co"># Uracil</span></span>
+<span id="cb65-18"><a href="#cb65-18" aria-hidden="true" tabindex="-1"></a>    <span class="st">'INStex'</span>: (<span class="fl">0.0</span>, <span class="fl">0.0</span>),           <span class="co"># Inosine</span></span>
+<span id="cb65-19"><a href="#cb65-19" aria-hidden="true" tabindex="-1"></a>    <span class="st">'HYXNtex'</span>: (<span class="fl">0.0</span>, <span class="fl">0.0</span>),          <span class="co"># Hypoxanthine</span></span>
+<span id="cb65-20"><a href="#cb65-20" aria-hidden="true" tabindex="-1"></a>    <span class="st">'DURItex'</span>: (<span class="fl">0.0</span>, <span class="fl">0.0</span>),          <span class="co"># Deoxyuridine</span></span>
+<span id="cb65-21"><a href="#cb65-21" aria-hidden="true" tabindex="-1"></a>    <span class="st">'XMPtex'</span>: (<span class="fl">0.0</span>, <span class="fl">0.0</span>),           <span class="co"># XMP</span></span>
+<span id="cb65-22"><a href="#cb65-22" aria-hidden="true" tabindex="-1"></a>    <span class="st">'IMPtex'</span>: (<span class="fl">0.0</span>, <span class="fl">0.0</span>),           <span class="co"># IMP</span></span>
+<span id="cb65-23"><a href="#cb65-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb65-24"><a href="#cb65-24" aria-hidden="true" tabindex="-1"></a>    <span class="co"># limit competing pathogen carbon sources</span></span>
+<span id="cb65-25"><a href="#cb65-25" aria-hidden="true" tabindex="-1"></a>    <span class="st">'GLCtex'</span>: (<span class="op">-</span><span class="fl">0.1</span>, <span class="fl">0.1</span>),          <span class="co"># Glucose</span></span>
+<span id="cb65-26"><a href="#cb65-26" aria-hidden="true" tabindex="-1"></a>    <span class="st">'PYRtex'</span>: (<span class="op">-</span><span class="fl">0.1</span>, <span class="fl">0.1</span>),          <span class="co"># Pyruvate</span></span>
+<span id="cb65-27"><a href="#cb65-27" aria-hidden="true" tabindex="-1"></a>    <span class="st">'ALAtex'</span>: (<span class="op">-</span><span class="fl">0.1</span>, <span class="fl">0.1</span>),          <span class="co"># Alanine</span></span>
+<span id="cb65-28"><a href="#cb65-28" aria-hidden="true" tabindex="-1"></a>    <span class="st">'SERtex'</span>: (<span class="op">-</span><span class="fl">0.1</span>, <span class="fl">0.1</span>),          <span class="co"># Serine</span></span>
+<span id="cb65-29"><a href="#cb65-29" aria-hidden="true" tabindex="-1"></a>    <span class="st">'GLYtex'</span>: (<span class="op">-</span><span class="fl">0.1</span>, <span class="fl">0.1</span>),          <span class="co"># Glycine</span></span>
+<span id="cb65-30"><a href="#cb65-30" aria-hidden="true" tabindex="-1"></a>    <span class="st">'GLNtex'</span>: (<span class="op">-</span><span class="fl">0.1</span>, <span class="fl">0.1</span>),          <span class="co"># Glutamine</span></span>
+<span id="cb65-31"><a href="#cb65-31" aria-hidden="true" tabindex="-1"></a>    <span class="st">'GLUtex'</span>: (<span class="op">-</span><span class="fl">0.1</span>, <span class="fl">0.1</span>),          <span class="co"># Glutamate</span></span>
+<span id="cb65-32"><a href="#cb65-32" aria-hidden="true" tabindex="-1"></a>    <span class="st">'ASPtex'</span>: (<span class="op">-</span><span class="fl">0.1</span>, <span class="fl">0.1</span>),          <span class="co"># Aspartate</span></span>
+<span id="cb65-33"><a href="#cb65-33" aria-hidden="true" tabindex="-1"></a>    <span class="st">'ASNtex'</span>: (<span class="op">-</span><span class="fl">0.1</span>, <span class="fl">0.1</span>),          <span class="co"># Asparagine</span></span>
+<span id="cb65-34"><a href="#cb65-34" aria-hidden="true" tabindex="-1"></a>    <span class="st">'ARGtex'</span>: (<span class="op">-</span><span class="fl">0.1</span>, <span class="fl">0.1</span>),          <span class="co"># Arginine</span></span>
+<span id="cb65-35"><a href="#cb65-35" aria-hidden="true" tabindex="-1"></a>    <span class="st">'PROtex'</span>: (<span class="op">-</span><span class="fl">0.1</span>, <span class="fl">0.1</span>),          <span class="co"># Proline</span></span>
+<span id="cb65-36"><a href="#cb65-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb65-37"><a href="#cb65-37" aria-hidden="true" tabindex="-1"></a>    <span class="co"># additional constraints identified during earlier exploratory checks</span></span>
+<span id="cb65-38"><a href="#cb65-38" aria-hidden="true" tabindex="-1"></a>    <span class="st">'FRUtex'</span>: (<span class="op">-</span><span class="fl">1000.0</span>, <span class="fl">0.1</span>),       <span class="co"># Fructose</span></span>
+<span id="cb65-39"><a href="#cb65-39" aria-hidden="true" tabindex="-1"></a>    <span class="st">'AKGtex'</span>: (<span class="op">-</span><span class="fl">1000.0</span>, <span class="fl">0.1</span>),       <span class="co"># Alpha-ketoglutarate</span></span>
+<span id="cb65-40"><a href="#cb65-40" aria-hidden="true" tabindex="-1"></a>    <span class="st">'DALAtex'</span>: (<span class="op">-</span><span class="fl">1000.0</span>, <span class="fl">0.1</span>),      <span class="co"># D-alanine</span></span>
+<span id="cb65-41"><a href="#cb65-41" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb65-42"><a href="#cb65-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb65-43"><a href="#cb65-43" aria-hidden="true" tabindex="-1"></a>full_applied <span class="op">=</span> apply_manual_constraints(full_constr_model, full_constraints)</span>
+<span id="cb65-44"><a href="#cb65-44" aria-hidden="true" tabindex="-1"></a>full_constr_objectives, full_constr_solution <span class="op">=</span> two_step_optimise(</span>
+<span id="cb65-45"><a href="#cb65-45" aria-hidden="true" tabindex="-1"></a>    full_constr_model, <span class="st">'MAR13082_noDNA'</span>, <span class="st">'BIOMASS_HI'</span>, <span class="fl">0.8</span></span>
+<span id="cb65-46"><a href="#cb65-46" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb65-47"><a href="#cb65-47" aria-hidden="true" tabindex="-1"></a>full_constr_objectives</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="44">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Host solution</th>
+<th data-quarto-table-cell-role="th">Host objective LB</th>
+<th data-quarto-table-cell-role="th">Host flux</th>
+<th data-quarto-table-cell-role="th">NTHI flux</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>0.378852</td>
+<td>0.303082</td>
+<td>0.303082</td>
+<td>0.313963</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="4a3d5e2b" class="cell" data-execution_count="45">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb66"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb66-1"><a href="#cb66-1" aria-hidden="true" tabindex="-1"></a>full_constr_host <span class="op">=</span> collect_active_transport(full_constr_model, full_constr_solution, {<span class="st">'c'</span>, <span class="st">'e'</span>})</span>
+<span id="cb66-2"><a href="#cb66-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="bu">len</span>(full_constr_host)<span class="sc">}</span><span class="ss"> active transport reactions in third constrained model"</span>)</span>
+<span id="cb66-3"><a href="#cb66-3" aria-hidden="true" tabindex="-1"></a>full_constr_host.head(<span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>88 active transport reactions in third constrained model</code></pre>
+</div>
+<div class="cell-output cell-output-display" data-execution_count="45">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Reaction ID</th>
+<th data-quarto-table-cell-role="th">Reaction name</th>
+<th data-quarto-table-cell-role="th">Flux</th>
+<th data-quarto-table-cell-role="th">Direction</th>
+<th data-quarto-table-cell-role="th">Reaction</th>
+<th data-quarto-table-cell-role="th">Metabolites</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">17</th>
+<td>MAR04885</td>
+<td></td>
+<td>-20.879680</td>
+<td>Uptake</td>
+<td>H2O[c] &lt;=&gt; H2O shared[e]</td>
+<td>H2O shared, H2O</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">4</th>
+<td>MAR01527</td>
+<td>Sodium Transport (Uniport)</td>
+<td>-15.626707</td>
+<td>Secretion</td>
+<td>Na+ shared[e] &lt;=&gt; Na+[c]</td>
+<td>Na+, Na+ shared</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">81</th>
+<td>MAR11318</td>
+<td>Proton Diffusion</td>
+<td>-13.829587</td>
+<td>Secretion</td>
+<td>H+ shared[e] &lt;=&gt; H+[c]</td>
+<td>H+, H+ shared</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">15</th>
+<td>MAR04873</td>
+<td></td>
+<td>10.823171</td>
+<td>Secretion</td>
+<td>NH3[c] &lt;=&gt; NH3[e]</td>
+<td>NH3</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">51</th>
+<td>MAR06269</td>
+<td></td>
+<td>10.554274</td>
+<td>Secretion</td>
+<td>prostaglandin E3[c] &lt;=&gt; prostaglandin E3[e]</td>
+<td>prostaglandin E3</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">78</th>
+<td>MAR10138</td>
+<td>Transport of Prostaglandin E3, Lactate Antiport</td>
+<td>-10.554274</td>
+<td>Mixed</td>
+<td>L-lactate shared[e] + prostaglandin E3[c] &lt;=&gt; ...</td>
+<td>L-lactate shared, L-lactate, prostaglandin E3</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>MAR01354</td>
+<td>Bile Acid Intracellular Transport</td>
+<td>-10.280724</td>
+<td>Secretion</td>
+<td>glycocholate[e] &lt;=&gt; glycocholate[c]</td>
+<td>glycocholate</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">69</th>
+<td>MAR08879</td>
+<td></td>
+<td>10.280724</td>
+<td>Mixed</td>
+<td>glycocholate[e] + HCO3-[c] --&gt; glycocholate[c]...</td>
+<td>glycocholate, HCO3- shared, HCO3-</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">19</th>
+<td>MAR04919</td>
+<td></td>
+<td>8.558859</td>
+<td>Secretion</td>
+<td>CO2[c] &lt;=&gt; CO2 shared[e]</td>
+<td>CO2, CO2 shared</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">42</th>
+<td>MAR05330</td>
+<td></td>
+<td>6.417362</td>
+<td>Mixed</td>
+<td>glutamate shared[e] + Na+ shared[e] --&gt; glutam...</td>
+<td>Na+, glutamate, glutamate shared, Na+ shared</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="762d7021" class="cell" data-execution_count="46">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb68"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb68-1"><a href="#cb68-1" aria-hidden="true" tabindex="-1"></a>full_constr_nthi <span class="op">=</span> collect_active_transport(full_constr_model, full_constr_solution, {<span class="st">'p'</span>, <span class="st">'e'</span>})</span>
+<span id="cb68-2"><a href="#cb68-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="bu">len</span>(full_constr_nthi)<span class="sc">}</span><span class="ss"> active transport reactions in third constrained model"</span>)</span>
+<span id="cb68-3"><a href="#cb68-3" aria-hidden="true" tabindex="-1"></a>full_constr_nthi.head(<span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>67 active transport reactions in third constrained model</code></pre>
+</div>
+<div class="cell-output cell-output-display" data-execution_count="46">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Reaction ID</th>
+<th data-quarto-table-cell-role="th">Reaction name</th>
+<th data-quarto-table-cell-role="th">Flux</th>
+<th data-quarto-table-cell-role="th">Direction</th>
+<th data-quarto-table-cell-role="th">Reaction</th>
+<th data-quarto-table-cell-role="th">Metabolites</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">50</th>
+<td>SUCCtex</td>
+<td>Succinate transport via diffusion (extracellul...</td>
+<td>-20.844907</td>
+<td>Secretion</td>
+<td>succinate shared[e] &lt;=&gt; Succinate[p]</td>
+<td>Succinate, succinate shared</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">65</th>
+<td>PItex</td>
+<td>Phosphate transport via diffusion (extracellul...</td>
+<td>-17.829266</td>
+<td>Secretion</td>
+<td>Pi shared[e] &lt;=&gt; Phosphate[p]</td>
+<td>Pi shared, Phosphate</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">64</th>
+<td>CO2tex</td>
+<td>CO2 transport via diffusion (extracellular to ...</td>
+<td>14.442211</td>
+<td>Uptake</td>
+<td>CO2 shared[e] &lt;=&gt; CO2 CO2[p]</td>
+<td>CO2 CO2, CO2 shared</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">15</th>
+<td>L_LACtex</td>
+<td>L-lactate transport via diffusion (extracellul...</td>
+<td>10.554274</td>
+<td>Uptake</td>
+<td>L-lactate shared[e] &lt;=&gt; L-Lactate[p]</td>
+<td>L-lactate shared, L-Lactate</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">63</th>
+<td>Htex</td>
+<td>Proton transport via diffusion (extracellular ...</td>
+<td>-8.564890</td>
+<td>Secretion</td>
+<td>H+ shared[e] &lt;=&gt; H+[p]</td>
+<td>H+, H+ shared</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">38</th>
+<td>ACtex</td>
+<td>Acetate transport via diffusion (extracellular...</td>
+<td>-7.413882</td>
+<td>Secretion</td>
+<td>acetate shared[e] &lt;=&gt; Acetate[p]</td>
+<td>Acetate, acetate shared</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">1</th>
+<td>ACACtex</td>
+<td>Acetoacetate transport via diffusion (extracel...</td>
+<td>-4.973432</td>
+<td>Secretion</td>
+<td>acetoacetate shared[e] &lt;=&gt; Acetoacetate[p]</td>
+<td>acetoacetate shared, Acetoacetate</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">22</th>
+<td>ACNAMtex</td>
+<td>N-acetylneuraminate transport via diffusion (e...</td>
+<td>4.122013</td>
+<td>Uptake</td>
+<td>N-acetylneuraminate shared[e] &lt;=&gt; N-Acetylneur...</td>
+<td>N-Acetylneuraminate, N-acetylneuraminate shared</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">29</th>
+<td>NH4tex</td>
+<td>Ammonia transport via diffusion (extracellular...</td>
+<td>-3.602788</td>
+<td>Secretion</td>
+<td>NH4+ shared[e] &lt;=&gt; Ammonium[p]</td>
+<td>NH4+ shared, Ammonium</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">34</th>
+<td>H2Otex</td>
+<td>H2O transport via diffusion (extracellular to ...</td>
+<td>3.579160</td>
+<td>Uptake</td>
+<td>H2O shared[e] &lt;=&gt; H2O H2O[p]</td>
+<td>H2O H2O, H2O shared</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+<section id="export-constrained-model" class="level2">
+<h2 class="anchored" data-anchor-id="export-constrained-model">Export constrained model</h2>
+<div id="2b34d301" class="cell" data-execution_count="45">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb70"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb70-1"><a href="#cb70-1" aria-hidden="true" tabindex="-1"></a>cobra.io.write_sbml_model(full_constr_model, MODEL_PATH <span class="op">/</span> <span class="st">'HPM_E_L_LAC.xml'</span>)</span>
+<span id="cb70-2"><a href="#cb70-2" aria-hidden="true" tabindex="-1"></a>cobra.io.validate_sbml_model(MODEL_PATH <span class="op">/</span> <span class="st">'HPM_E_L_LAC.xml'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="45">
+<pre><code>(&lt;Model HumanGEM_M_Hi2019 at 0x1532815ff10&gt;,
+ {'SBML_FATAL': [],
+  'SBML_ERROR': [],
+  'SBML_SCHEMA_ERROR': [],
+  'SBML_WARNING': [],
+  'COBRA_FATAL': [],
+  'COBRA_ERROR': [],
+  'COBRA_WARNING': [],
+  'COBRA_CHECK': []})</code></pre>
+</div>
+</div>
+<style>
+.reference {
+  text-indent: -1em;
+  margin-left: 1em;
+  margin-bottom: 0.8em;
+  font-size: 0.9em;
+  line-height: 1.5;
+}
+</style>
+<hr>
+<section id="references" class="level6">
+<h6 class="anchored" data-anchor-id="references"><strong>References</strong></h6>
+<p class="reference">
+Hosmer J, Nasreen M, Dhouib R, Essilfie AT, Schirra HJ, Henningham A, Fantino E, Sly P, McEwan AG, Kappler U. Access to highly specialized growth substrates and production of epithelial immunomodulatory metabolites determine survival of <i>Haemophilus influenzae</i> in human airway epithelial cells. <i>PLoS Pathog</i>, 2022 Jan 27;18(1):e1010209. <a href="https://doi.org/10.1371/journal.ppat.1010209" target="_blank"> https://doi.org/10.1371/journal.ppat.1010209 </a>
+</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

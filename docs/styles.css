@@ -1,0 +1,62 @@
+/* css styles */
+
+/* Log output box */
+.log-box {
+  max-height: 300px;
+  overflow: auto;
+  padding: 12px;
+  border-radius: 6px;
+  font-family: monospace;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  white-space: pre;
+  background-color: #f8f9fa;
+  color: #212529;
+  border: 1px solid #dee2e6;
+}
+
+/* Log box dark mode */
+body.quarto-dark .log-box,
+[data-bs-theme="dark"] .log-box {
+  background-color: #1e1e1e;
+  color: #f1f1f1;
+  border: 1px solid #444;
+}
+
+/* Navbar dark mode only */
+body.quarto-dark .navbar,
+[data-bs-theme="dark"] .navbar,
+body.quarto-dark #quarto-header .navbar,
+[data-bs-theme="dark"] #quarto-header .navbar {
+  background-color: #2b2b2b !important;
+  background-image: none !important;
+}
+
+/* Navbar text in dark mode */
+body.quarto-dark .navbar .navbar-brand,
+body.quarto-dark .navbar .nav-link,
+body.quarto-dark .navbar .dropdown-toggle,
+[data-bs-theme="dark"] .navbar .navbar-brand,
+[data-bs-theme="dark"] .navbar .nav-link,
+[data-bs-theme="dark"] .navbar .dropdown-toggle {
+  color: #f1f1f1 !important;
+}
+
+body.quarto-dark .navbar .nav-link:hover,
+body.quarto-dark .navbar .dropdown-toggle:hover,
+[data-bs-theme="dark"] .navbar .nav-link:hover,
+[data-bs-theme="dark"] .navbar .dropdown-toggle:hover {
+  color: #ffffff !important;
+}
+
+/* Reference hanging indent */
+.reference {
+  text-indent: -2em;
+  margin-left: 2em;
+  margin-bottom: 0.8em;
+}
+
+/* Table caption */
+table caption {
+  text-align: left !important;
+}

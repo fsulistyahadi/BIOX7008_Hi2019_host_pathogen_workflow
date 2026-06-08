@@ -1,0 +1,1683 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.30">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>model_integration_3 – BIOX7008 Research Notebook</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../images/notebook_icon_chatgpt.png" rel="icon" type="image/png">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-b6a8276bf55561bdbc268162d41bd1f7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-a8da12e74b29c2e7b17644f84b91567b.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-b6a8276bf55561bdbc268162d41bd1f7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-a0f9fd0d421825b736dc1bbcbcba2219.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-e8964db687007ca8dd88d9d9ce58e3ef.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-a0f9fd0d421825b736dc1bbcbcba2219.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">BIOX7008 Research Notebook</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
+ <span class="menu-text">Notes</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/week_01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Week 1</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/week_02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Week 2</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/week_03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Week 3</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/week_04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Week 4</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/week_05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Week 5</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/week_06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Week 6</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/week_07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Week 7</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/week_08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Week 8</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/week_09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Week 9</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/week_10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Week 10</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/week_11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Week 11</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/downloads.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Downloads</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false">
+ <span class="menu-text">Main workflow</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../analysis/used_workflow/01_host_model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Human-GEM</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../analysis/used_workflow/02_pathogen_model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Hi2019 GEMs</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../analysis/used_workflow/03_transcriptomic_data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Gene expression data</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../analysis/used_workflow/04_context_specific_extraction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Context-specific model extraction using tINIT</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../analysis/used_workflow/05_model_integration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Host-pathogen model integration</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../analysis/used_workflow/06_integrated_model_structure.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Structural curation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../analysis/used_workflow/07_medium_constraints.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Integrated model medium</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../analysis/used_workflow/08_extra_transport_constraints.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Extracellular pathogen transport constraints</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../analysis/used_workflow/09_intra_transport_constraints.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Intracellular pathogen transport constraints</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../analysis/used_workflow/10_flux_simulations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Integrated model analyses</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../analysis/used_workflow/10_gene_deletion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Single gene deletion</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../analysis/used_workflow/11_enrichment_analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Enrichment analysis</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+        
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
+
+
+
+
+
+<div id="13a2ed5a" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># import libraries</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> cobra</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co"># set paths</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>MODEL_PATH <span class="op">=</span> Path(<span class="st">'../../data/model/'</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>FINAL_PATH <span class="op">=</span> Path(<span class="st">'../../data/final_model/'</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>TABLE_PATH <span class="op">=</span> Path(<span class="st">'../../data/final_table/'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="f505e11d" class="cell" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>D <span class="op">=</span> <span class="st">'D1'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="edddfc7d" class="cell" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># load models</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>PM_EX <span class="op">=</span> cobra.io.read_sbml_model(MODEL_PATH <span class="op">/</span> <span class="st">'Hi2019_20260426_comps.xml'</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>PM_IN <span class="op">=</span> cobra.io.read_sbml_model(MODEL_PATH <span class="op">/</span> <span class="st">'Hi2019_20260426_comps.xml'</span>)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>HM_G <span class="op">=</span> cobra.io.read_sbml_model(MODEL_PATH <span class="op">/</span> <span class="st">'human_2_0_0_comps.xml'</span>)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>HM_D <span class="op">=</span> cobra.io.read_sbml_model(FINAL_PATH <span class="op">/</span> <span class="ss">f'HM_</span><span class="sc">{</span>D<span class="sc">}</span><span class="ss">.xml'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Set parameter Username
+Set parameter LicenseID to value 2804163
+Academic license - for non-commercial use only - expires 2027-04-07</code></pre>
+</div>
+</div>
+<div id="04af7eb9" class="cell" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>HM_G.compartments</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="4">
+<pre><code>{'c': 'Host cytosol',
+ 'e': 'Extracellular space',
+ 'l': 'Lysosome',
+ 'r': 'Endoplasmic reticulum',
+ 'm': 'Mitochondria',
+ 'x': 'Peroxisome',
+ 'n': 'Nucleus',
+ 'g': 'Golgi apparatus',
+ 'i': 'Inner mitochondria'}</code></pre>
+</div>
+</div>
+<div id="86573f4a" class="cell" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>extracellular_compartments <span class="op">=</span> {</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">'b'</span>: <span class="st">'Extracellular pathogen cytosol'</span>,</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">'p'</span>: <span class="st">'Extracellular pathogen periplasm'</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>PM_EX.compartments <span class="op">=</span> extracellular_compartments</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>PM_EX.compartments</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="5">
+<pre><code>{'b': 'Extracellular pathogen cytosol',
+ 'e': 'Extracellular space',
+ 'p': 'Extracellular pathogen periplasm'}</code></pre>
+</div>
+</div>
+<div id="69cd1404" class="cell" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>PM_IN.compartments</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="6">
+<pre><code>{'b': 'Pathogen cytosol',
+ 'e': 'Extracellular space',
+ 'p': 'Pathogen periplasm'}</code></pre>
+</div>
+</div>
+<div id="16de5b73" class="cell" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> met <span class="kw">in</span> PM_IN.metabolites:</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> met.compartment <span class="op">==</span> <span class="st">'b'</span>:</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>        met.<span class="bu">id</span> <span class="op">=</span> met.<span class="bu">id</span>[:<span class="op">-</span><span class="dv">1</span>] <span class="op">+</span> <span class="st">'a'</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>        met.compartment <span class="op">=</span> <span class="st">'a'</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">elif</span> met.compartment <span class="op">==</span> <span class="st">'p'</span>:</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>        met.<span class="bu">id</span> <span class="op">=</span> met.<span class="bu">id</span>[:<span class="op">-</span><span class="dv">1</span>] <span class="op">+</span> <span class="st">'o'</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>        met.compartment <span class="op">=</span> <span class="st">'o'</span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>intracellular_compartments <span class="op">=</span> {</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">'a'</span>: <span class="st">'Intracellular pathogen cytosol'</span>,</span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>    <span class="st">'o'</span>: <span class="st">'Intracellular pathogen periplasm'</span></span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>PM_IN.compartments <span class="op">=</span> intracellular_compartments</span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a>PM_IN.compartments</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="7">
+<pre><code>{'a': 'Intracellular pathogen cytosol',
+ 'e': 'Extracellular space',
+ 'o': 'Intracellular pathogen periplasm'}</code></pre>
+</div>
+</div>
+<div id="82f58f48" class="cell" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(PM_EX.slim_optimize())</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(PM_IN.slim_optimize())</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(HM_G.slim_optimize())</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(HM_D.slim_optimize())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>0.14432554025418254
+0.14432554025418254
+124.96933364132205
+124.29405868744095</code></pre>
+</div>
+</div>
+<div id="7bc93826" class="cell" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>HOST_MET_PREFIX <span class="op">=</span> <span class="st">'MAM'</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>HOST_RXN_PREFIX <span class="op">=</span> <span class="st">'MAR'</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> to_set(ids: <span class="bu">str</span> <span class="op">|</span> <span class="bu">list</span>):</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Convert id to set"""</span></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> ids <span class="kw">is</span> <span class="va">None</span>:</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="bu">set</span>()</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="bu">isinstance</span>(ids, <span class="bu">list</span>):</span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> {<span class="bu">str</span>(i).strip() <span class="cf">for</span> i <span class="kw">in</span> ids <span class="cf">if</span> i <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span>}</span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> {<span class="bu">str</span>(ids).strip()}</span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> has_overlap(host_id, nthi_id):</span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Check if id overlapping"""</span></span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">len</span>(to_set(host_id) <span class="op">&amp;</span> to_set(nthi_id)) <span class="op">&gt;</span> <span class="dv">0</span></span>
+<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> compare_annotations(host_ann, nthi_ann):</span>
+<span id="cb15-17"><a href="#cb15-17" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Compare identifier of the annotation"""</span></span>
+<span id="cb15-18"><a href="#cb15-18" aria-hidden="true" tabindex="-1"></a>    hits <span class="op">=</span> []</span>
+<span id="cb15-19"><a href="#cb15-19" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> has_overlap(host_ann.get(<span class="st">"metanetx.chemical"</span>), nthi_ann.get(<span class="st">"metanetx.chemical"</span>)):</span>
+<span id="cb15-20"><a href="#cb15-20" aria-hidden="true" tabindex="-1"></a>        hits.append(<span class="st">"metanetx.chemical"</span>)</span>
+<span id="cb15-21"><a href="#cb15-21" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> has_overlap(host_ann.get(<span class="st">"inchikey"</span>), nthi_ann.get(<span class="st">"inchikey"</span>)):</span>
+<span id="cb15-22"><a href="#cb15-22" aria-hidden="true" tabindex="-1"></a>        hits.append(<span class="st">"inchikey"</span>)</span>
+<span id="cb15-23"><a href="#cb15-23" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> has_overlap(host_ann.get(<span class="st">"chebi"</span>), nthi_ann.get(<span class="st">"chebi"</span>)):</span>
+<span id="cb15-24"><a href="#cb15-24" aria-hidden="true" tabindex="-1"></a>        hits.append(<span class="st">"chebi"</span>)</span>
+<span id="cb15-25"><a href="#cb15-25" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> has_overlap(host_ann.get(<span class="st">"kegg.compound"</span>), nthi_ann.get(<span class="st">"kegg.compound"</span>)):</span>
+<span id="cb15-26"><a href="#cb15-26" aria-hidden="true" tabindex="-1"></a>        hits.append(<span class="st">"kegg.compound"</span>)</span>
+<span id="cb15-27"><a href="#cb15-27" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> has_overlap(host_ann.get(<span class="st">"seed.compound"</span>), nthi_ann.get(<span class="st">"seed.compound"</span>)):</span>
+<span id="cb15-28"><a href="#cb15-28" aria-hidden="true" tabindex="-1"></a>        hits.append(<span class="st">"seed.compound"</span>)</span>
+<span id="cb15-29"><a href="#cb15-29" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> has_overlap(host_ann.get(<span class="st">"hmdb"</span>), nthi_ann.get(<span class="st">"hmdb"</span>)):</span>
+<span id="cb15-30"><a href="#cb15-30" aria-hidden="true" tabindex="-1"></a>        hits.append(<span class="st">"hmdb"</span>)</span>
+<span id="cb15-31"><a href="#cb15-31" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> has_overlap(host_ann.get(<span class="st">"biocyc"</span>), nthi_ann.get(<span class="st">"biocyc"</span>)):</span>
+<span id="cb15-32"><a href="#cb15-32" aria-hidden="true" tabindex="-1"></a>        hits.append(<span class="st">"biocyc"</span>)</span>
+<span id="cb15-33"><a href="#cb15-33" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> hits</span>
+<span id="cb15-34"><a href="#cb15-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-35"><a href="#cb15-35" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> get_mets_of_compartment(model: cobra.Model, compartment: <span class="bu">str</span>) <span class="op">-&gt;</span> <span class="bu">set</span>[<span class="bu">str</span>]:</span>
+<span id="cb15-36"><a href="#cb15-36" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Get metabolite ids of the given compartments"""</span></span>
+<span id="cb15-37"><a href="#cb15-37" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> {m.<span class="bu">id</span> <span class="cf">for</span> m <span class="kw">in</span> model.metabolites <span class="cf">if</span> m.compartment <span class="op">==</span> compartment}</span>
+<span id="cb15-38"><a href="#cb15-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-39"><a href="#cb15-39" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> get_bigg_id(metabolite: cobra.Metabolite) <span class="op">-&gt;</span> <span class="bu">str</span>:</span>
+<span id="cb15-40"><a href="#cb15-40" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Get metabolite id of the given database if any. Otherwise None"""</span></span>
+<span id="cb15-41"><a href="#cb15-41" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> metabolite.annotation.get(<span class="st">'bigg.metabolite'</span>)</span>
+<span id="cb15-42"><a href="#cb15-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-43"><a href="#cb15-43" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> get_metabolite(model: cobra.Model, <span class="bu">id</span>: <span class="bu">str</span>) <span class="op">-&gt;</span> cobra.Metabolite:</span>
+<span id="cb15-44"><a href="#cb15-44" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Get metabolite object of the given id in the given model"""</span></span>
+<span id="cb15-45"><a href="#cb15-45" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> model.metabolites.get_by_id(<span class="bu">id</span>)</span>
+<span id="cb15-46"><a href="#cb15-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-47"><a href="#cb15-47" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> map_by_bigg(</span>
+<span id="cb15-48"><a href="#cb15-48" aria-hidden="true" tabindex="-1"></a>        host_model: cobra.Model, host_compartment: <span class="bu">str</span>,</span>
+<span id="cb15-49"><a href="#cb15-49" aria-hidden="true" tabindex="-1"></a>        nthi_model: cobra.Model, nthi_compartment: <span class="bu">str</span></span>
+<span id="cb15-50"><a href="#cb15-50" aria-hidden="true" tabindex="-1"></a>) <span class="op">-&gt;</span> <span class="bu">tuple</span>[<span class="bu">dict</span>[<span class="bu">str</span>: <span class="bu">str</span>], <span class="bu">set</span>]:</span>
+<span id="cb15-51"><a href="#cb15-51" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Map model metabolite to target model metabolite"""</span></span>
+<span id="cb15-52"><a href="#cb15-52" aria-hidden="true" tabindex="-1"></a>    result <span class="op">=</span> {}</span>
+<span id="cb15-53"><a href="#cb15-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-54"><a href="#cb15-54" aria-hidden="true" tabindex="-1"></a>    host_mets <span class="op">=</span> get_mets_of_compartment(host_model, host_compartment)</span>
+<span id="cb15-55"><a href="#cb15-55" aria-hidden="true" tabindex="-1"></a>    nthi_mets <span class="op">=</span> get_mets_of_compartment(nthi_model, nthi_compartment)</span>
+<span id="cb15-56"><a href="#cb15-56" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-57"><a href="#cb15-57" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> m_id <span class="kw">in</span> host_mets:</span>
+<span id="cb15-58"><a href="#cb15-58" aria-hidden="true" tabindex="-1"></a>        bigg <span class="op">=</span> <span class="ss">f'</span><span class="sc">{</span>get_bigg_id(get_metabolite(host_model, m_id))<span class="sc">}</span><span class="ss">_</span><span class="sc">{</span>nthi_compartment<span class="sc">}</span><span class="ss">'</span></span>
+<span id="cb15-59"><a href="#cb15-59" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> bigg <span class="kw">in</span> nthi_mets:</span>
+<span id="cb15-60"><a href="#cb15-60" aria-hidden="true" tabindex="-1"></a>            result[m_id] <span class="op">=</span> bigg</span>
+<span id="cb15-61"><a href="#cb15-61" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-62"><a href="#cb15-62" aria-hidden="true" tabindex="-1"></a>    host_left <span class="op">=</span> host_mets <span class="op">-</span> <span class="bu">set</span>(result.keys())</span>
+<span id="cb15-63"><a href="#cb15-63" aria-hidden="true" tabindex="-1"></a>    nthi_left <span class="op">=</span> nthi_mets <span class="op">-</span> <span class="bu">set</span>(result.values())</span>
+<span id="cb15-64"><a href="#cb15-64" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-65"><a href="#cb15-65" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> result, host_left, nthi_left</span>
+<span id="cb15-66"><a href="#cb15-66" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-67"><a href="#cb15-67" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> map_by_other(</span>
+<span id="cb15-68"><a href="#cb15-68" aria-hidden="true" tabindex="-1"></a>        host_model: cobra.Model, host_left: <span class="bu">set</span>[<span class="bu">str</span>], </span>
+<span id="cb15-69"><a href="#cb15-69" aria-hidden="true" tabindex="-1"></a>        nthi_model: cobra.Model, nthi_left: <span class="bu">set</span>[<span class="bu">str</span>]</span>
+<span id="cb15-70"><a href="#cb15-70" aria-hidden="true" tabindex="-1"></a>) <span class="op">-&gt;</span> <span class="bu">dict</span>[<span class="bu">str</span>: <span class="bu">str</span>]:</span>
+<span id="cb15-71"><a href="#cb15-71" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Map the left over unmapped metabolite using other identifiers"""</span></span>
+<span id="cb15-72"><a href="#cb15-72" aria-hidden="true" tabindex="-1"></a>    extra <span class="op">=</span> []</span>
+<span id="cb15-73"><a href="#cb15-73" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-74"><a href="#cb15-74" aria-hidden="true" tabindex="-1"></a>    host_met_left <span class="op">=</span> [get_metabolite(host_model, <span class="bu">id</span>) <span class="cf">for</span> <span class="bu">id</span> <span class="kw">in</span> host_left]</span>
+<span id="cb15-75"><a href="#cb15-75" aria-hidden="true" tabindex="-1"></a>    nthi_met_left <span class="op">=</span> [get_metabolite(nthi_model, <span class="bu">id</span>) <span class="cf">for</span> <span class="bu">id</span> <span class="kw">in</span> nthi_left]</span>
+<span id="cb15-76"><a href="#cb15-76" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-77"><a href="#cb15-77" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> host_met <span class="kw">in</span> host_met_left:</span>
+<span id="cb15-78"><a href="#cb15-78" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> nthi_met <span class="kw">in</span> nthi_met_left:</span>
+<span id="cb15-79"><a href="#cb15-79" aria-hidden="true" tabindex="-1"></a>            hits <span class="op">=</span> compare_annotations(host_met.annotation, nthi_met.annotation)</span>
+<span id="cb15-80"><a href="#cb15-80" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> hits:</span>
+<span id="cb15-81"><a href="#cb15-81" aria-hidden="true" tabindex="-1"></a>                extra.append({</span>
+<span id="cb15-82"><a href="#cb15-82" aria-hidden="true" tabindex="-1"></a>                    <span class="st">'host'</span>: host_met.<span class="bu">id</span>,</span>
+<span id="cb15-83"><a href="#cb15-83" aria-hidden="true" tabindex="-1"></a>                    <span class="st">'nthi'</span>: nthi_met.<span class="bu">id</span>,</span>
+<span id="cb15-84"><a href="#cb15-84" aria-hidden="true" tabindex="-1"></a>                    <span class="st">'database'</span>: hits</span>
+<span id="cb15-85"><a href="#cb15-85" aria-hidden="true" tabindex="-1"></a>                })</span>
+<span id="cb15-86"><a href="#cb15-86" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-87"><a href="#cb15-87" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> extra</span>
+<span id="cb15-88"><a href="#cb15-88" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-89"><a href="#cb15-89" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> map_by_all(</span>
+<span id="cb15-90"><a href="#cb15-90" aria-hidden="true" tabindex="-1"></a>        host_model: cobra.Model, host_compartment: <span class="bu">str</span>,</span>
+<span id="cb15-91"><a href="#cb15-91" aria-hidden="true" tabindex="-1"></a>        nthi_model: cobra.Model, nthi_compartment: <span class="bu">str</span></span>
+<span id="cb15-92"><a href="#cb15-92" aria-hidden="true" tabindex="-1"></a>) <span class="op">-&gt;</span> <span class="bu">tuple</span>[<span class="bu">dict</span>[<span class="bu">str</span>: <span class="bu">str</span>]]:</span>
+<span id="cb15-93"><a href="#cb15-93" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Map metabolites using BiGG and other identifiers"""</span></span>
+<span id="cb15-94"><a href="#cb15-94" aria-hidden="true" tabindex="-1"></a>    mapped, host_left, nthi_left <span class="op">=</span> map_by_bigg(</span>
+<span id="cb15-95"><a href="#cb15-95" aria-hidden="true" tabindex="-1"></a>        host_model, host_compartment, nthi_model, nthi_compartment</span>
+<span id="cb15-96"><a href="#cb15-96" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb15-97"><a href="#cb15-97" aria-hidden="true" tabindex="-1"></a>    extra <span class="op">=</span> map_by_other(</span>
+<span id="cb15-98"><a href="#cb15-98" aria-hidden="true" tabindex="-1"></a>        host_model, host_left, nthi_model, nthi_left</span>
+<span id="cb15-99"><a href="#cb15-99" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb15-100"><a href="#cb15-100" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> item <span class="kw">in</span> extra:</span>
+<span id="cb15-101"><a href="#cb15-101" aria-hidden="true" tabindex="-1"></a>        mapped[item[<span class="st">'host'</span>]] <span class="op">=</span> item[<span class="st">'nthi'</span>]</span>
+<span id="cb15-102"><a href="#cb15-102" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-103"><a href="#cb15-103" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> mapped, extra</span>
+<span id="cb15-104"><a href="#cb15-104" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-105"><a href="#cb15-105" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> reintroduce_missing_exchanges(</span>
+<span id="cb15-106"><a href="#cb15-106" aria-hidden="true" tabindex="-1"></a>        generic_model: cobra.Model, specific_model: cobra.Model, </span>
+<span id="cb15-107"><a href="#cb15-107" aria-hidden="true" tabindex="-1"></a>        mapped: <span class="bu">dict</span>[<span class="bu">str</span>: <span class="bu">str</span>]</span>
+<span id="cb15-108"><a href="#cb15-108" aria-hidden="true" tabindex="-1"></a>) <span class="op">-&gt;</span> <span class="bu">dict</span>[<span class="bu">str</span>: <span class="bu">str</span>]:</span>
+<span id="cb15-109"><a href="#cb15-109" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
+<span id="cb15-110"><a href="#cb15-110" aria-hidden="true" tabindex="-1"></a><span class="co">    Reintroduce missing exchange of mapped metabolite from generic to specific host model</span></span>
+<span id="cb15-111"><a href="#cb15-111" aria-hidden="true" tabindex="-1"></a><span class="co">    """</span></span>
+<span id="cb15-112"><a href="#cb15-112" aria-hidden="true" tabindex="-1"></a>    missing_exchanges <span class="op">=</span> []</span>
+<span id="cb15-113"><a href="#cb15-113" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-114"><a href="#cb15-114" aria-hidden="true" tabindex="-1"></a>    mets_mapped_to_host <span class="op">=</span> [m <span class="cf">for</span> m <span class="kw">in</span> mapped.keys()]</span>
+<span id="cb15-115"><a href="#cb15-115" aria-hidden="true" tabindex="-1"></a>    current_exchanges <span class="op">=</span> [r.<span class="bu">id</span> <span class="cf">for</span> r <span class="kw">in</span> specific_model.exchanges]</span>
+<span id="cb15-116"><a href="#cb15-116" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-117"><a href="#cb15-117" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> exchange <span class="kw">in</span> generic_model.exchanges:</span>
+<span id="cb15-118"><a href="#cb15-118" aria-hidden="true" tabindex="-1"></a>        met_id <span class="op">=</span> <span class="bu">list</span>(exchange.metabolites)[<span class="dv">0</span>].<span class="bu">id</span> <span class="co"># one exhange one metabolite</span></span>
+<span id="cb15-119"><a href="#cb15-119" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> met_id <span class="kw">in</span> mets_mapped_to_host:</span>
+<span id="cb15-120"><a href="#cb15-120" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> <span class="kw">not</span> exchange.<span class="bu">id</span> <span class="kw">in</span> current_exchanges: <span class="co"># if missing</span></span>
+<span id="cb15-121"><a href="#cb15-121" aria-hidden="true" tabindex="-1"></a>                missing_exchanges.append(exchange.copy())</span>
+<span id="cb15-122"><a href="#cb15-122" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-123"><a href="#cb15-123" aria-hidden="true" tabindex="-1"></a>    specific_model.add_reactions(missing_exchanges)</span>
+<span id="cb15-124"><a href="#cb15-124" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-125"><a href="#cb15-125" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> {<span class="bu">list</span>(exchange.metabolites)[<span class="dv">0</span>].<span class="bu">id</span>: exchange.<span class="bu">id</span> <span class="cf">for</span> exchange <span class="kw">in</span> missing_exchanges}</span>
+<span id="cb15-126"><a href="#cb15-126" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-127"><a href="#cb15-127" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> remove_n_rename_nthi_exchanges(</span>
+<span id="cb15-128"><a href="#cb15-128" aria-hidden="true" tabindex="-1"></a>        nthi_model: cobra.Model, mapped: <span class="bu">dict</span>[<span class="bu">str</span>: <span class="bu">str</span>]</span>
+<span id="cb15-129"><a href="#cb15-129" aria-hidden="true" tabindex="-1"></a>) <span class="op">-&gt;</span> <span class="bu">tuple</span>[<span class="bu">list</span>, <span class="bu">dict</span>[<span class="bu">str</span>: <span class="bu">str</span>]]:</span>
+<span id="cb15-130"><a href="#cb15-130" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Remove the exchange reaction of mapped metabolites to host cytosol metabolites"""</span></span>
+<span id="cb15-131"><a href="#cb15-131" aria-hidden="true" tabindex="-1"></a>    removed <span class="op">=</span> []</span>
+<span id="cb15-132"><a href="#cb15-132" aria-hidden="true" tabindex="-1"></a>    renamed <span class="op">=</span> {}</span>
+<span id="cb15-133"><a href="#cb15-133" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-134"><a href="#cb15-134" aria-hidden="true" tabindex="-1"></a>    nthi_exchange_ids <span class="op">=</span> [exchange.<span class="bu">id</span> <span class="cf">for</span> exchange <span class="kw">in</span> nthi_model.exchanges]</span>
+<span id="cb15-135"><a href="#cb15-135" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-136"><a href="#cb15-136" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> host_met, nthi_met <span class="kw">in</span> mapped.items():</span>
+<span id="cb15-137"><a href="#cb15-137" aria-hidden="true" tabindex="-1"></a>        nthi_met <span class="op">=</span> get_metabolite(nthi_model, nthi_met)</span>
+<span id="cb15-138"><a href="#cb15-138" aria-hidden="true" tabindex="-1"></a>        nthi_exchange_id <span class="op">=</span> [r.<span class="bu">id</span> <span class="cf">for</span> r <span class="kw">in</span> nthi_met.reactions <span class="cf">if</span> r.<span class="bu">id</span> <span class="kw">in</span> nthi_exchange_ids][<span class="dv">0</span>]</span>
+<span id="cb15-139"><a href="#cb15-139" aria-hidden="true" tabindex="-1"></a>        removed.append(nthi_exchange_id)</span>
+<span id="cb15-140"><a href="#cb15-140" aria-hidden="true" tabindex="-1"></a>        renamed[nthi_met.<span class="bu">id</span>] <span class="op">=</span> host_met</span>
+<span id="cb15-141"><a href="#cb15-141" aria-hidden="true" tabindex="-1"></a>        nthi_met.<span class="bu">id</span> <span class="op">=</span> host_met</span>
+<span id="cb15-142"><a href="#cb15-142" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-143"><a href="#cb15-143" aria-hidden="true" tabindex="-1"></a>    nthi_model.remove_reactions(removed, remove_orphans<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb15-144"><a href="#cb15-144" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-145"><a href="#cb15-145" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> removed, renamed</span>
+<span id="cb15-146"><a href="#cb15-146" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-147"><a href="#cb15-147" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> rename_nthi_exchanges(</span>
+<span id="cb15-148"><a href="#cb15-148" aria-hidden="true" tabindex="-1"></a>        host_model: cobra.Model, nthi_model: cobra.Model, mapped: <span class="bu">dict</span>[<span class="bu">str</span>: <span class="bu">str</span>]</span>
+<span id="cb15-149"><a href="#cb15-149" aria-hidden="true" tabindex="-1"></a>) <span class="op">-&gt;</span> <span class="bu">dict</span>[<span class="bu">str</span>: <span class="bu">str</span>]:</span>
+<span id="cb15-150"><a href="#cb15-150" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Rename the exchange reaction of the mapped metabolites"""</span></span>
+<span id="cb15-151"><a href="#cb15-151" aria-hidden="true" tabindex="-1"></a>    renamed <span class="op">=</span> {}</span>
+<span id="cb15-152"><a href="#cb15-152" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-153"><a href="#cb15-153" aria-hidden="true" tabindex="-1"></a>    host_exchange_ids <span class="op">=</span> [exchange.<span class="bu">id</span> <span class="cf">for</span> exchange <span class="kw">in</span> host_model.exchanges]</span>
+<span id="cb15-154"><a href="#cb15-154" aria-hidden="true" tabindex="-1"></a>    nthi_exchange_ids <span class="op">=</span> [exchange.<span class="bu">id</span> <span class="cf">for</span> exchange <span class="kw">in</span> nthi_model.exchanges]</span>
+<span id="cb15-155"><a href="#cb15-155" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-156"><a href="#cb15-156" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> host_met, nthi_met <span class="kw">in</span> mapped.items():</span>
+<span id="cb15-157"><a href="#cb15-157" aria-hidden="true" tabindex="-1"></a>        host_met_rxns <span class="op">=</span> get_metabolite(host_model, host_met).reactions</span>
+<span id="cb15-158"><a href="#cb15-158" aria-hidden="true" tabindex="-1"></a>        nthi_met_rxns <span class="op">=</span> get_metabolite(nthi_model, nthi_met).reactions</span>
+<span id="cb15-159"><a href="#cb15-159" aria-hidden="true" tabindex="-1"></a>        host_exchange <span class="op">=</span> [r <span class="cf">for</span> r <span class="kw">in</span> host_met_rxns <span class="cf">if</span> r.<span class="bu">id</span> <span class="kw">in</span> host_exchange_ids][<span class="dv">0</span>]</span>
+<span id="cb15-160"><a href="#cb15-160" aria-hidden="true" tabindex="-1"></a>        nthi_exchange <span class="op">=</span> [r <span class="cf">for</span> r <span class="kw">in</span> nthi_met_rxns <span class="cf">if</span> r.<span class="bu">id</span> <span class="kw">in</span> nthi_exchange_ids][<span class="dv">0</span>]</span>
+<span id="cb15-161"><a href="#cb15-161" aria-hidden="true" tabindex="-1"></a>        renamed[nthi_exchange.<span class="bu">id</span>] <span class="op">=</span> host_exchange.<span class="bu">id</span></span>
+<span id="cb15-162"><a href="#cb15-162" aria-hidden="true" tabindex="-1"></a>        nthi_exchange.<span class="bu">id</span> <span class="op">=</span> host_exchange.<span class="bu">id</span></span>
+<span id="cb15-163"><a href="#cb15-163" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-164"><a href="#cb15-164" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> renamed</span>
+<span id="cb15-165"><a href="#cb15-165" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-166"><a href="#cb15-166" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> rename_nthi_metabolites(</span>
+<span id="cb15-167"><a href="#cb15-167" aria-hidden="true" tabindex="-1"></a>        nthi_model: cobra.Model, mapped: <span class="bu">dict</span>[<span class="bu">str</span>: <span class="bu">str</span>]</span>
+<span id="cb15-168"><a href="#cb15-168" aria-hidden="true" tabindex="-1"></a>) <span class="op">-&gt;</span> <span class="bu">dict</span>[<span class="bu">str</span>: <span class="bu">str</span>]:</span>
+<span id="cb15-169"><a href="#cb15-169" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Rename the NTHi metabolite to host metabolite"""</span></span>
+<span id="cb15-170"><a href="#cb15-170" aria-hidden="true" tabindex="-1"></a>    renamed <span class="op">=</span> {}</span>
+<span id="cb15-171"><a href="#cb15-171" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-172"><a href="#cb15-172" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> host_met, nthi_met <span class="kw">in</span> mapped.items():</span>
+<span id="cb15-173"><a href="#cb15-173" aria-hidden="true" tabindex="-1"></a>        nthi_met <span class="op">=</span> get_metabolite(nthi_model, nthi_met)</span>
+<span id="cb15-174"><a href="#cb15-174" aria-hidden="true" tabindex="-1"></a>        renamed[nthi_met.<span class="bu">id</span>] <span class="op">=</span> host_met</span>
+<span id="cb15-175"><a href="#cb15-175" aria-hidden="true" tabindex="-1"></a>        nthi_met.<span class="bu">id</span> <span class="op">=</span> host_met</span>
+<span id="cb15-176"><a href="#cb15-176" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-177"><a href="#cb15-177" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> renamed</span>
+<span id="cb15-178"><a href="#cb15-178" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-179"><a href="#cb15-179" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> prefix_nthi_elements(nthi_model: cobra.Model, nthi_location: <span class="bu">str</span>) <span class="op">-&gt;</span> <span class="va">None</span>:</span>
+<span id="cb15-180"><a href="#cb15-180" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Prefix all model elements with either intracellular or extracellular code"""</span></span>
+<span id="cb15-181"><a href="#cb15-181" aria-hidden="true" tabindex="-1"></a>    extracellular_metabolites <span class="op">=</span> get_mets_of_compartment(nthi_model, <span class="st">'e'</span>)</span>
+<span id="cb15-182"><a href="#cb15-182" aria-hidden="true" tabindex="-1"></a>    exchanges <span class="op">=</span> {rxn.<span class="bu">id</span> <span class="cf">for</span> rxn <span class="kw">in</span> nthi_model.exchanges}</span>
+<span id="cb15-183"><a href="#cb15-183" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-184"><a href="#cb15-184" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> nthi_location <span class="op">==</span> <span class="st">'extracellular'</span>:</span>
+<span id="cb15-185"><a href="#cb15-185" aria-hidden="true" tabindex="-1"></a>        prefix <span class="op">=</span> <span class="st">'ext_'</span></span>
+<span id="cb15-186"><a href="#cb15-186" aria-hidden="true" tabindex="-1"></a>    <span class="cf">elif</span> nthi_location <span class="op">==</span> <span class="st">'intracellular'</span>:</span>
+<span id="cb15-187"><a href="#cb15-187" aria-hidden="true" tabindex="-1"></a>        prefix <span class="op">=</span> <span class="st">'int_'</span></span>
+<span id="cb15-188"><a href="#cb15-188" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-189"><a href="#cb15-189" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> g <span class="kw">in</span> nthi_model.genes:</span>
+<span id="cb15-190"><a href="#cb15-190" aria-hidden="true" tabindex="-1"></a>        g.<span class="bu">id</span> <span class="op">=</span> prefix <span class="op">+</span> g.<span class="bu">id</span></span>
+<span id="cb15-191"><a href="#cb15-191" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-192"><a href="#cb15-192" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> r <span class="kw">in</span> nthi_model.reactions:</span>
+<span id="cb15-193"><a href="#cb15-193" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="kw">not</span> r.<span class="bu">id</span> <span class="kw">in</span> exchanges:</span>
+<span id="cb15-194"><a href="#cb15-194" aria-hidden="true" tabindex="-1"></a>            r.<span class="bu">id</span> <span class="op">=</span> prefix <span class="op">+</span> r.<span class="bu">id</span></span>
+<span id="cb15-195"><a href="#cb15-195" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-196"><a href="#cb15-196" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> m <span class="kw">in</span> nthi_model.metabolites:</span>
+<span id="cb15-197"><a href="#cb15-197" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="kw">not</span> m.<span class="bu">id</span> <span class="kw">in</span> extracellular_metabolites:</span>
+<span id="cb15-198"><a href="#cb15-198" aria-hidden="true" tabindex="-1"></a>            m.<span class="bu">id</span> <span class="op">=</span> prefix <span class="op">+</span> m.<span class="bu">id</span></span>
+<span id="cb15-199"><a href="#cb15-199" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-200"><a href="#cb15-200" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-201"><a href="#cb15-201" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> prepare_extracellular_integration(</span>
+<span id="cb15-202"><a href="#cb15-202" aria-hidden="true" tabindex="-1"></a>        generic_model: cobra.Model,</span>
+<span id="cb15-203"><a href="#cb15-203" aria-hidden="true" tabindex="-1"></a>        host_model: cobra.Model, host_compartment: <span class="bu">str</span>,</span>
+<span id="cb15-204"><a href="#cb15-204" aria-hidden="true" tabindex="-1"></a>        nthi_model: cobra.Model, nthi_compartment: <span class="bu">str</span>,</span>
+<span id="cb15-205"><a href="#cb15-205" aria-hidden="true" tabindex="-1"></a>) <span class="op">-&gt;</span> <span class="bu">dict</span>[<span class="bu">dict</span>[<span class="bu">str</span>: <span class="bu">str</span>]]:</span>
+<span id="cb15-206"><a href="#cb15-206" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Prepare the NTHi model prior to extracellular integration"""</span></span>
+<span id="cb15-207"><a href="#cb15-207" aria-hidden="true" tabindex="-1"></a>    mapped, _ <span class="op">=</span> map_by_all(</span>
+<span id="cb15-208"><a href="#cb15-208" aria-hidden="true" tabindex="-1"></a>        host_model, host_compartment, nthi_model, nthi_compartment</span>
+<span id="cb15-209"><a href="#cb15-209" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb15-210"><a href="#cb15-210" aria-hidden="true" tabindex="-1"></a>    added_missing_exchanges <span class="op">=</span> reintroduce_missing_exchanges(</span>
+<span id="cb15-211"><a href="#cb15-211" aria-hidden="true" tabindex="-1"></a>        generic_model, host_model, mapped</span>
+<span id="cb15-212"><a href="#cb15-212" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb15-213"><a href="#cb15-213" aria-hidden="true" tabindex="-1"></a>    renamed_exchanges <span class="op">=</span> rename_nthi_exchanges(host_model, nthi_model, mapped)</span>
+<span id="cb15-214"><a href="#cb15-214" aria-hidden="true" tabindex="-1"></a>    renamed_metabolites <span class="op">=</span> rename_nthi_metabolites(nthi_model, mapped)</span>
+<span id="cb15-215"><a href="#cb15-215" aria-hidden="true" tabindex="-1"></a>    prefix_nthi_elements(nthi_model, <span class="st">'extracellular'</span>)</span>
+<span id="cb15-216"><a href="#cb15-216" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-217"><a href="#cb15-217" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> mapped, added_missing_exchanges, renamed_exchanges, renamed_metabolites</span>
+<span id="cb15-218"><a href="#cb15-218" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-219"><a href="#cb15-219" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> prepare_intracellular_integration(</span>
+<span id="cb15-220"><a href="#cb15-220" aria-hidden="true" tabindex="-1"></a>        generic_model: cobra.Model,</span>
+<span id="cb15-221"><a href="#cb15-221" aria-hidden="true" tabindex="-1"></a>        host_model: cobra.Model, host_compartment: <span class="bu">str</span>,</span>
+<span id="cb15-222"><a href="#cb15-222" aria-hidden="true" tabindex="-1"></a>        nthi_model: cobra.Model, nthi_compartment: <span class="bu">str</span>,</span>
+<span id="cb15-223"><a href="#cb15-223" aria-hidden="true" tabindex="-1"></a>) <span class="op">-&gt;</span> <span class="bu">tuple</span>[<span class="bu">dict</span>[<span class="bu">dict</span>[<span class="bu">str</span>: <span class="bu">str</span>]]]:</span>
+<span id="cb15-224"><a href="#cb15-224" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Prepare the NTHi model prior to intrcellular integration"""</span></span>
+<span id="cb15-225"><a href="#cb15-225" aria-hidden="true" tabindex="-1"></a>    mapped, _ <span class="op">=</span> map_by_all(</span>
+<span id="cb15-226"><a href="#cb15-226" aria-hidden="true" tabindex="-1"></a>        host_model, host_compartment, nthi_model, nthi_compartment</span>
+<span id="cb15-227"><a href="#cb15-227" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb15-228"><a href="#cb15-228" aria-hidden="true" tabindex="-1"></a>    added_missing_exchanges <span class="op">=</span> reintroduce_missing_exchanges(</span>
+<span id="cb15-229"><a href="#cb15-229" aria-hidden="true" tabindex="-1"></a>        generic_model, host_model, mapped</span>
+<span id="cb15-230"><a href="#cb15-230" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb15-231"><a href="#cb15-231" aria-hidden="true" tabindex="-1"></a>    removed_exchanges, renamed_metabolites <span class="op">=</span> remove_n_rename_nthi_exchanges(nthi_model, mapped)</span>
+<span id="cb15-232"><a href="#cb15-232" aria-hidden="true" tabindex="-1"></a>    prefix_nthi_elements(nthi_model, <span class="st">'intracellular'</span>)</span>
+<span id="cb15-233"><a href="#cb15-233" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-234"><a href="#cb15-234" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> mapped, added_missing_exchanges, removed_exchanges, renamed_metabolites</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="19f15d1d" class="cell" data-execution_count="10">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>pre_nthi_extra <span class="op">=</span> prepare_extracellular_integration(HM_G, HM_D, <span class="st">'e'</span>, PM_EX, <span class="st">'e'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="5faa609e" class="cell" data-execution_count="11">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(pre_nthi_extra[<span class="dv">0</span>]))</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(pre_nthi_extra[<span class="dv">1</span>]))</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(pre_nthi_extra[<span class="dv">2</span>]))</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(pre_nthi_extra[<span class="dv">3</span>]))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>134
+19
+134
+134</code></pre>
+</div>
+</div>
+<div id="e31f14dd" class="cell" data-execution_count="11">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>pre_nthi_intra <span class="op">=</span> prepare_intracellular_integration(HM_G, HM_D, <span class="st">'c'</span>, PM_IN, <span class="st">'e'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>c:\Users\fajarns\miniconda3\envs\cobrapy\Lib\site-packages\cobra\core\group.py:147: UserWarning: need to pass in a list
+  warn("need to pass in a list")</code></pre>
+</div>
+</div>
+<div id="9445bf6b" class="cell" data-execution_count="12">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(pre_nthi_intra[<span class="dv">0</span>]))</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(pre_nthi_intra[<span class="dv">1</span>]))</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(pre_nthi_intra[<span class="dv">2</span>]))</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(pre_nthi_intra[<span class="dv">3</span>]))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>139
+0
+139
+139</code></pre>
+</div>
+</div>
+<div id="8e6a278f" class="cell" data-execution_count="43">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>_ <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>exchanges <span class="op">=</span> [e.<span class="bu">id</span> <span class="cf">for</span> e <span class="kw">in</span> PM_EX.exchanges]</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> r <span class="kw">in</span> PM_EX.reactions:</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="kw">not</span> r.<span class="bu">id</span> <span class="kw">in</span> exchanges:</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>        m <span class="op">=</span> [m.<span class="bu">id</span> <span class="cf">for</span> m <span class="kw">in</span> r.metabolites <span class="cf">if</span> m.<span class="bu">id</span>.startswith(<span class="st">'MAM'</span>)]</span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> m:</span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>            _ <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(_)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>133</code></pre>
+</div>
+</div>
+<div id="5ea1d051" class="cell" data-execution_count="44">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>_ <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> r <span class="kw">in</span> PM_IN.reactions:</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>    m <span class="op">=</span> [m.<span class="bu">id</span> <span class="cf">for</span> m <span class="kw">in</span> r.metabolites <span class="cf">if</span> m.<span class="bu">id</span>.startswith(<span class="st">'MAM'</span>)]</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> m:</span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>        _ <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(_)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>138</code></pre>
+</div>
+</div>
+<div id="45ee1aff" class="cell" data-execution_count="13">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(<span class="bu">set</span>(pre_nthi_extra[<span class="dv">0</span>].values()) <span class="op">&amp;</span> <span class="bu">set</span>(pre_nthi_intra[<span class="dv">0</span>].values())))</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(<span class="bu">set</span>(pre_nthi_intra[<span class="dv">0</span>].values()) <span class="op">-</span> <span class="bu">set</span>(pre_nthi_extra[<span class="dv">0</span>].values())))</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">set</span>(pre_nthi_intra[<span class="dv">0</span>].values()) <span class="op">-</span> <span class="bu">set</span>(pre_nthi_extra[<span class="dv">0</span>].values()))</span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(<span class="bu">set</span>(pre_nthi_extra[<span class="dv">0</span>].values()) <span class="op">-</span> <span class="bu">set</span>(pre_nthi_intra[<span class="dv">0</span>].values())))</span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">set</span>(pre_nthi_extra[<span class="dv">0</span>].values()) <span class="op">-</span> <span class="bu">set</span>(pre_nthi_intra[<span class="dv">0</span>].values()))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>132
+7
+{'gal_bD_e', 'r5p_e', 'dump_e', 'uacgam_e', 'nmn_e', 'dimp_e', 'damp_e'}
+2
+{'23cump_e', '3ump_e'}</code></pre>
+</div>
+</div>
+<div id="e279a592" class="cell" data-execution_count="14">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(PM_EX.slim_optimize())</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(PM_IN.slim_optimize())</span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(HM_G.slim_optimize())</span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(HM_D.slim_optimize())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>0.14432554025418254
+nan
+124.96933364132205
+124.96933364132202</code></pre>
+</div>
+</div>
+<div id="b27d599e" class="cell" data-execution_count="15">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>HPM_EX <span class="op">=</span> HM_D.merge(right<span class="op">=</span>PM_EX, inplace<span class="op">=</span><span class="va">False</span>).copy()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Read LP format model from file C:\Users\fajarns\AppData\Local\Temp\tmpzn5oxhme.lp
+Reading time = 0.05 seconds
+: 7891 rows, 21540 columns, 87366 nonzeros
+Read LP format model from file C:\Users\fajarns\AppData\Local\Temp\tmp4cw4jb5n.lp
+Reading time = 0.02 seconds
+: 1151 rows, 2950 columns, 11880 nonzeros</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Ignoring reaction 'MAR09262' since it already exists.
+Ignoring reaction 'MAR01921' since it already exists.
+Ignoring reaction 'MAR08422' since it already exists.
+Ignoring reaction 'MAR09296' since it already exists.
+Ignoring reaction 'MAR09041' since it already exists.
+Ignoring reaction 'MAR09348' since it already exists.
+Ignoring reaction 'MAR04339' since it already exists.
+Ignoring reaction 'MAR10434' since it already exists.
+Ignoring reaction 'MAR09851' since it already exists.
+Ignoring reaction 'MAR09149' since it already exists.
+Ignoring reaction 'MAR09861' since it already exists.
+Ignoring reaction 'MAR09146' since it already exists.
+Ignoring reaction 'MAR09438' since it already exists.
+Ignoring reaction 'MAR11436' since it already exists.
+Ignoring reaction 'MAR09144' since it already exists.
+Ignoring reaction 'MAR09358' since it already exists.
+Ignoring reaction 'MAR10442' since it already exists.
+Ignoring reaction 'MAR09279' since it already exists.
+Ignoring reaction 'MAR09109' since it already exists.
+Ignoring reaction 'MAR09350' since it already exists.
+Ignoring reaction 'MAR09330' since it already exists.
+Ignoring reaction 'MAR01947' since it already exists.
+Ignoring reaction 'MAR09439' since it already exists.
+Ignoring reaction 'MAR09297' since it already exists.
+Ignoring reaction 'MAR09253' since it already exists.
+Ignoring reaction 'MAR09048' since it already exists.
+Ignoring reaction 'MAR09047' since it already exists.
+Ignoring reaction 'MAR09287' since it already exists.
+Ignoring reaction 'MAR09058' since it already exists.
+Ignoring reaction 'MAR11420' since it already exists.
+Ignoring reaction 'MAR00617' since it already exists.
+Ignoring reaction 'MAR09139' since it already exists.
+Ignoring reaction 'MAR09045' since it already exists.
+Ignoring reaction 'MAR00639' since it already exists.
+Ignoring reaction 'MAR09061' since it already exists.
+Ignoring reaction 'MAR09318' since it already exists.
+Ignoring reaction 'MAR09081' since it already exists.
+Ignoring reaction 'MAR09310' since it already exists.
+Ignoring reaction 'MAR09103' since it already exists.
+Ignoring reaction 'MAR09096' since it already exists.
+Ignoring reaction 'MAR09432' since it already exists.
+Ignoring reaction 'MAR09043' since it already exists.
+Ignoring reaction 'MAR09066' since it already exists.
+Ignoring reaction 'MAR09305' since it already exists.
+Ignoring reaction 'MAR09242' since it already exists.
+Ignoring reaction 'MAR09259' since it already exists.
+Ignoring reaction 'MAR09437' since it already exists.
+Ignoring reaction 'MAR09351' since it already exists.
+Ignoring reaction 'MAR09135' since it already exists.
+Ignoring reaction 'MAR01986' since it already exists.
+Ignoring reaction 'MAR09133' since it already exists.
+Ignoring reaction 'MAR04337' since it already exists.
+Ignoring reaction 'MAR09343' since it already exists.
+Ignoring reaction 'MAR09039' since it already exists.
+Ignoring reaction 'MAR00650' since it already exists.
+Ignoring reaction 'MAR09062' since it already exists.
+Ignoring reaction 'MAR09690' since it already exists.
+Ignoring reaction 'MAR11348' since it already exists.
+Ignoring reaction 'MAR09406' since it already exists.
+Ignoring reaction 'MAR11404' since it already exists.
+Ignoring reaction 'MAR09811' since it already exists.
+Ignoring reaction 'MAR09069' since it already exists.
+Ignoring reaction 'MAR09159' since it already exists.
+Ignoring reaction 'MAR09072' since it already exists.
+Ignoring reaction 'MAR09098' since it already exists.
+Ignoring reaction 'MAR09860' since it already exists.
+Ignoring reaction 'MAR09360' since it already exists.
+Ignoring reaction 'MAR09042' since it already exists.
+Ignoring reaction 'MAR09295' since it already exists.
+Ignoring reaction 'MAR00702' since it already exists.
+Ignoring reaction 'MAR11426' since it already exists.
+Ignoring reaction 'MAR09086' since it already exists.
+Ignoring reaction 'MAR09362' since it already exists.
+Ignoring reaction 'MAR09132' since it already exists.
+Ignoring reaction 'MAR09145' since it already exists.
+Ignoring reaction 'MAR09143' since it already exists.
+Ignoring reaction 'MAR09847' since it already exists.
+Ignoring reaction 'MAR09068' since it already exists.
+Ignoring reaction 'MAR09161' since it already exists.
+Ignoring reaction 'MAR09137' since it already exists.
+Ignoring reaction 'MAR09084' since it already exists.
+Ignoring reaction 'MAR09074' since it already exists.
+Ignoring reaction 'MAR09044' since it already exists.
+Ignoring reaction 'MAR09400' since it already exists.
+Ignoring reaction 'MAR09136' since it already exists.
+Ignoring reaction 'MAR09300' since it already exists.
+Ignoring reaction 'MAR09065' since it already exists.
+Ignoring reaction 'MAR00611' since it already exists.
+Ignoring reaction 'MAR09868' since it already exists.
+Ignoring reaction 'MAR09436' since it already exists.
+Ignoring reaction 'MAR09038' since it already exists.
+Ignoring reaction 'MAR09071' since it already exists.
+Ignoring reaction 'MAR09070' since it already exists.
+Ignoring reaction 'MAR09082' since it already exists.
+Ignoring reaction 'MAR09040' since it already exists.
+Ignoring reaction 'MAR10435' since it already exists.
+Ignoring reaction 'MAR09067' since it already exists.
+Ignoring reaction 'MAR09080' since it already exists.
+Ignoring reaction 'MAR09815' since it already exists.
+Ignoring reaction 'MAR13072' since it already exists.
+Ignoring reaction 'MAR09378' since it already exists.
+Ignoring reaction 'MAR09076' since it already exists.
+Ignoring reaction 'MAR09689' since it already exists.
+Ignoring reaction 'MAR09270' since it already exists.
+Ignoring reaction 'MAR09079' since it already exists.
+Ignoring reaction 'MAR13073' since it already exists.
+Ignoring reaction 'MAR09150' since it already exists.
+Ignoring reaction 'MAR09140' since it already exists.
+Ignoring reaction 'MAR09376' since it already exists.
+Ignoring reaction 'MAR01912' since it already exists.
+Ignoring reaction 'MAR09063' since it already exists.
+Ignoring reaction 'MAR09064' since it already exists.
+Ignoring reaction 'MAR09107' since it already exists.
+Ignoring reaction 'MAR08400' since it already exists.
+Ignoring reaction 'MAR09046' since it already exists.
+Ignoring reaction 'MAR09415' since it already exists.
+Ignoring reaction 'MAR09034' since it already exists.
+Ignoring reaction 'MAR09354' since it already exists.
+Ignoring reaction 'MAR09254' since it already exists.
+Ignoring reaction 'MAR09085' since it already exists.
+Ignoring reaction 'MAR09083' since it already exists.
+Ignoring reaction 'MAR09303' since it already exists.
+Ignoring reaction 'MAR09361' since it already exists.
+Ignoring reaction 'MAR09077' since it already exists.
+Ignoring reaction 'MAR11427' since it already exists.
+Ignoring reaction 'MAR09087' since it already exists.
+Ignoring reaction 'MAR09078' since it already exists.
+Ignoring reaction 'MAR08386' since it already exists.
+Ignoring reaction 'MAR11400' since it already exists.
+Ignoring reaction 'MAR09353' since it already exists.
+Ignoring reaction 'MAR11428' since it already exists.
+Ignoring reaction 'MAR09418' since it already exists.
+Ignoring reaction 'MAR01946' since it already exists.
+Ignoring reaction 'MAR09813' since it already exists.</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Read LP format model from file C:\Users\fajarns\AppData\Local\Temp\tmp7nrtxxll.lp
+Reading time = 0.05 seconds
+: 8908 rows, 24222 columns, 98978 nonzeros</code></pre>
+</div>
+</div>
+<div id="b64a2074" class="cell" data-execution_count="16">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>HPM_D <span class="op">=</span> HPM_EX.merge(right<span class="op">=</span>PM_IN, inplace<span class="op">=</span><span class="va">False</span>).copy()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Read LP format model from file C:\Users\fajarns\AppData\Local\Temp\tmpuomdpz9z.lp
+Reading time = 0.05 seconds
+: 8908 rows, 24222 columns, 98978 nonzeros
+Read LP format model from file C:\Users\fajarns\AppData\Local\Temp\tmpzy5cgdk1.lp
+Reading time = 0.01 seconds
+: 1150 rows, 2672 columns, 11602 nonzeros</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Ignoring reaction 'EX_3gmp_e' since it already exists.
+Ignoring reaction 'EX_g3pg_e' since it already exists.
+Ignoring reaction 'EX_26dap__M_e' since it already exists.
+Ignoring reaction 'EX_cu_e' since it already exists.
+Ignoring reaction 'EX_2ddglcn_e' since it already exists.
+Ignoring reaction 'EX_cobalt2_e' since it already exists.
+Ignoring reaction 'EX_dmso_e' since it already exists.
+Ignoring reaction 'EX_23camp_e' since it already exists.
+Ignoring reaction 'EX_tyrp_e' since it already exists.
+Ignoring reaction 'EX_kdo2lipid4_e' since it already exists.
+Ignoring reaction 'EX_colipa_e' since it already exists.
+Ignoring reaction 'EX_idon__L_e' since it already exists.
+Ignoring reaction 'EX_LalaDgluMdapDala_e' since it already exists.
+Ignoring reaction 'EX_5dglcn_e' since it already exists.
+Ignoring reaction 'EX_mobd_e' since it already exists.
+Ignoring reaction 'EX_23ccmp_e' since it already exists.
+Ignoring reaction 'EX_fe3dcit_e' since it already exists.
+Ignoring reaction 'EX_no3_e' since it already exists.
+Ignoring reaction 'EX_LalaDgluMdap_e' since it already exists.
+Ignoring reaction 'EX_mn2_e' since it already exists.
+Ignoring reaction 'EX_23cgmp_e' since it already exists.
+Ignoring reaction 'EX_g3ps_e' since it already exists.
+Ignoring reaction 'EX_acser_e' since it already exists.
+Ignoring reaction 'EX_lipa_e' since it already exists.
+Ignoring reaction 'EX_dms_e' since it already exists.
+Ignoring reaction 'EX_ni2_e' since it already exists.
+Ignoring reaction 'EX_anhgm_e' since it already exists.
+Ignoring reaction 'EX_3cmp_e' since it already exists.
+Ignoring reaction 'EX_metsox_S__L_e' since it already exists.
+Ignoring reaction 'EX_4abz_e' since it already exists.
+Ignoring reaction 'EX_3amp_e' since it already exists.
+Ignoring reaction 'EX_4hpro_DC_e' since it already exists.
+Ignoring reaction 'EX_enlipa_e' since it already exists.
+Ignoring reaction 'EX_pppn_e' since it already exists.</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Read LP format model from file C:\Users\fajarns\AppData\Local\Temp\tmp4gxoc3bn.lp
+Reading time = 0.06 seconds
+: 9886 rows, 26826 columns, 110512 nonzeros</code></pre>
+</div>
+</div>
+<div id="92729398" class="cell" data-execution_count="17">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>HPM_D</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="17">
+<table class="caption-top table table-sm table-striped small">
+<tbody>
+<tr class="odd">
+<td><strong>Name</strong></td>
+<td>HumanGEM_M_Hi2019_M_Hi2019</td>
+</tr>
+<tr class="even">
+<td><strong>Memory address</strong></td>
+<td>1dd67d06690</td>
+</tr>
+<tr class="odd">
+<td><strong>Number of metabolites</strong></td>
+<td>9886</td>
+</tr>
+<tr class="even">
+<td><strong>Number of reactions</strong></td>
+<td>13413</td>
+</tr>
+<tr class="odd">
+<td><strong>Number of genes</strong></td>
+<td>3137</td>
+</tr>
+<tr class="even">
+<td><strong>Number of groups</strong></td>
+<td>147</td>
+</tr>
+<tr class="odd">
+<td><strong>Objective expression</strong></td>
+<td>1.0*MAR13082_noDNA - 1.0*MAR13082_noDNA_reverse_707cb</td>
+</tr>
+<tr class="even">
+<td><strong>Compartments</strong></td>
+<td>Host cytosol, Extracellular space, Endoplasmic reticulum, Mitochondria, Peroxisome, Nucleus, Golgi apparatus, Lysosome, Inner mitochondria, b, p, a, o</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="117c4d28" class="cell" data-execution_count="18">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a>hpm_compartments <span class="op">=</span> HPM_D.compartments</span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>hpm_compartments[<span class="st">'b'</span>] <span class="op">=</span> <span class="st">'Extracellular pathogen cytosol'</span></span>
+<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a>hpm_compartments[<span class="st">'p'</span>] <span class="op">=</span> <span class="st">'Extracellular pathogen periplasm'</span></span>
+<span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a>hpm_compartments[<span class="st">'a'</span>] <span class="op">=</span> <span class="st">'Intracellular pathogen cytosol'</span></span>
+<span id="cb40-5"><a href="#cb40-5" aria-hidden="true" tabindex="-1"></a>hpm_compartments[<span class="st">'o'</span>] <span class="op">=</span> <span class="st">'Intracellular pathogen periplasm'</span></span>
+<span id="cb40-6"><a href="#cb40-6" aria-hidden="true" tabindex="-1"></a>HPM_D.compartments <span class="op">=</span> hpm_compartments</span>
+<span id="cb40-7"><a href="#cb40-7" aria-hidden="true" tabindex="-1"></a>HPM_D</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="18">
+<table class="caption-top table table-sm table-striped small">
+<tbody>
+<tr class="odd">
+<td><strong>Name</strong></td>
+<td>HumanGEM_M_Hi2019_M_Hi2019</td>
+</tr>
+<tr class="even">
+<td><strong>Memory address</strong></td>
+<td>1dd67d06690</td>
+</tr>
+<tr class="odd">
+<td><strong>Number of metabolites</strong></td>
+<td>9886</td>
+</tr>
+<tr class="even">
+<td><strong>Number of reactions</strong></td>
+<td>13413</td>
+</tr>
+<tr class="odd">
+<td><strong>Number of genes</strong></td>
+<td>3137</td>
+</tr>
+<tr class="even">
+<td><strong>Number of groups</strong></td>
+<td>147</td>
+</tr>
+<tr class="odd">
+<td><strong>Objective expression</strong></td>
+<td>1.0*MAR13082_noDNA - 1.0*MAR13082_noDNA_reverse_707cb</td>
+</tr>
+<tr class="even">
+<td><strong>Compartments</strong></td>
+<td>Host cytosol, Extracellular space, Endoplasmic reticulum, Mitochondria, Peroxisome, Nucleus, Golgi apparatus, Lysosome, Inner mitochondria, Extracellular pathogen cytosol, Extracellular pathogen periplasm, Intracellular pathogen cytosol, Intracellular pathogen periplasm</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="0cdc7a0c" class="cell" data-execution_count="19">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>PM_EX_OBJECTIVE <span class="op">=</span> <span class="st">'ext_BIOMASS_HI'</span></span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>PM_IN_OBJECTIVE <span class="op">=</span> <span class="st">'int_BIOMASS_HI'</span></span>
+<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a>HOST_OBJECTIVE <span class="op">=</span> <span class="st">'MAR13082_noDNA'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="7c17f4c7" class="cell" data-execution_count="20">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> HPM_D.copy() <span class="im">as</span> model:</span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> objective <span class="kw">in</span> [HOST_OBJECTIVE, PM_IN_OBJECTIVE, PM_EX_OBJECTIVE]:</span>
+<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a>        model.objective <span class="op">=</span> objective</span>
+<span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f'</span><span class="sc">{</span>objective<span class="sc">:15}</span><span class="ss">: </span><span class="sc">{</span>model<span class="sc">.</span>slim_optimize()<span class="sc">}</span><span class="ss">'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Read LP format model from file C:\Users\fajarns\AppData\Local\Temp\tmp2v46p4bu.lp
+Reading time = 0.06 seconds
+: 9886 rows, 26826 columns, 110512 nonzeros
+MAR13082_noDNA : 157.83811337856352
+int_BIOMASS_HI : 86.49706344653693
+ext_BIOMASS_HI : 103.83114429754629</code></pre>
+</div>
+</div>
+<div id="39897ad6" class="cell" data-execution_count="21">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a>cobra.io.write_sbml_model(HPM_D, FINAL_PATH <span class="op">/</span> <span class="ss">f'HPM_</span><span class="sc">{</span>D<span class="sc">}</span><span class="ss">_RAW.xml'</span>)</span>
+<span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a>cobra.io.validate_sbml_model(FINAL_PATH <span class="op">/</span> <span class="ss">f'HPM_</span><span class="sc">{</span>D<span class="sc">}</span><span class="ss">_RAW.xml'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="21">
+<pre><code>(&lt;Model HumanGEM_M_Hi2019_M_Hi2019 at 0x1dd940a1250&gt;,
+ {'SBML_FATAL': [],
+  'SBML_ERROR': [],
+  'SBML_SCHEMA_ERROR': [],
+  'SBML_WARNING': [],
+  'COBRA_FATAL': [],
+  'COBRA_ERROR': [],
+  'COBRA_WARNING': [],
+  'COBRA_CHECK': []})</code></pre>
+</div>
+</div>
+<div id="236021ee" class="cell" data-execution_count="22">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>([r <span class="cf">for</span> r <span class="kw">in</span> HPM_D.exchanges <span class="cf">if</span> <span class="kw">not</span> r.<span class="bu">id</span>.startswith(<span class="st">'MAR'</span>)]))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>43</code></pre>
+</div>
+</div>
+
+
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

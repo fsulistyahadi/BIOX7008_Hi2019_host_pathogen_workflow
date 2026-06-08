@@ -1,0 +1,2691 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.30">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Data exploration – BIOX7008 Research Notebook</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../images/notebook_icon_chatgpt.png" rel="icon" type="image/png">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-b6a8276bf55561bdbc268162d41bd1f7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-a8da12e74b29c2e7b17644f84b91567b.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-b6a8276bf55561bdbc268162d41bd1f7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-a0f9fd0d421825b736dc1bbcbcba2219.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-e8964db687007ca8dd88d9d9ce58e3ef.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-a0f9fd0d421825b736dc1bbcbcba2219.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">BIOX7008 Research Notebook</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item">Data exploration</li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
+ <span class="menu-text">Notes</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/week_01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Week 1</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/week_02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Week 2</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/week_03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Week 3</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/week_04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Week 4</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/week_05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Week 5</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/week_06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Week 6</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/week_07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Week 7</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/week_08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Week 8</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/week_09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Week 9</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/week_10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Week 10</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/week_11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Week 11</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notes/downloads.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Downloads</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false">
+ <span class="menu-text">Main workflow</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../analysis/used_workflow/01_host_model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Human-GEM</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../analysis/used_workflow/02_pathogen_model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Hi2019 GEMs</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../analysis/used_workflow/03_transcriptomic_data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Gene expression data</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../analysis/used_workflow/04_context_specific_extraction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Context-specific model extraction using tINIT</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../analysis/used_workflow/05_model_integration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Host-pathogen model integration</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../analysis/used_workflow/06_integrated_model_structure.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Structural curation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../analysis/used_workflow/07_medium_constraints.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Integrated model medium</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../analysis/used_workflow/08_extra_transport_constraints.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Extracellular pathogen transport constraints</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../analysis/used_workflow/09_intra_transport_constraints.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Intracellular pathogen transport constraints</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../analysis/used_workflow/10_flux_simulations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Integrated model analyses</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../analysis/used_workflow/10_gene_deletion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Single gene deletion</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../analysis/used_workflow/11_enrichment_analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Enrichment analysis</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="99">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#stratify-expression-dataset" id="toc-stratify-expression-dataset" class="nav-link active" data-scroll-target="#stratify-expression-dataset">Stratify expression dataset</a>
+  <ul>
+  <li><a href="#preparation" id="toc-preparation" class="nav-link" data-scroll-target="#preparation">Preparation</a></li>
+  <li><a href="#stratification" id="toc-stratification" class="nav-link" data-scroll-target="#stratification">Stratification</a></li>
+  </ul></li>
+  <li><a href="#out-of-curiousity" id="toc-out-of-curiousity" class="nav-link" data-scroll-target="#out-of-curiousity"><em>Out of curiousity</em></a>
+  <ul>
+  <li><a href="#visualise-the-data" id="toc-visualise-the-data" class="nav-link" data-scroll-target="#visualise-the-data">Visualise the data</a></li>
+  <li><a href="#expression-datasets" id="toc-expression-datasets" class="nav-link" data-scroll-target="#expression-datasets">Expression datasets</a></li>
+  <li><a href="#output" id="toc-output" class="nav-link" data-scroll-target="#output">Output</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Data exploration</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Look into the datasets.</p>
+<div id="43b98777" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># setup</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> re</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> html</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> cobra</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.stats <span class="im">import</span> gaussian_kde</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> IPython.display <span class="im">import</span> HTML, display</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="co"># paths</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>model_path <span class="op">=</span> Path(<span class="st">"../../data/model/"</span>)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>table_path <span class="op">=</span> Path(<span class="st">"../../data/table/"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<section id="stratify-expression-dataset" class="level2">
+<h2 class="anchored" data-anchor-id="stratify-expression-dataset">Stratify expression dataset</h2>
+<section id="preparation" class="level3">
+<h3 class="anchored" data-anchor-id="preparation">Preparation</h3>
+<p>Initially, the transcriptomic dataset will be stratified according to the day of infection. This is because the infection is a dynamic process, and gene expression patterns may vary across time points.</p>
+<div id="89af5c1e" class="cell" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>h_expr <span class="op">=</span> pd.read_csv(table_path <span class="op">/</span> <span class="st">"GSE230367_NHNE_RPKM_NEW.tsv"</span>, sep<span class="op">=</span><span class="st">"</span><span class="ch">\t</span><span class="st">"</span>, index_col<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>p_expr <span class="op">=</span> pd.read_csv(table_path <span class="op">/</span> <span class="st">"GSE230367_C645_RPKM_LT_NEW.txt"</span>, sep<span class="op">=</span><span class="st">"</span><span class="ch">\t</span><span class="st">"</span>, index_col<span class="op">=</span><span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Confirm the dimensions.</p>
+<div id="1c49f8f6" class="cell" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Human transcriptomic data dimensions </span><span class="sc">{</span>h_expr<span class="sc">.</span>shape<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Hi2019 transcriptomic data dimensions </span><span class="sc">{</span>p_expr<span class="sc">.</span>shape<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Human transcriptomic data dimensions (45368, 24)
+Hi2019 transcriptomic data dimensions (1931, 24)</code></pre>
+</div>
+</div>
+<p>View the headers of the datasets.</p>
+<div id="b5e2bc04" class="cell" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>h_expr.columns</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="4">
+<pre><code>Index(['GeneName', 'D1_Day0', 'D1_Day1', 'D1_Day3', 'D1_Day7', 'D1_Day14',
+       'D2_Day0', 'D2_Day1', 'D2_Day3', 'D2_Day7', 'D2_Day14', 'D3_Day0',
+       'D3_Day1', 'D3_Day3', 'D3_Day7', 'D3_Day14', 'D4_Day0', 'D4_Day1',
+       'D4_Day3', 'D4_Day7', 'D5_Day0', 'D5_Day1', 'D5_Day3', 'D5_Day7'],
+      dtype='object')</code></pre>
+</div>
+</div>
+<div id="a5a4f7f2" class="cell" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>p_expr.columns</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="5">
+<pre><code>Index(['Gene', 'D1_NTHi', 'D2_NTHi', 'D3_NTHi', 'D4_NTHi', 'D5_NTHi',
+       'D1_N_day1', 'D1_N_day3', 'D1_N_day7', 'D1_N_day14', 'D2_N_day1',
+       'D2_N_day3', 'D2_N_day7', 'D2_N_day14', 'D3_N_day1', 'D3_N_day3',
+       'D3_N_day7', 'D3_N_day14', 'D4_N_day1', 'D4_N_day3', 'D4_N_day7',
+       'D5_N_day1', 'D5_N_day3', 'D5_N_day7'],
+      dtype='object')</code></pre>
+</div>
+</div>
+<div id="f686ad22" class="cell" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>h_expr_copy <span class="op">=</span> h_expr[h_expr.columns[<span class="dv">1</span>:]].copy()</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>p_expr_copy <span class="op">=</span> p_expr[p_expr.columns[<span class="dv">1</span>:]].copy()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Rename the headers.</p>
+<div id="b0001c3f" class="cell" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>_cols <span class="op">=</span> <span class="bu">list</span>(h_expr_copy.columns)</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> _head <span class="kw">in</span> _cols:</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    _new_head <span class="op">=</span> <span class="ss">f"H</span><span class="sc">{</span>_head[<span class="dv">1</span>:<span class="dv">3</span>]<span class="sc">}</span><span class="ss">D</span><span class="sc">{</span>_head[<span class="dv">6</span>:]<span class="sc">}</span><span class="ss">"</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>    h_expr_copy.rename(columns<span class="op">=</span>{_head: _new_head}, inplace<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="ab021485" class="cell" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>_cols <span class="op">=</span> <span class="bu">list</span>(p_expr_copy.columns)</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> _head <span class="kw">in</span> _cols:</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    _new_head <span class="op">=</span> <span class="ss">f"N</span><span class="sc">{</span>_head[<span class="dv">1</span>:<span class="dv">3</span>]<span class="sc">}</span><span class="ss">D</span><span class="sc">{</span>_head[<span class="dv">8</span>:]<span class="sc">}</span><span class="ss">"</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> _new_head.endswith(<span class="st">"D"</span>):</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>        _new_head <span class="op">=</span> _new_head <span class="op">+</span> <span class="st">"0"</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>    p_expr_copy.rename(columns<span class="op">=</span>{_head: _new_head}, inplace<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="stratification" class="level3">
+<h3 class="anchored" data-anchor-id="stratification">Stratification</h3>
+<p>Collect and transpose stratified datasets into dictionary.</p>
+<div id="40321b6f" class="cell" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>h_stratified_expr <span class="op">=</span> {}</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>p_stratified_expr <span class="op">=</span> {}</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> _n <span class="kw">in</span> [<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">7</span>, <span class="dv">14</span>]:</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>    _k <span class="op">=</span> <span class="ss">f"Day</span><span class="sc">{</span>_n<span class="sc">}</span><span class="ss">"</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>    _h <span class="op">=</span> [_c <span class="cf">for</span> _c <span class="kw">in</span> h_expr_copy.columns <span class="cf">if</span> _c.endswith(<span class="bu">str</span>(_n))]</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>    _p <span class="op">=</span> [_c <span class="cf">for</span> _c <span class="kw">in</span> p_expr_copy.columns <span class="cf">if</span> _c.endswith(<span class="bu">str</span>(_n))]</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>    h_stratified_expr[_k] <span class="op">=</span> h_expr_copy[_h].T</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>    p_stratified_expr[_k] <span class="op">=</span> p_expr_copy[_p].T</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Verify.</p>
+<div id="81eeae8e" class="cell" data-execution_count="10">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> _d <span class="kw">in</span> h_stratified_expr:</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    _h_expr <span class="op">=</span> <span class="bu">list</span>(h_stratified_expr[_d].T.columns)</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    _p_expr <span class="op">=</span> <span class="bu">list</span>(p_stratified_expr[_d].T.columns)</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>_d<span class="sc">}</span><span class="ss">: Host</span><span class="sc">{</span>_h_expr<span class="sc">}</span><span class="ss">, Pathogen</span><span class="sc">{</span>_p_expr<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Day0: Host['H1_D0', 'H2_D0', 'H3_D0', 'H4_D0', 'H5_D0'], Pathogen['N1_D0', 'N2_D0', 'N3_D0', 'N4_D0', 'N5_D0']
+Day1: Host['H1_D1', 'H2_D1', 'H3_D1', 'H4_D1', 'H5_D1'], Pathogen['N1_D1', 'N2_D1', 'N3_D1', 'N4_D1', 'N5_D1']
+Day3: Host['H1_D3', 'H2_D3', 'H3_D3', 'H4_D3', 'H5_D3'], Pathogen['N1_D3', 'N2_D3', 'N3_D3', 'N4_D3', 'N5_D3']
+Day7: Host['H1_D7', 'H2_D7', 'H3_D7', 'H4_D7', 'H5_D7'], Pathogen['N1_D7', 'N2_D7', 'N3_D7', 'N4_D7', 'N5_D7']
+Day14: Host['H1_D14', 'H2_D14', 'H3_D14'], Pathogen['N1_D14', 'N2_D14', 'N3_D14']</code></pre>
+</div>
+</div>
+<p>Print example.</p>
+<div id="14b2f876" class="cell" data-execution_count="11">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>h_stratified_expr[<span class="st">"Day0"</span>][h_stratified_expr[<span class="st">"Day0"</span>].columns[:<span class="dv">5</span>]]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="11">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">EnsemblGeneID</th>
+<th data-quarto-table-cell-role="th">ENSG00000278267</th>
+<th data-quarto-table-cell-role="th">ENSG00000243485</th>
+<th data-quarto-table-cell-role="th">ENSG00000284332</th>
+<th data-quarto-table-cell-role="th">ENSG00000237613</th>
+<th data-quarto-table-cell-role="th">ENSG00000186092</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">H1_D0</th>
+<td>0.0</td>
+<td>0.000000</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.000000</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">H2_D0</th>
+<td>0.0</td>
+<td>0.000000</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.086473</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">H3_D0</th>
+<td>0.0</td>
+<td>0.013845</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.000000</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">H4_D0</th>
+<td>0.0</td>
+<td>0.000000</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.000000</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">H5_D0</th>
+<td>0.0</td>
+<td>0.000000</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.000000</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="60f01602" class="cell" data-execution_count="12">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>p_stratified_expr[<span class="st">"Day0"</span>][p_stratified_expr[<span class="st">"Day0"</span>].columns[:<span class="dv">5</span>]]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="12">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">LocusTag19</th>
+<th data-quarto-table-cell-role="th">C645_RS00005</th>
+<th data-quarto-table-cell-role="th">C645_RS00010</th>
+<th data-quarto-table-cell-role="th">C645_RS00015</th>
+<th data-quarto-table-cell-role="th">C645_RS00020</th>
+<th data-quarto-table-cell-role="th">C645_RS00025</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">N1_D0</th>
+<td>5787.316744</td>
+<td>397.040384</td>
+<td>138.496265</td>
+<td>247.883814</td>
+<td>104.057663</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">N2_D0</th>
+<td>4987.737513</td>
+<td>457.462581</td>
+<td>128.004934</td>
+<td>255.915551</td>
+<td>110.384832</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">N3_D0</th>
+<td>5145.706005</td>
+<td>424.408611</td>
+<td>139.049855</td>
+<td>270.039079</td>
+<td>91.953715</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">N4_D0</th>
+<td>4362.584598</td>
+<td>239.131971</td>
+<td>120.537696</td>
+<td>206.206281</td>
+<td>79.161394</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">N5_D0</th>
+<td>4320.256496</td>
+<td>98.468350</td>
+<td>168.329910</td>
+<td>350.732798</td>
+<td>147.278614</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>Look at the matrix summary.</p>
+<div id="163367d4" class="cell" data-execution_count="13">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>h_stratified_expr[<span class="st">"Day0"</span>].T.describe()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="13">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">H1_D0</th>
+<th data-quarto-table-cell-role="th">H2_D0</th>
+<th data-quarto-table-cell-role="th">H3_D0</th>
+<th data-quarto-table-cell-role="th">H4_D0</th>
+<th data-quarto-table-cell-role="th">H5_D0</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">count</th>
+<td>45368.000000</td>
+<td>45368.000000</td>
+<td>45368.000000</td>
+<td>45368.000000</td>
+<td>45368.000000</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">mean</th>
+<td>6.573903</td>
+<td>7.473577</td>
+<td>9.424622</td>
+<td>8.921657</td>
+<td>9.621454</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">std</th>
+<td>374.136177</td>
+<td>431.762594</td>
+<td>676.747394</td>
+<td>619.156183</td>
+<td>670.909388</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">min</th>
+<td>0.000000</td>
+<td>0.000000</td>
+<td>0.000000</td>
+<td>0.000000</td>
+<td>0.000000</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">25%</th>
+<td>0.000000</td>
+<td>0.000000</td>
+<td>0.000000</td>
+<td>0.000000</td>
+<td>0.000000</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">50%</th>
+<td>0.028661</td>
+<td>0.029725</td>
+<td>0.029086</td>
+<td>0.036976</td>
+<td>0.030349</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">75%</th>
+<td>0.864037</td>
+<td>1.027329</td>
+<td>1.181114</td>
+<td>1.237038</td>
+<td>1.112587</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">max</th>
+<td>57264.609810</td>
+<td>68344.062830</td>
+<td>111344.180000</td>
+<td>97666.405690</td>
+<td>110170.862900</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="dc03b3c9" class="cell" data-execution_count="14">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>p_stratified_expr[<span class="st">"Day0"</span>].T.describe()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="14">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">N1_D0</th>
+<th data-quarto-table-cell-role="th">N2_D0</th>
+<th data-quarto-table-cell-role="th">N3_D0</th>
+<th data-quarto-table-cell-role="th">N4_D0</th>
+<th data-quarto-table-cell-role="th">N5_D0</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">count</th>
+<td>1931.000000</td>
+<td>1931.000000</td>
+<td>1931.000000</td>
+<td>1931.000000</td>
+<td>1931.000000</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">mean</th>
+<td>677.161357</td>
+<td>691.203405</td>
+<td>686.787884</td>
+<td>674.186995</td>
+<td>609.933211</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">std</th>
+<td>4228.768867</td>
+<td>4799.604434</td>
+<td>4165.529766</td>
+<td>3354.044655</td>
+<td>2245.326114</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">min</th>
+<td>0.000000</td>
+<td>0.000000</td>
+<td>0.000000</td>
+<td>0.000000</td>
+<td>0.000000</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">25%</th>
+<td>54.586895</td>
+<td>54.920832</td>
+<td>52.774672</td>
+<td>46.628519</td>
+<td>55.479433</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">50%</th>
+<td>155.265801</td>
+<td>154.785574</td>
+<td>153.345017</td>
+<td>142.836871</td>
+<td>159.973677</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">75%</th>
+<td>402.835775</td>
+<td>407.251680</td>
+<td>396.688949</td>
+<td>374.609073</td>
+<td>411.785126</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">max</th>
+<td>147266.482200</td>
+<td>144213.326300</td>
+<td>125931.288900</td>
+<td>85679.355090</td>
+<td>54967.156990</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="out-of-curiousity" class="level2">
+<h2 class="anchored" data-anchor-id="out-of-curiousity"><em>Out of curiousity</em></h2>
+<p>What the matrix summary looks like for only metabolic genes (genes that overlap to the models)?</p>
+<div id="bdc26e6c" class="cell" data-execution_count="15">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>h_model <span class="op">=</span> cobra.io.read_sbml_model(<span class="bu">str</span>(model_path <span class="op">/</span> <span class="st">"human_2_0_0.xml"</span>))</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>p_model <span class="op">=</span> cobra.io.read_sbml_model(<span class="bu">str</span>(model_path <span class="op">/</span> <span class="st">"Hi2019_20260329_pruned.xml"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="a6dff9f0" class="cell" data-execution_count="16">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>h_model_genes <span class="op">=</span> [_g.<span class="bu">id</span> <span class="cf">for</span> _g <span class="kw">in</span> h_model.genes]</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>p_model_genes <span class="op">=</span> [_g.<span class="bu">id</span> <span class="cf">for</span> _g <span class="kw">in</span> p_model.genes]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="6a6512bf" class="cell" data-execution_count="17">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>h_metabolic_genes <span class="op">=</span> [_g <span class="cf">for</span> _g <span class="kw">in</span> h_model_genes <span class="cf">if</span> _g <span class="kw">in</span> h_expr_copy.index]</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>p_metabolic_genes <span class="op">=</span> [_g <span class="cf">for</span> _g <span class="kw">in</span> p_model_genes <span class="cf">if</span> _g <span class="kw">in</span> p_expr_copy.index]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="fd445966" class="cell" data-execution_count="18">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>h_metabolic_expr <span class="op">=</span> {}</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>p_metabolic_expr <span class="op">=</span> {}</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> _d <span class="kw">in</span> h_stratified_expr:</span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>    _h_expr <span class="op">=</span> h_stratified_expr[_d].T</span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>    _h_expr <span class="op">=</span> _h_expr.loc[h_metabolic_genes].T</span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>    _p_expr <span class="op">=</span> p_stratified_expr[_d].T</span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a>    _p_expr <span class="op">=</span> _p_expr.loc[p_metabolic_genes].T</span>
+<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a>    h_metabolic_expr[_d] <span class="op">=</span> _h_expr</span>
+<span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a>    p_metabolic_expr[_d] <span class="op">=</span> _p_expr</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Compare reduced data dimensions to original.</p>
+<div id="a52cfd8c" class="cell" data-execution_count="19">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> _d <span class="kw">in</span> h_metabolic_expr:</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>    _h_ori <span class="op">=</span> h_stratified_expr[_d].shape</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>    _p_ori <span class="op">=</span> p_stratified_expr[_d].shape</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>    _h_met <span class="op">=</span> h_metabolic_expr[_d].shape</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>    _p_met <span class="op">=</span> p_metabolic_expr[_d].shape</span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>_d<span class="sc">}</span><span class="ss">: [Metabolic only: _h</span><span class="sc">{</span>_h_met<span class="sc">}</span><span class="ss">, _p</span><span class="sc">{</span>_p_met<span class="sc">}</span><span class="ss">], [Original: _h</span><span class="sc">{</span>_h_ori<span class="sc">}</span><span class="ss">, _p</span><span class="sc">{</span>_p_ori<span class="sc">}</span><span class="ss">]"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Day0: [Metabolic only: _h(5, 2841), _p(5, 627)], [Original: _h(5, 45368), _p(5, 1931)]
+Day1: [Metabolic only: _h(5, 2841), _p(5, 627)], [Original: _h(5, 45368), _p(5, 1931)]
+Day3: [Metabolic only: _h(5, 2841), _p(5, 627)], [Original: _h(5, 45368), _p(5, 1931)]
+Day7: [Metabolic only: _h(5, 2841), _p(5, 627)], [Original: _h(5, 45368), _p(5, 1931)]
+Day14: [Metabolic only: _h(3, 2841), _p(3, 627)], [Original: _h(3, 45368), _p(3, 1931)]</code></pre>
+</div>
+</div>
+<p>Print example.</p>
+<div id="7e663c4a" class="cell" data-execution_count="20">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>h_metabolic_expr[<span class="st">"Day3"</span>][h_metabolic_expr[<span class="st">"Day3"</span>].columns[:<span class="dv">5</span>]]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="20">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">EnsemblGeneID</th>
+<th data-quarto-table-cell-role="th">ENSG00000000419</th>
+<th data-quarto-table-cell-role="th">ENSG00000001036</th>
+<th data-quarto-table-cell-role="th">ENSG00000001084</th>
+<th data-quarto-table-cell-role="th">ENSG00000001630</th>
+<th data-quarto-table-cell-role="th">ENSG00000002549</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">H1_D3</th>
+<td>10.564070</td>
+<td>5.690585</td>
+<td>4.285135</td>
+<td>11.874846</td>
+<td>9.776613</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">H2_D3</th>
+<td>22.344465</td>
+<td>4.401556</td>
+<td>11.387129</td>
+<td>20.632337</td>
+<td>17.253342</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">H3_D3</th>
+<td>18.967802</td>
+<td>9.511107</td>
+<td>8.481001</td>
+<td>13.784155</td>
+<td>13.870108</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">H4_D3</th>
+<td>20.145845</td>
+<td>8.851594</td>
+<td>7.882555</td>
+<td>19.803725</td>
+<td>17.134503</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">H5_D3</th>
+<td>19.701223</td>
+<td>10.891687</td>
+<td>9.208868</td>
+<td>20.546150</td>
+<td>36.687349</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="3cd05baf" class="cell" data-execution_count="21">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>p_metabolic_expr[<span class="st">"Day3"</span>][p_metabolic_expr[<span class="st">"Day3"</span>].columns[:<span class="dv">5</span>]]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="21">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">LocusTag19</th>
+<th data-quarto-table-cell-role="th">C645_RS00940</th>
+<th data-quarto-table-cell-role="th">C645_RS00700</th>
+<th data-quarto-table-cell-role="th">C645_RS00705</th>
+<th data-quarto-table-cell-role="th">C645_RS01915</th>
+<th data-quarto-table-cell-role="th">C645_RS05160</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">N1_D3</th>
+<td>467.359168</td>
+<td>224.659823</td>
+<td>335.724654</td>
+<td>922.608459</td>
+<td>164.876346</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">N2_D3</th>
+<td>271.285906</td>
+<td>234.886647</td>
+<td>348.242784</td>
+<td>1051.610620</td>
+<td>25.626805</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">N3_D3</th>
+<td>467.922146</td>
+<td>212.758734</td>
+<td>422.653102</td>
+<td>1056.945986</td>
+<td>267.773762</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">N4_D3</th>
+<td>451.520209</td>
+<td>271.560126</td>
+<td>359.950742</td>
+<td>940.518380</td>
+<td>179.391368</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">N5_D3</th>
+<td>416.739846</td>
+<td>224.135744</td>
+<td>292.197907</td>
+<td>997.566477</td>
+<td>176.679069</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>Matrices summary overview.</p>
+<div id="ab860316" class="cell" data-execution_count="22">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>h_metabolic_expr[<span class="st">"Day0"</span>].T.describe()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="22">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">H1_D0</th>
+<th data-quarto-table-cell-role="th">H2_D0</th>
+<th data-quarto-table-cell-role="th">H3_D0</th>
+<th data-quarto-table-cell-role="th">H4_D0</th>
+<th data-quarto-table-cell-role="th">H5_D0</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">count</th>
+<td>2841.000000</td>
+<td>2841.000000</td>
+<td>2841.000000</td>
+<td>2841.000000</td>
+<td>2841.000000</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">mean</th>
+<td>8.432346</td>
+<td>9.607971</td>
+<td>11.992004</td>
+<td>11.450861</td>
+<td>10.197614</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">std</th>
+<td>78.678554</td>
+<td>76.872698</td>
+<td>112.898128</td>
+<td>114.807432</td>
+<td>63.375101</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">min</th>
+<td>0.000000</td>
+<td>0.000000</td>
+<td>0.000000</td>
+<td>0.000000</td>
+<td>0.000000</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">25%</th>
+<td>0.234673</td>
+<td>0.278936</td>
+<td>0.332787</td>
+<td>0.374040</td>
+<td>0.276496</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">50%</th>
+<td>1.752269</td>
+<td>2.254961</td>
+<td>2.819295</td>
+<td>2.645080</td>
+<td>2.582451</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">75%</th>
+<td>4.834105</td>
+<td>6.449693</td>
+<td>7.843821</td>
+<td>7.403095</td>
+<td>7.504693</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">max</th>
+<td>3108.541300</td>
+<td>3505.883098</td>
+<td>5327.509662</td>
+<td>5088.379646</td>
+<td>2503.434523</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="a51704cc" class="cell" data-execution_count="23">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>p_metabolic_expr[<span class="st">"Day0"</span>].T.describe()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="23">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">N1_D0</th>
+<th data-quarto-table-cell-role="th">N2_D0</th>
+<th data-quarto-table-cell-role="th">N3_D0</th>
+<th data-quarto-table-cell-role="th">N4_D0</th>
+<th data-quarto-table-cell-role="th">N5_D0</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">count</th>
+<td>627.000000</td>
+<td>627.000000</td>
+<td>627.000000</td>
+<td>627.000000</td>
+<td>627.000000</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">mean</th>
+<td>545.088225</td>
+<td>523.167641</td>
+<td>536.989715</td>
+<td>556.088396</td>
+<td>654.256549</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">std</th>
+<td>1040.909141</td>
+<td>988.382944</td>
+<td>1032.444011</td>
+<td>1153.276246</td>
+<td>1568.392382</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">min</th>
+<td>2.149362</td>
+<td>2.287200</td>
+<td>0.000000</td>
+<td>1.412247</td>
+<td>2.486528</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">25%</th>
+<td>105.110393</td>
+<td>92.865768</td>
+<td>91.253104</td>
+<td>95.569236</td>
+<td>123.593581</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">50%</th>
+<td>232.938794</td>
+<td>219.839302</td>
+<td>219.197203</td>
+<td>216.167937</td>
+<td>258.997283</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">75%</th>
+<td>517.542454</td>
+<td>492.140231</td>
+<td>509.905649</td>
+<td>500.533124</td>
+<td>574.995024</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">max</th>
+<td>12063.010390</td>
+<td>8976.631220</td>
+<td>10166.854680</td>
+<td>14549.592380</td>
+<td>24783.354850</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p><em>For the human dataset, metabolic genes show a higher overall mean expression than all genes (8.43-11.99 vs 6.57-9.42). In contrast, NTHi shows slightly lower mean expression for metabolic genes compared to all genes (523.17-654.26 vs 609.93-691.20). In both datasets, metabolic genes also exhibit lower variability, with smaller standard deviations (human: 63.37-114.81 vs 374.14-676.75; pathogen: 988.38-1568.39 vs 2245.33-4799.60).</em></p>
+<section id="visualise-the-data" class="level3">
+<h3 class="anchored" data-anchor-id="visualise-the-data">Visualise the data</h3>
+<div id="82370ddd" class="cell" data-execution_count="56">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">2</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">12</span>, <span class="dv">8</span>))</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a><span class="co"># ---- 1. metabolic raw ----</span></span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>_data <span class="op">=</span> h_metabolic_expr[<span class="st">"Day0"</span>].values.flatten()</span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>, <span class="dv">0</span>].hist(_data, bins<span class="op">=</span><span class="dv">50</span>, alpha<span class="op">=</span><span class="fl">0.7</span>)</span>
+<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-7"><a href="#cb29-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> q <span class="kw">in</span> [<span class="fl">0.25</span>, <span class="fl">0.5</span>, <span class="fl">0.75</span>, <span class="fl">0.9</span>]:</span>
+<span id="cb29-8"><a href="#cb29-8" aria-hidden="true" tabindex="-1"></a>    val <span class="op">=</span> np.quantile(_data, q)</span>
+<span id="cb29-9"><a href="#cb29-9" aria-hidden="true" tabindex="-1"></a>    axes[<span class="dv">0</span>, <span class="dv">0</span>].axvline(val, linestyle<span class="op">=</span><span class="st">'--'</span>)</span>
+<span id="cb29-10"><a href="#cb29-10" aria-hidden="true" tabindex="-1"></a>    axes[<span class="dv">0</span>, <span class="dv">0</span>].text(val, axes[<span class="dv">0</span>, <span class="dv">0</span>].get_ylim()[<span class="dv">1</span>]<span class="op">*</span><span class="fl">0.9</span>, <span class="ss">f'</span><span class="sc">{</span>q<span class="sc">}</span><span class="ss">'</span>, rotation<span class="op">=</span><span class="dv">90</span>)</span>
+<span id="cb29-11"><a href="#cb29-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-12"><a href="#cb29-12" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>, <span class="dv">0</span>].set_title(<span class="st">"Metabolic (raw)"</span>)</span>
+<span id="cb29-13"><a href="#cb29-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-14"><a href="#cb29-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-15"><a href="#cb29-15" aria-hidden="true" tabindex="-1"></a><span class="co"># ---- 2. metabolic log ----</span></span>
+<span id="cb29-16"><a href="#cb29-16" aria-hidden="true" tabindex="-1"></a>_log_data <span class="op">=</span> np.log1p(_data)</span>
+<span id="cb29-17"><a href="#cb29-17" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>, <span class="dv">1</span>].hist(_log_data, bins<span class="op">=</span><span class="dv">50</span>, alpha<span class="op">=</span><span class="fl">0.7</span>)</span>
+<span id="cb29-18"><a href="#cb29-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-19"><a href="#cb29-19" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> q <span class="kw">in</span> [<span class="fl">0.25</span>, <span class="fl">0.5</span>, <span class="fl">0.75</span>, <span class="fl">0.9</span>]:</span>
+<span id="cb29-20"><a href="#cb29-20" aria-hidden="true" tabindex="-1"></a>    val <span class="op">=</span> np.quantile(_log_data, q)</span>
+<span id="cb29-21"><a href="#cb29-21" aria-hidden="true" tabindex="-1"></a>    axes[<span class="dv">0</span>, <span class="dv">1</span>].axvline(val, linestyle<span class="op">=</span><span class="st">'--'</span>)</span>
+<span id="cb29-22"><a href="#cb29-22" aria-hidden="true" tabindex="-1"></a>    axes[<span class="dv">0</span>, <span class="dv">1</span>].text(val, axes[<span class="dv">0</span>, <span class="dv">1</span>].get_ylim()[<span class="dv">1</span>]<span class="op">*</span><span class="fl">0.9</span>, <span class="ss">f'</span><span class="sc">{</span>q<span class="sc">}</span><span class="ss">'</span>, rotation<span class="op">=</span><span class="dv">90</span>)</span>
+<span id="cb29-23"><a href="#cb29-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-24"><a href="#cb29-24" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>, <span class="dv">1</span>].set_title(<span class="st">"Metabolic (log1p)"</span>)</span>
+<span id="cb29-25"><a href="#cb29-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-26"><a href="#cb29-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-27"><a href="#cb29-27" aria-hidden="true" tabindex="-1"></a><span class="co"># ---- 3. all genes raw ----</span></span>
+<span id="cb29-28"><a href="#cb29-28" aria-hidden="true" tabindex="-1"></a>_data2 <span class="op">=</span> h_stratified_expr[<span class="st">"Day0"</span>].values.flatten()</span>
+<span id="cb29-29"><a href="#cb29-29" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>, <span class="dv">0</span>].hist(_data2, bins<span class="op">=</span><span class="dv">50</span>, alpha<span class="op">=</span><span class="fl">0.7</span>)</span>
+<span id="cb29-30"><a href="#cb29-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-31"><a href="#cb29-31" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> q <span class="kw">in</span> [<span class="fl">0.25</span>, <span class="fl">0.5</span>, <span class="fl">0.75</span>, <span class="fl">0.9</span>]:</span>
+<span id="cb29-32"><a href="#cb29-32" aria-hidden="true" tabindex="-1"></a>    val <span class="op">=</span> np.quantile(_data2, q)</span>
+<span id="cb29-33"><a href="#cb29-33" aria-hidden="true" tabindex="-1"></a>    axes[<span class="dv">1</span>, <span class="dv">0</span>].axvline(val, linestyle<span class="op">=</span><span class="st">'--'</span>)</span>
+<span id="cb29-34"><a href="#cb29-34" aria-hidden="true" tabindex="-1"></a>    axes[<span class="dv">1</span>, <span class="dv">0</span>].text(val, axes[<span class="dv">1</span>, <span class="dv">0</span>].get_ylim()[<span class="dv">1</span>]<span class="op">*</span><span class="fl">0.9</span>, <span class="ss">f'</span><span class="sc">{</span>q<span class="sc">}</span><span class="ss">'</span>, rotation<span class="op">=</span><span class="dv">90</span>)</span>
+<span id="cb29-35"><a href="#cb29-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-36"><a href="#cb29-36" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>, <span class="dv">0</span>].set_title(<span class="st">"All genes (raw)"</span>)</span>
+<span id="cb29-37"><a href="#cb29-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-38"><a href="#cb29-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-39"><a href="#cb29-39" aria-hidden="true" tabindex="-1"></a><span class="co"># ---- 4. all genes log ----</span></span>
+<span id="cb29-40"><a href="#cb29-40" aria-hidden="true" tabindex="-1"></a>_log_data2 <span class="op">=</span> np.log1p(_data2)</span>
+<span id="cb29-41"><a href="#cb29-41" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>, <span class="dv">1</span>].hist(_log_data2, bins<span class="op">=</span><span class="dv">50</span>, alpha<span class="op">=</span><span class="fl">0.7</span>)</span>
+<span id="cb29-42"><a href="#cb29-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-43"><a href="#cb29-43" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> q <span class="kw">in</span> [<span class="fl">0.25</span>, <span class="fl">0.5</span>, <span class="fl">0.75</span>, <span class="fl">0.9</span>]:</span>
+<span id="cb29-44"><a href="#cb29-44" aria-hidden="true" tabindex="-1"></a>    val <span class="op">=</span> np.quantile(_log_data2, q)</span>
+<span id="cb29-45"><a href="#cb29-45" aria-hidden="true" tabindex="-1"></a>    axes[<span class="dv">1</span>, <span class="dv">1</span>].axvline(val, linestyle<span class="op">=</span><span class="st">'--'</span>)</span>
+<span id="cb29-46"><a href="#cb29-46" aria-hidden="true" tabindex="-1"></a>    axes[<span class="dv">1</span>, <span class="dv">1</span>].text(val, axes[<span class="dv">1</span>, <span class="dv">1</span>].get_ylim()[<span class="dv">1</span>]<span class="op">*</span><span class="fl">0.9</span>, <span class="ss">f'</span><span class="sc">{</span>q<span class="sc">}</span><span class="ss">'</span>, rotation<span class="op">=</span><span class="dv">90</span>)</span>
+<span id="cb29-47"><a href="#cb29-47" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-48"><a href="#cb29-48" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>, <span class="dv">1</span>].set_title(<span class="st">"All genes (log1p)"</span>)</span>
+<span id="cb29-49"><a href="#cb29-49" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-50"><a href="#cb29-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-51"><a href="#cb29-51" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb29-52"><a href="#cb29-52" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="07_data_exploration_files/figure-html/cell-25-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><em>The raw expression distributions are highly right-skewed, with the majority of genes exhibiting low expression levels and a small subset showing high expression. Log-transformation (log1p) stabilizes the variance and produces a more symmetric distribution, enabling meaningful comparison across samples.</em></p>
+<div id="342b36a4" class="cell" data-execution_count="55">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">2</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">12</span>, <span class="dv">8</span>))</span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>_days <span class="op">=</span> <span class="bu">list</span>(h_metabolic_expr.keys())[<span class="dv">1</span>:]  <span class="co"># Day1, Day3, Day7, Day14</span></span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> _ax, _day <span class="kw">in</span> <span class="bu">zip</span>(axes.flatten(), _days):</span>
+<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a>    _data <span class="op">=</span> h_metabolic_expr[_day].values.flatten()</span>
+<span id="cb30-7"><a href="#cb30-7" aria-hidden="true" tabindex="-1"></a>    _data <span class="op">=</span> np.log1p(_data)</span>
+<span id="cb30-8"><a href="#cb30-8" aria-hidden="true" tabindex="-1"></a>    _data <span class="op">=</span> _data[<span class="op">~</span>np.isnan(_data)]</span>
+<span id="cb30-9"><a href="#cb30-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-10"><a href="#cb30-10" aria-hidden="true" tabindex="-1"></a>    _ax.hist(_data, bins<span class="op">=</span><span class="dv">50</span>, alpha<span class="op">=</span><span class="fl">0.7</span>)</span>
+<span id="cb30-11"><a href="#cb30-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-12"><a href="#cb30-12" aria-hidden="true" tabindex="-1"></a>    <span class="co"># ---- quantile lines ----</span></span>
+<span id="cb30-13"><a href="#cb30-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> q <span class="kw">in</span> [<span class="fl">0.25</span>, <span class="fl">0.5</span>, <span class="fl">0.75</span>, <span class="fl">0.9</span>]:</span>
+<span id="cb30-14"><a href="#cb30-14" aria-hidden="true" tabindex="-1"></a>        val <span class="op">=</span> np.quantile(_data, q)</span>
+<span id="cb30-15"><a href="#cb30-15" aria-hidden="true" tabindex="-1"></a>        _ax.axvline(val, linestyle<span class="op">=</span><span class="st">'--'</span>)</span>
+<span id="cb30-16"><a href="#cb30-16" aria-hidden="true" tabindex="-1"></a>        _ax.text(val, _ax.get_ylim()[<span class="dv">1</span>]<span class="op">*</span><span class="fl">0.9</span>, <span class="ss">f'</span><span class="sc">{</span>q<span class="sc">}</span><span class="ss">'</span>, rotation<span class="op">=</span><span class="dv">90</span>)</span>
+<span id="cb30-17"><a href="#cb30-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-18"><a href="#cb30-18" aria-hidden="true" tabindex="-1"></a>    _ax.set_title(<span class="ss">f"</span><span class="sc">{</span>_day<span class="sc">}</span><span class="ss"> (log1p)"</span>)</span>
+<span id="cb30-19"><a href="#cb30-19" aria-hidden="true" tabindex="-1"></a>    _ax.set_xlabel(<span class="st">"log1p(Expression)"</span>)</span>
+<span id="cb30-20"><a href="#cb30-20" aria-hidden="true" tabindex="-1"></a>    _ax.set_ylabel(<span class="st">"Frequency"</span>)</span>
+<span id="cb30-21"><a href="#cb30-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-22"><a href="#cb30-22" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb30-23"><a href="#cb30-23" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="07_data_exploration_files/figure-html/cell-26-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><em>The global expression profiles show similar distributional shapes across time points after log-transformation, suggesting that a common threshold can be used consistently across samples.</em></p>
+<div id="7e73af5c" class="cell" data-execution_count="59">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>_days <span class="op">=</span> h_metabolic_expr.keys()</span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">12</span>, <span class="dv">4</span>))</span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a><span class="co"># ---- LEFT: log1p HIST overlay ----</span></span>
+<span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> _day <span class="kw">in</span> _days:</span>
+<span id="cb31-7"><a href="#cb31-7" aria-hidden="true" tabindex="-1"></a>    _data <span class="op">=</span> h_metabolic_expr[_day].values.flatten()</span>
+<span id="cb31-8"><a href="#cb31-8" aria-hidden="true" tabindex="-1"></a>    _data <span class="op">=</span> np.log1p(_data)</span>
+<span id="cb31-9"><a href="#cb31-9" aria-hidden="true" tabindex="-1"></a>    _data <span class="op">=</span> _data[<span class="op">~</span>np.isnan(_data)]</span>
+<span id="cb31-10"><a href="#cb31-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-11"><a href="#cb31-11" aria-hidden="true" tabindex="-1"></a>    axes[<span class="dv">0</span>].hist(_data, bins<span class="op">=</span><span class="dv">50</span>, alpha<span class="op">=</span><span class="fl">0.3</span>, label<span class="op">=</span>_day)</span>
+<span id="cb31-12"><a href="#cb31-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-13"><a href="#cb31-13" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].set_title(<span class="st">"Metabolic (log1p histogram overlay)"</span>)</span>
+<span id="cb31-14"><a href="#cb31-14" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].set_xlabel(<span class="st">"log1p(Expression)"</span>)</span>
+<span id="cb31-15"><a href="#cb31-15" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].set_ylabel(<span class="st">"Frequency"</span>)</span>
+<span id="cb31-16"><a href="#cb31-16" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].legend()</span>
+<span id="cb31-17"><a href="#cb31-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-18"><a href="#cb31-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-19"><a href="#cb31-19" aria-hidden="true" tabindex="-1"></a><span class="co"># ---- RIGHT: log1p KDE ----</span></span>
+<span id="cb31-20"><a href="#cb31-20" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> _day <span class="kw">in</span> _days:</span>
+<span id="cb31-21"><a href="#cb31-21" aria-hidden="true" tabindex="-1"></a>    _data <span class="op">=</span> h_metabolic_expr[_day].values.flatten()</span>
+<span id="cb31-22"><a href="#cb31-22" aria-hidden="true" tabindex="-1"></a>    _data <span class="op">=</span> np.log1p(_data)</span>
+<span id="cb31-23"><a href="#cb31-23" aria-hidden="true" tabindex="-1"></a>    _data <span class="op">=</span> _data[<span class="op">~</span>np.isnan(_data)]</span>
+<span id="cb31-24"><a href="#cb31-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-25"><a href="#cb31-25" aria-hidden="true" tabindex="-1"></a>    _kde <span class="op">=</span> gaussian_kde(_data)</span>
+<span id="cb31-26"><a href="#cb31-26" aria-hidden="true" tabindex="-1"></a>    _x_vals <span class="op">=</span> np.linspace(<span class="dv">0</span>, np.percentile(_data, <span class="dv">99</span>), <span class="dv">500</span>)</span>
+<span id="cb31-27"><a href="#cb31-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-28"><a href="#cb31-28" aria-hidden="true" tabindex="-1"></a>    axes[<span class="dv">1</span>].plot(_x_vals, _kde(_x_vals), label<span class="op">=</span>_day)</span>
+<span id="cb31-29"><a href="#cb31-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-30"><a href="#cb31-30" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].set_title(<span class="st">"Metabolic (log1p KDE)"</span>)</span>
+<span id="cb31-31"><a href="#cb31-31" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].set_xlabel(<span class="st">"log1p(Expression)"</span>)</span>
+<span id="cb31-32"><a href="#cb31-32" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].set_ylabel(<span class="st">"Density"</span>)</span>
+<span id="cb31-33"><a href="#cb31-33" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].legend()</span>
+<span id="cb31-34"><a href="#cb31-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-35"><a href="#cb31-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-36"><a href="#cb31-36" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb31-37"><a href="#cb31-37" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="07_data_exploration_files/figure-html/cell-27-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><em>Across time points (Day0–Day14), the overall distribution of metabolic gene expression remains largely consistent, with only minor shifts in density, suggesting that global transcriptional activity is relatively stable, while changes may occur at the level of specific pathways or genes.</em></p>
+<p><em>Note that Day14 have lower frequency overall due to only have 3 samples (Donor1 to 3).</em></p>
+</section>
+<section id="expression-datasets" class="level3">
+<h3 class="anchored" data-anchor-id="expression-datasets">Expression datasets</h3>
+<p>Remember the expression datasets from above.</p>
+<div id="a02faa39" class="cell" data-execution_count="26">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>h_stratified_expr</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="d5ee0057" class="cell" data-execution_count="27">
+<div class="cell-output cell-output-display">
+
+<div class="log-box">{'Day0': EnsemblGeneID  ENSG00000278267  ENSG00000243485  ENSG00000284332  \
+H1_D0                      0.0         0.000000              0.0   
+H2_D0                      0.0         0.000000              0.0   
+H3_D0                      0.0         0.013845              0.0   
+H4_D0                      0.0         0.000000              0.0   
+H5_D0                      0.0         0.000000              0.0   
+
+EnsemblGeneID  ENSG00000237613  ENSG00000186092  ENSG00000238009  \
+H1_D0                      0.0         0.000000         0.062224   
+H2_D0                      0.0         0.086473         0.551165   
+H3_D0                      0.0         0.000000         0.136576   
+H4_D0                      0.0         0.000000         0.143702   
+H5_D0                      0.0         0.000000         0.087029   
+
+EnsemblGeneID  ENSG00000239945  ENSG00000239906  ENSG00000241860  \
+H1_D0                 0.234365         0.000000         1.783032   
+H2_D0                 0.588460         0.000000         0.926284   
+H3_D0                 0.225056         0.218818         1.295937   
+H4_D0                 0.191030         0.000000         1.214592   
+H5_D0                 0.020487         0.000000         0.929472   
+
+EnsemblGeneID  ENSG00000222623  ...  ENSG00000198886  ENSG00000210176  \
+H1_D0                      0.0  ...       590.246603              0.0   
+H2_D0                      0.0  ...       387.819716              0.0   
+H3_D0                      0.0  ...       381.467097              0.0   
+H4_D0                      0.0  ...       383.083846              0.0   
+H5_D0                      0.0  ...       297.709541              0.0   
+
+EnsemblGeneID  ENSG00000210184  ENSG00000210191  ENSG00000198786  \
+H1_D0                      0.0              0.0       424.120019   
+H2_D0                      0.0              0.0       263.509706   
+H3_D0                      0.0              0.0       260.674428   
+H4_D0                      0.0              0.0       268.142279   
+H5_D0                      0.0              0.0       165.095916   
+
+EnsemblGeneID  ENSG00000198695  ENSG00000210194  ENSG00000198727  \
+H1_D0               241.766848              0.0       644.913404   
+H2_D0               153.665007              0.0       452.601151   
+H3_D0               136.671345              0.0       455.821403   
+H4_D0               155.830455              0.0       440.033766   
+H5_D0                93.652644              0.0       449.532123   
+
+EnsemblGeneID  ENSG00000210195  ENSG00000210196  
+H1_D0                      0.0              0.0  
+H2_D0                      0.0              0.0  
+H3_D0                      0.0              0.0  
+H4_D0                      0.0              0.0  
+H5_D0                      0.0              0.0  
+
+[5 rows x 45368 columns], 'Day1': EnsemblGeneID  ENSG00000278267  ENSG00000243485  ENSG00000284332  \
+H1_D1                      0.0         0.000000              0.0   
+H2_D1                      0.0         0.013393              0.0   
+H3_D1                      0.0         0.000000              0.0   
+H4_D1                      0.0         0.000000              0.0   
+H5_D1                      0.0         0.000000              0.0   
+
+EnsemblGeneID  ENSG00000237613  ENSG00000186092  ENSG00000238009  \
+H1_D1                 0.000000         0.000000         0.206334   
+H2_D1                 0.000000         0.031339         0.392690   
+H3_D1                 0.010914         0.000000         0.092839   
+H4_D1                 0.012146         0.000000         0.170866   
+H5_D1                 0.000000         0.000000         0.117749   
+
+EnsemblGeneID  ENSG00000239945  ENSG00000239906  ENSG00000241860  \
+H1_D1                 0.000000              0.0         2.782239   
+H2_D1                 0.362854              0.0         1.197574   
+H3_D1                 0.262259              0.0         2.136759   
+H4_D1                 0.101025              0.0         1.433762   
+H5_D1                 0.000000              0.0         2.151398   
+
+EnsemblGeneID  ENSG00000222623  ...  ENSG00000198886  ENSG00000210176  \
+H1_D1                      0.0  ...       421.941039              0.0   
+H2_D1                      0.0  ...       347.724930              0.0   
+H3_D1                      0.0  ...       295.587670              0.0   
+H4_D1                      0.0  ...       320.107143              0.0   
+H5_D1                      0.0  ...       449.251640              0.0   
+
+EnsemblGeneID  ENSG00000210184  ENSG00000210191  ENSG00000198786  \
+H1_D1                      0.0              0.0       268.938505   
+H2_D1                      0.0              0.0       233.604481   
+H3_D1                      0.0              0.0       173.267964   
+H4_D1                      0.0              0.0       209.396743   
+H5_D1                      0.0              0.0       283.256437   
+
+EnsemblGeneID  ENSG00000198695  ENSG00000210194  ENSG00000198727  \
+H1_D1               156.656181          0.00000       575.510554   
+H2_D1               139.609201          0.19818       405.869871   
+H3_D1               103.699721          0.00000       365.345482   
+H4_D1               121.689146          0.00000       532.695493   
+H5_D1               172.819541          0.00000       596.207010   
+
+EnsemblGeneID  ENSG00000210195  ENSG00000210196  
+H1_D1                      0.0              0.0  
+H2_D1                      0.0              0.0  
+H3_D1                      0.0              0.0  
+H4_D1                      0.0              0.0  
+H5_D1                      0.0              0.0  
+
+[5 rows x 45368 columns], 'Day3': EnsemblGeneID  ENSG00000278267  ENSG00000243485  ENSG00000284332  \
+H1_D3                      0.0         0.000000              0.0   
+H2_D3                      0.0         0.013443              0.0   
+H3_D3                      0.0         0.000000              0.0   
+H4_D3                      0.0         0.000000              0.0   
+H5_D3                      0.0         0.000000              0.0   
+
+EnsemblGeneID  ENSG00000237613  ENSG00000186092  ENSG00000238009  \
+H1_D3                      0.0         0.000000         0.121066   
+H2_D3                      0.0         0.073396         0.401512   
+H3_D3                      0.0         0.000000         0.222535   
+H4_D3                      0.0         0.000000         0.068455   
+H5_D3                      0.0         0.000000         0.086296   
+
+EnsemblGeneID  ENSG00000239945  ENSG00000239906  ENSG00000241860  \
+H1_D3                 0.000000              0.0         1.621198   
+H2_D3                 0.551500              0.0         1.054937   
+H3_D3                 0.314315              0.0         2.252754   
+H4_D3                 0.090242              0.0         1.309228   
+H5_D3                 0.055404              0.0         1.475275   
+
+EnsemblGeneID  ENSG00000222623  ...  ENSG00000198886  ENSG00000210176  \
+H1_D3                      0.0  ...       661.545226              0.0   
+H2_D3                      0.0  ...       354.770246              0.0   
+H3_D3                      0.0  ...       914.072643              0.0   
+H4_D3                      0.0  ...       758.575776              0.0   
+H5_D3                      0.0  ...       344.916692              0.0   
+
+EnsemblGeneID  ENSG00000210184  ENSG00000210191  ENSG00000198786  \
+H1_D3                      0.0              0.0       458.318504   
+H2_D3                      0.0              0.0       223.683858   
+H3_D3                      0.0              0.0       613.441300   
+H4_D3                      0.0              0.0       454.759658   
+H5_D3                      0.0              0.0       201.817751   
+
+EnsemblGeneID  ENSG00000198695  ENSG00000210194  ENSG00000198727  \
+H1_D3               277.929191              0.0       917.850438   
+H2_D3               139.237604              0.0       494.114681   
+H3_D3               403.731166              0.0      1092.471287   
+H4_D3               257.233362              0.0      1178.507198   
+H5_D3               125.331166              0.0       726.585022   
+
+EnsemblGeneID  ENSG00000210195  ENSG00000210196  
+H1_D3                      0.0              0.0  
+H2_D3                      0.0              0.0  
+H3_D3                      0.0              0.0  
+H4_D3                      0.0              0.0  
+H5_D3                      0.0              0.0  
+
+[5 rows x 45368 columns], 'Day7': EnsemblGeneID  ENSG00000278267  ENSG00000243485  ENSG00000284332  \
+H1_D7                      0.0          0.00000              0.0   
+H2_D7                      0.0          0.01204              0.0   
+H3_D7                      0.0          0.00000              0.0   
+H4_D7                      0.0          0.00000              0.0   
+H5_D7                      0.0          0.00000              0.0   
+
+EnsemblGeneID  ENSG00000237613  ENSG00000186092  ENSG00000238009  \
+H1_D7                      0.0         0.000000         0.158309   
+H2_D7                      0.0         0.042259         0.494874   
+H3_D7                      0.0         0.018452         0.190151   
+H4_D7                      0.0         0.006416         0.063113   
+H5_D7                      0.0         0.000000         0.088196   
+
+EnsemblGeneID  ENSG00000239945  ENSG00000239906  ENSG00000241860  \
+H1_D7                 0.043278              0.0         2.305777   
+H2_D7                 0.773535              0.0         0.824499   
+H3_D7                 0.195328              0.0         2.015193   
+H4_D7                 0.318370              0.0         1.588835   
+H5_D7                 0.000000              0.0         2.011878   
+
+EnsemblGeneID  ENSG00000222623  ...  ENSG00000198886  ENSG00000210176  \
+H1_D7                      0.0  ...       706.579180              0.0   
+H2_D7                      0.0  ...       263.391641              0.0   
+H3_D7                      0.0  ...       811.382006              0.0   
+H4_D7                      0.0  ...      1258.437294              0.0   
+H5_D7                      0.0  ...       700.178243              0.0   
+
+EnsemblGeneID  ENSG00000210184  ENSG00000210191  ENSG00000198786  \
+H1_D7                      0.0              0.0       428.564145   
+H2_D7                      0.0              0.0       156.948765   
+H3_D7                      0.0              0.0       490.642519   
+H4_D7                      0.0              0.0       724.272838   
+H5_D7                      0.0              0.0       414.603249   
+
+EnsemblGeneID  ENSG00000198695  ENSG00000210194  ENSG00000198727  \
+H1_D7               273.418896              0.0      1131.222233   
+H2_D7                91.363884              0.0       482.420371   
+H3_D7               303.614086              0.0      1276.222470   
+H4_D7               460.339386              0.0      1830.630300   
+H5_D7               257.783877              0.0      1142.680592   
+
+EnsemblGeneID  ENSG00000210195  ENSG00000210196  
+H1_D7                      0.0              0.0  
+H2_D7                      0.0              0.0  
+H3_D7                      0.0              0.0  
+H4_D7                      0.0              0.0  
+H5_D7                      0.0              0.0  
+
+[5 rows x 45368 columns], 'Day14': EnsemblGeneID  ENSG00000278267  ENSG00000243485  ENSG00000284332  \
+H1_D14                     0.0              0.0              0.0   
+H2_D14                     0.0              0.0              0.0   
+H3_D14                     0.0              0.0              0.0   
+
+EnsemblGeneID  ENSG00000237613  ENSG00000186092  ENSG00000238009  \
+H1_D14                     0.0         0.000000         0.112460   
+H2_D14                     0.0         0.066598         0.493931   
+H3_D14                     0.0         0.000000         0.050381   
+
+EnsemblGeneID  ENSG00000239945  ENSG00000239906  ENSG00000241860  \
+H1_D14                0.000000              0.0         2.161937   
+H2_D14                0.249684              0.0         0.814983   
+H3_D14                0.124530              0.0         2.368541   
+
+EnsemblGeneID  ENSG00000222623  ...  ENSG00000198886  ENSG00000210176  \
+H1_D14                     0.0  ...      1195.114027              0.0   
+H2_D14                     0.0  ...       369.581799              0.0   
+H3_D14                     0.0  ...      1280.324296              0.0   
+
+EnsemblGeneID  ENSG00000210184  ENSG00000210191  ENSG00000198786  \
+H1_D14                     0.0              0.0       765.004296   
+H2_D14                     0.0              0.0       227.413081   
+H3_D14                     0.0              0.0       771.094807   
+
+EnsemblGeneID  ENSG00000198695  ENSG00000210194  ENSG00000198727  \
+H1_D14              406.131322              0.0      1747.975101   
+H2_D14              129.150017              0.0       825.648928   
+H3_D14              467.333531              0.0      1701.716794   
+
+EnsemblGeneID  ENSG00000210195  ENSG00000210196  
+H1_D14                     0.0              0.0  
+H2_D14                     0.0              0.0  
+H3_D14                     0.0              0.0  
+
+[3 rows x 45368 columns]}</div>
+</div>
+</div>
+<div id="fe5d50be" class="cell" data-execution_count="28">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>p_stratified_expr</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="ca9364c5" class="cell" data-execution_count="29">
+<div class="cell-output cell-output-display">
+
+<div class="log-box">{'Day0': LocusTag19  C645_RS00005  C645_RS00010  C645_RS00015  C645_RS00020  \
+N1_D0        5787.316744    397.040384    138.496265    247.883814   
+N2_D0        4987.737513    457.462581    128.004934    255.915551   
+N3_D0        5145.706005    424.408611    139.049855    270.039079   
+N4_D0        4362.584598    239.131971    120.537696    206.206281   
+N5_D0        4320.256496     98.468350    168.329910    350.732798   
+
+LocusTag19  C645_RS00025  C645_RS00035  C645_RS00040  C645_RS00045  \
+N1_D0         104.057663    847.210598    721.508017    553.078450   
+N2_D0         110.384832    770.433001    725.933913    510.074321   
+N3_D0          91.953715    781.763445    703.092427    514.557060   
+N4_D0          79.161394   1238.396492    943.453172    703.547172   
+N5_D0         147.278614    799.679734    542.797944    346.792629   
+
+LocusTag19  C645_RS00050  C645_RS00055  ...  NaN  NaN  NaN  NaN  C645_RS09865  \
+N1_D0         126.611360     54.353022  ...  0.0  0.0  0.0  0.0   3278.114312   
+N2_D0         106.154767     51.672050  ...  0.0  0.0  0.0  0.0   3229.598321   
+N3_D0         106.808353     68.248358  ...  0.0  0.0  0.0  0.0   3524.340114   
+N4_D0         163.960476     57.902126  ...  0.0  0.0  0.0  0.0   6181.582475   
+N5_D0          94.377279     65.017633  ...  0.0  0.0  0.0  0.0   4205.340507   
+
+LocusTag19  C645_RS09870  C645_RS09875  C645_RS09880  C645_RS09885  \
+N1_D0          26.981124    123.678117    450.327370   1088.510866   
+N2_D0          26.743298    138.500839    479.251139   1084.209921   
+N3_D0          22.773914    117.669254    461.037875    916.343660   
+N4_D0          30.237777    125.899580    512.988198    996.371978   
+N5_D0          47.858757    119.098064    432.192957    707.047035   
+
+LocusTag19  C645_RS09890  
+N1_D0         201.546374  
+N2_D0         210.433348  
+N3_D0         224.011356  
+N4_D0         184.511081  
+N5_D0         147.799701  
+
+[5 rows x 1931 columns], 'Day1': LocusTag19  C645_RS00005  C645_RS00010  C645_RS00015  C645_RS00020  \
+N1_D1        5892.734473     57.705349    147.444846    208.483842   
+N2_D1        5963.688613     63.198902    112.386465     95.347227   
+N3_D1        7773.241257     71.475792     96.862959    161.131930   
+N4_D1        4677.213939     83.360768    120.206711    116.550654   
+N5_D1        6035.828446     43.578396    110.115505    147.087712   
+
+LocusTag19  C645_RS00025  C645_RS00035  C645_RS00040  C645_RS00045  \
+N1_D1          80.063510    829.521403    650.429622    515.726467   
+N2_D1          65.441270   1375.909595   1133.200269    915.173802   
+N3_D1          42.393751    754.360504    673.459395    520.408940   
+N4_D1          70.365247    917.312547    747.111622    562.705042   
+N5_D1          46.611270   1064.389548    913.439966    644.537922   
+
+LocusTag19  C645_RS00050  C645_RS00055  ...  NaN  NaN  NaN  NaN  C645_RS09865  \
+N1_D1          79.225826    182.144775  ...  0.0  0.0  0.0  0.0   2261.082894   
+N2_D1         117.059962      0.000000  ...  0.0  0.0  0.0  0.0   2909.338422   
+N3_D1          97.264125     74.756446  ...  0.0  0.0  0.0  0.0   2220.330504   
+N4_D1         129.180181    102.411289  ...  0.0  0.0  0.0  0.0   2368.515750   
+N5_D1         132.183454     77.546243  ...  0.0  0.0  0.0  0.0   2672.794150   
+
+LocusTag19  C645_RS09870  C645_RS09875  C645_RS09880  C645_RS09885  \
+N1_D1          44.454491     88.470449    313.655174    472.016788   
+N2_D1          54.736371    110.734676    251.554386    730.638301   
+N3_D1          42.550765     76.293879    303.248006    550.021127   
+N4_D1          63.191558     95.446141    301.089190    439.793199   
+N5_D1          38.796409     76.800315    259.581477    460.402852   
+
+LocusTag19  C645_RS09890  
+N1_D1         167.870106  
+N2_D1         169.708940  
+N3_D1         152.959688  
+N4_D1         156.066965  
+N5_D1         120.877074  
+
+[5 rows x 1931 columns], 'Day3': LocusTag19  C645_RS00005  C645_RS00010  C645_RS00015  C645_RS00020  \
+N1_D3        4777.296544     50.306022    142.820644    166.172149   
+N2_D3        4911.000263     37.723668    226.743630    147.974131   
+N3_D3        4967.514164     99.580686    105.512615    219.719965   
+N4_D3        5640.018608     96.148992    148.705772    209.824097   
+N5_D3        5365.765758     47.936049    155.616680    108.018968   
+
+LocusTag19  C645_RS00025  C645_RS00035  C645_RS00040  C645_RS00045  \
+N1_D3          47.521555    918.317113    829.754699    687.024496   
+N2_D3          84.634650    958.452459    688.812486    748.538594   
+N3_D3          83.780060    981.871367    777.768635    612.205945   
+N4_D3          69.879294   1185.030830   1094.306448    885.370786   
+N5_D3          57.205617   1030.501656    901.436248    723.892806   
+
+LocusTag19  C645_RS00050  C645_RS00055  ...  NaN  NaN  NaN  NaN  C645_RS09865  \
+N1_D3         102.715045    164.264560  ...  0.0  0.0  0.0  0.0   2937.239543   
+N2_D3         227.089012     93.616287  ...  0.0  0.0  0.0  0.0   2473.724602   
+N3_D3         149.864002    102.967784  ...  0.0  0.0  0.0  0.0   2727.433299   
+N4_D3         168.476382    145.628367  ...  0.0  0.0  0.0  0.0   2873.139758   
+N5_D3         126.886968    126.552835  ...  0.0  0.0  0.0  0.0   2920.355746   
+
+LocusTag19  C645_RS09870  C645_RS09875  C645_RS09880  C645_RS09885  \
+N1_D3          45.710163    112.886519    306.735912    331.605236   
+N2_D3          50.968867    118.976318    357.866514    566.957062   
+N3_D3          60.731924    167.211372    345.307210    524.383685   
+N4_D3          56.415433    137.028997    407.008642    555.074414   
+N5_D3          52.824091     82.204637    352.714419    445.921000   
+
+LocusTag19  C645_RS09890  
+N1_D3         115.535361  
+N2_D3          87.793264  
+N3_D3         138.809441  
+N4_D3         149.701887  
+N5_D3         115.714099  
+
+[5 rows x 1931 columns], 'Day7': LocusTag19  C645_RS00005  C645_RS00010  C645_RS00015  C645_RS00020  \
+N1_D7        5486.422216     57.931742    140.354293    134.527222   
+N2_D7        5384.063023     66.544013     97.159319    109.904950   
+N3_D7        5319.340015     72.718250    139.740699    181.842541   
+N4_D7        4605.377296     63.997399    158.096441    210.253105   
+N5_D7        4723.744976     54.729227    160.193581    207.754650   
+
+LocusTag19  C645_RS00025  C645_RS00035  C645_RS00040  C645_RS00045  \
+N1_D7          63.426493   1024.430470    916.460169    743.946341   
+N2_D7          55.003169   1074.706284    991.002635    879.086316   
+N3_D7          91.769895   1214.345313   1055.878289    750.367151   
+N4_D7          82.416462    991.486490    901.616250    659.448808   
+N5_D7          70.305656    998.813962    838.485820    711.856676   
+
+LocusTag19  C645_RS00050  C645_RS00055  ...  NaN  NaN  NaN  NaN  C645_RS09865  \
+N1_D7          96.716565    118.845983  ...  0.0  0.0  0.0  0.0   3092.941127   
+N2_D7         112.444008    101.400400  ...  0.0  0.0  0.0  0.0   2792.758147   
+N3_D7         156.860226     97.749158  ...  0.0  0.0  0.0  0.0   2771.250642   
+N4_D7         143.252425    105.114222  ...  0.0  0.0  0.0  0.0   2693.950943   
+N5_D7         106.277131    127.785598  ...  0.0  0.0  0.0  0.0   2932.880190   
+
+LocusTag19  C645_RS09870  C645_RS09875  C645_RS09880  C645_RS09885  \
+N1_D7          32.352518     96.227462    284.977496    459.079764   
+N2_D7          65.722482     93.072125    376.547870    630.049679   
+N3_D7          67.547175    122.636081    339.434352    440.885033   
+N4_D7          57.228854    138.446749    365.024894    560.304974   
+N5_D7          68.578271    109.427927    329.251829    452.274870   
+
+LocusTag19  C645_RS09890  
+N1_D7         137.519422  
+N2_D7         166.413097  
+N3_D7         126.926401  
+N4_D7         136.438169  
+N5_D7         159.212296  
+
+[5 rows x 1931 columns], 'Day14': LocusTag19  C645_RS00005  C645_RS00010  C645_RS00015  C645_RS00020  \
+N1_D14       5383.268753     54.720228    156.684334    245.523191   
+N2_D14       5992.321792     63.528656    121.356642    173.125834   
+N3_D14       4685.770810     54.381681    142.551518    203.498612   
+
+LocusTag19  C645_RS00025  C645_RS00035  C645_RS00040  C645_RS00045  \
+N1_D14         62.029720   1059.590657    860.418770    706.280167   
+N2_D14         61.512617   1083.827271    939.818175    803.810275   
+N3_D14         60.238066   1081.874613    960.889628    652.934328   
+
+LocusTag19  C645_RS00050  C645_RS00055  ...  NaN  NaN  NaN  NaN  C645_RS09865  \
+N1_D14        107.104763    150.883894  ...  0.0  0.0  0.0  0.0   3560.462846   
+N2_D14        102.652244    132.761926  ...  0.0  0.0  0.0  0.0   2955.180119   
+N3_D14        125.559151    131.755576  ...  0.0  0.0  0.0  0.0   3097.877115   
+
+LocusTag19  C645_RS09870  C645_RS09875  C645_RS09880  C645_RS09885  \
+N1_D14         45.397523    102.270582    310.138212    409.233527   
+N2_D14         53.458188     88.464111    277.976167    443.130221   
+N3_D14         51.238280    123.990730    310.438564    427.465422   
+
+LocusTag19  C645_RS09890  
+N1_D14        122.880512  
+N2_D14        147.848509  
+N3_D14        122.457037  
+
+[3 rows x 1931 columns]}</div>
+</div>
+</div>
+</section>
+<section id="output" class="level3">
+<h3 class="anchored" data-anchor-id="output">Output</h3>
+<p>Save the ready to use datasets.</p>
+<div id="6058d23a" class="cell" data-execution_count="36">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> _k <span class="kw">in</span> h_stratified_expr.keys():</span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>    _suffix <span class="op">=</span> <span class="ss">f"D</span><span class="sc">{</span>_k[<span class="dv">3</span>:]<span class="sc">}</span><span class="ss">"</span></span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>    _df <span class="op">=</span> h_stratified_expr[_k]</span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a>    _df.to_csv(</span>
+<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a>        table_path <span class="op">/</span> <span class="ss">f"host_expr/GSE230367_HOST_RPKM_</span><span class="sc">{</span>_suffix<span class="sc">}</span><span class="ss">.tsv"</span>,</span>
+<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a>        sep<span class="op">=</span><span class="st">"</span><span class="ch">\t</span><span class="st">"</span>, index_label<span class="op">=</span><span class="st">"ensembl_gene_id"</span></span>
+<span id="cb34-7"><a href="#cb34-7" aria-hidden="true" tabindex="-1"></a>    )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="4c212377" class="cell" data-execution_count="38">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> _k <span class="kw">in</span> p_stratified_expr.keys():</span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>    _suffix <span class="op">=</span> <span class="ss">f"D</span><span class="sc">{</span>_k[<span class="dv">3</span>:]<span class="sc">}</span><span class="ss">"</span></span>
+<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a>    _df <span class="op">=</span> p_stratified_expr[_k]</span>
+<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a>    _df.to_csv(</span>
+<span id="cb35-5"><a href="#cb35-5" aria-hidden="true" tabindex="-1"></a>        table_path <span class="op">/</span> <span class="ss">f"nthi_expr/GSE230367_NTHI_RPKM_</span><span class="sc">{</span>_suffix<span class="sc">}</span><span class="ss">.tsv"</span>,</span>
+<span id="cb35-6"><a href="#cb35-6" aria-hidden="true" tabindex="-1"></a>        sep<span class="op">=</span><span class="st">"</span><span class="ch">\t</span><span class="st">"</span>, index_label<span class="op">=</span><span class="st">"locus_tag"</span></span>
+<span id="cb35-7"><a href="#cb35-7" aria-hidden="true" tabindex="-1"></a>    )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Check.</p>
+<div id="6f3cbfbe" class="cell" data-execution_count="37">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>_omics_data <span class="op">=</span> pd.read_csv(table_path <span class="op">/</span> <span class="st">"host_expr/GSE230367_HOST_RPKM_D0.tsv"</span>, sep<span class="op">=</span><span class="st">"</span><span class="ch">\t</span><span class="st">"</span>, index_col<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>_omics_data</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="37">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">ENSG00000278267</th>
+<th data-quarto-table-cell-role="th">ENSG00000243485</th>
+<th data-quarto-table-cell-role="th">ENSG00000284332</th>
+<th data-quarto-table-cell-role="th">ENSG00000237613</th>
+<th data-quarto-table-cell-role="th">ENSG00000186092</th>
+<th data-quarto-table-cell-role="th">ENSG00000238009</th>
+<th data-quarto-table-cell-role="th">ENSG00000239945</th>
+<th data-quarto-table-cell-role="th">ENSG00000239906</th>
+<th data-quarto-table-cell-role="th">ENSG00000241860</th>
+<th data-quarto-table-cell-role="th">ENSG00000222623</th>
+<th data-quarto-table-cell-role="th">...</th>
+<th data-quarto-table-cell-role="th">ENSG00000198886</th>
+<th data-quarto-table-cell-role="th">ENSG00000210176</th>
+<th data-quarto-table-cell-role="th">ENSG00000210184</th>
+<th data-quarto-table-cell-role="th">ENSG00000210191</th>
+<th data-quarto-table-cell-role="th">ENSG00000198786</th>
+<th data-quarto-table-cell-role="th">ENSG00000198695</th>
+<th data-quarto-table-cell-role="th">ENSG00000210194</th>
+<th data-quarto-table-cell-role="th">ENSG00000198727</th>
+<th data-quarto-table-cell-role="th">ENSG00000210195</th>
+<th data-quarto-table-cell-role="th">ENSG00000210196</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">ensembl_gene_id</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">H1_D0</th>
+<td>0.0</td>
+<td>0.000000</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.000000</td>
+<td>0.062224</td>
+<td>0.234365</td>
+<td>0.000000</td>
+<td>1.783032</td>
+<td>0.0</td>
+<td>...</td>
+<td>590.246603</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>424.120019</td>
+<td>241.766848</td>
+<td>0.0</td>
+<td>644.913404</td>
+<td>0.0</td>
+<td>0.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">H2_D0</th>
+<td>0.0</td>
+<td>0.000000</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.086473</td>
+<td>0.551165</td>
+<td>0.588460</td>
+<td>0.000000</td>
+<td>0.926284</td>
+<td>0.0</td>
+<td>...</td>
+<td>387.819716</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>263.509706</td>
+<td>153.665007</td>
+<td>0.0</td>
+<td>452.601151</td>
+<td>0.0</td>
+<td>0.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">H3_D0</th>
+<td>0.0</td>
+<td>0.013845</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.000000</td>
+<td>0.136576</td>
+<td>0.225056</td>
+<td>0.218818</td>
+<td>1.295937</td>
+<td>0.0</td>
+<td>...</td>
+<td>381.467097</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>260.674428</td>
+<td>136.671345</td>
+<td>0.0</td>
+<td>455.821403</td>
+<td>0.0</td>
+<td>0.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">H4_D0</th>
+<td>0.0</td>
+<td>0.000000</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.000000</td>
+<td>0.143702</td>
+<td>0.191030</td>
+<td>0.000000</td>
+<td>1.214592</td>
+<td>0.0</td>
+<td>...</td>
+<td>383.083846</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>268.142279</td>
+<td>155.830455</td>
+<td>0.0</td>
+<td>440.033766</td>
+<td>0.0</td>
+<td>0.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">H5_D0</th>
+<td>0.0</td>
+<td>0.000000</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.000000</td>
+<td>0.087029</td>
+<td>0.020487</td>
+<td>0.000000</td>
+<td>0.929472</td>
+<td>0.0</td>
+<td>...</td>
+<td>297.709541</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>165.095916</td>
+<td>93.652644</td>
+<td>0.0</td>
+<td>449.532123</td>
+<td>0.0</td>
+<td>0.0</td>
+</tr>
+</tbody>
+</table>
+
+<p>5 rows × 45368 columns</p>
+</div>
+</div>
+</div>
+<div id="642dcd7f" class="cell" data-execution_count="39">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>_omics_data <span class="op">=</span> pd.read_csv(table_path <span class="op">/</span> <span class="st">"nthi_expr/GSE230367_NTHI_RPKM_D0.tsv"</span>, sep<span class="op">=</span><span class="st">"</span><span class="ch">\t</span><span class="st">"</span>, index_col<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>_omics_data</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="39">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">C645_RS00005</th>
+<th data-quarto-table-cell-role="th">C645_RS00010</th>
+<th data-quarto-table-cell-role="th">C645_RS00015</th>
+<th data-quarto-table-cell-role="th">C645_RS00020</th>
+<th data-quarto-table-cell-role="th">C645_RS00025</th>
+<th data-quarto-table-cell-role="th">C645_RS00035</th>
+<th data-quarto-table-cell-role="th">C645_RS00040</th>
+<th data-quarto-table-cell-role="th">C645_RS00045</th>
+<th data-quarto-table-cell-role="th">C645_RS00050</th>
+<th data-quarto-table-cell-role="th">C645_RS00055</th>
+<th data-quarto-table-cell-role="th">...</th>
+<th data-quarto-table-cell-role="th">Unnamed: 1922</th>
+<th data-quarto-table-cell-role="th">Unnamed: 1923</th>
+<th data-quarto-table-cell-role="th">Unnamed: 1924</th>
+<th data-quarto-table-cell-role="th">Unnamed: 1925</th>
+<th data-quarto-table-cell-role="th">C645_RS09865</th>
+<th data-quarto-table-cell-role="th">C645_RS09870</th>
+<th data-quarto-table-cell-role="th">C645_RS09875</th>
+<th data-quarto-table-cell-role="th">C645_RS09880</th>
+<th data-quarto-table-cell-role="th">C645_RS09885</th>
+<th data-quarto-table-cell-role="th">C645_RS09890</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">locus_tag</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">N1_D0</th>
+<td>5787.316744</td>
+<td>397.040384</td>
+<td>138.496265</td>
+<td>247.883814</td>
+<td>104.057663</td>
+<td>847.210598</td>
+<td>721.508017</td>
+<td>553.078450</td>
+<td>126.611360</td>
+<td>54.353022</td>
+<td>...</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>3278.114312</td>
+<td>26.981124</td>
+<td>123.678117</td>
+<td>450.327370</td>
+<td>1088.510866</td>
+<td>201.546374</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">N2_D0</th>
+<td>4987.737513</td>
+<td>457.462581</td>
+<td>128.004934</td>
+<td>255.915551</td>
+<td>110.384832</td>
+<td>770.433001</td>
+<td>725.933913</td>
+<td>510.074321</td>
+<td>106.154767</td>
+<td>51.672050</td>
+<td>...</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>3229.598321</td>
+<td>26.743298</td>
+<td>138.500839</td>
+<td>479.251139</td>
+<td>1084.209921</td>
+<td>210.433348</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">N3_D0</th>
+<td>5145.706005</td>
+<td>424.408611</td>
+<td>139.049855</td>
+<td>270.039079</td>
+<td>91.953715</td>
+<td>781.763445</td>
+<td>703.092427</td>
+<td>514.557060</td>
+<td>106.808353</td>
+<td>68.248358</td>
+<td>...</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>3524.340114</td>
+<td>22.773914</td>
+<td>117.669254</td>
+<td>461.037875</td>
+<td>916.343660</td>
+<td>224.011356</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">N4_D0</th>
+<td>4362.584598</td>
+<td>239.131971</td>
+<td>120.537696</td>
+<td>206.206281</td>
+<td>79.161394</td>
+<td>1238.396492</td>
+<td>943.453172</td>
+<td>703.547172</td>
+<td>163.960476</td>
+<td>57.902126</td>
+<td>...</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>6181.582475</td>
+<td>30.237777</td>
+<td>125.899580</td>
+<td>512.988198</td>
+<td>996.371978</td>
+<td>184.511081</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">N5_D0</th>
+<td>4320.256496</td>
+<td>98.468350</td>
+<td>168.329910</td>
+<td>350.732798</td>
+<td>147.278614</td>
+<td>799.679734</td>
+<td>542.797944</td>
+<td>346.792629</td>
+<td>94.377279</td>
+<td>65.017633</td>
+<td>...</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>4205.340507</td>
+<td>47.858757</td>
+<td>119.098064</td>
+<td>432.192957</td>
+<td>707.047035</td>
+<td>147.799701</td>
+</tr>
+</tbody>
+</table>
+
+<p>5 rows × 1931 columns</p>
+</div>
+</div>
+</div>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
